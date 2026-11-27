@@ -5,7 +5,7 @@
   "title": "Alignment energizes you",
   "subtitle": "",
   "published": "2026-11-27",
-  "updatedAt": "2026-11-27T16:01:40.132Z",
+  "updatedAt": "2026-11-27T16:53:39.222Z",
   "preview": null,
   "og": null,
   "doc": {
@@ -25,7 +25,7 @@
         "content": [
           {
             "type": "text",
-            "text": "first, your parents needs to align you with, since slowly our life gets separated and we make our own family."
+            "text": "first, your parents needs to align with you, but this doesn't hold much weight, cause it happens in our early life and as we grow into adult slowly our life gets separated and we make our own family."
           }
         ]
       },
@@ -43,7 +43,7 @@
         "content": [
           {
             "type": "text",
-            "text": "then comes your professional partners, with whom you do things and build your career. your partners, your entire team needs to align with you vision and what you want to do, otherwise things will get pretty bad pretty soon."
+            "text": "then comes your professional partners, with whom you do things and build your career. your partners, your entire team needs to align with your vision and what you want to do, otherwise things will get pretty bad pretty soon."
           }
         ]
       },
@@ -70,12 +70,7 @@
         "content": [
           {
             "type": "text",
-            "text": "alignment energizes you, and misalignment drains you.",
-            "marks": [
-              {
-                "type": "italic"
-              }
-            ]
+            "text": "alignment energizes you, and misalignment drains you."
           }
         ]
       }
