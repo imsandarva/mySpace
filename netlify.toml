@@ -1,10 +1,9 @@
-# Every push compiles the essays in content/writing into the pages visitors open.
-# Localhost reads those files directly; the live site only changes when this build runs.
+# Build from the repository root because published writings live in content/,
+# outside the frontend package. This ensures article-only commits trigger deploys.
 
 [build]
-  base = "site"
-  command = "npm ci && npm run build"
-  publish = "dist"
+  command = "npm --prefix site ci && npm --prefix site run build"
+  publish = "site/dist"
 
 [build.environment]
   NODE_VERSION = "22"
