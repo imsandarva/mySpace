@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "b6724145-2966-4a4c-a493-7a493e816b10",
   "slug": "alignment-energizes-you",
-  "title": "Alignment energizes you",
+  "title": "Alignment will energize you",
   "subtitle": "",
   "published": "2026-11-27",
-  "updatedAt": "2026-11-27T16:53:39.222Z",
+  "updatedAt": "2026-11-28T03:55:54.616Z",
   "preview": null,
   "og": null,
   "doc": {
@@ -70,7 +70,7 @@
         "content": [
           {
             "type": "text",
-            "text": "alignment energizes you, and misalignment drains you."
+            "text": "alignment will energize you, and misalignment will drain you."
           }
         ]
       }
