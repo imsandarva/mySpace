@@ -1,4 +1,5 @@
 .cursor/
 site/node_modules/
 site/dist/
+site/public/feature_photo.webp
 zinfo.md

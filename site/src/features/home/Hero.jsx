@@ -1,8 +1,9 @@
+import { featurePhotoHref } from '../../data/featurePhoto'
 import { about, identity } from '../../data/identity'
 import { curly } from '../../lib/text'
 import { useIntro } from './useIntro'
 
-const PORTRAIT = `${import.meta.env.BASE_URL}assets/my_painting.webp`
+const PORTRAIT = featurePhotoHref(import.meta.env.BASE_URL)
 
 /* Name first, set as a masthead; one sentence of voice; the portrait as a printed plate.
    Reach-me links live in the footer, not here. On a phone the plate sits beside the text;

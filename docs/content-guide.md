@@ -40,4 +40,4 @@ One plan per width (`wide`, `narrow`). Each slot: `pick` (`'current'` or an inde
 
 ## Assets — `site/public/assets/`
 
-`hardcover.glb` (the book model), `my_painting.webp` (the hero portrait), and any `covers/…` images. After changing anything, run `npm run build` from `site/`.
+`hardcover.glb` (the book model), any `covers/…` images, and the site portrait — edit `feature_photo.webp` at the **repository root** (not under `public/`). After changing anything, run `npm run build` from `site/`.

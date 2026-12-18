@@ -20,7 +20,8 @@ npm run build      # writes the site into site/dist (what Netlify publishes)
 ```
 
 - The source lives in `site/`. Essays live in `content/writing`. Netlify runs `npm run build` on every push (`netlify.toml`) and publishes `site/dist`, so a new published date goes live without a separate local rebuild.
-- `site/public/assets/` is copied into the build as-is — that is where `hardcover.glb` and the portrait live.
+- `feature_photo.webp` at the repository root is the one portrait the site uses (hero and default link previews). `npm run dev` / `npm run build` copies it into `site/public/` for Vite; nothing else duplicates it.
+- `site/public/assets/` is copied into the build as-is — that is where `hardcover.glb` and book covers live.
 - Hash routes: `#/` (home), `#/writings`, `#/readings`, and the hidden `#/pin` (Pinterest widget comparison).
 
 ## Principles the code follows

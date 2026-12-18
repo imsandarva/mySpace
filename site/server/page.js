@@ -1,3 +1,4 @@
+import { featurePhotoSitePath } from '../src/data/featurePhoto.js'
 import { contact } from '../src/data/identity.js'
 import { site } from '../src/data/site.js'
 import { formatDate } from '../src/lib/post/dates.js'
@@ -73,7 +74,10 @@ const ending = (items) => `<footer class="piece-end">
       </div>
     </footer>`
 
-const tags = (post, description, canonical, image) => {
+const ogDims = (size) => size ? `<meta property="og:image:width" content="${size.width}" />
+  <meta property="og:image:height" content="${size.height}" />` : ''
+
+const tags = (post, description, canonical, image, ogSize) => {
   const json = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description,
     datePublished: post.published, dateModified: post.updatedAt || post.published,
@@ -85,8 +89,7 @@ const tags = (post, description, canonical, image) => {
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${esc(canonical)}" />
   <meta property="og:image" content="${esc(image)}" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  ${ogDims(ogSize)}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(post.title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
@@ -98,7 +101,8 @@ const tags = (post, description, canonical, image) => {
 export const renderArticle = ({ post, cssHref, edit = false, more: next = [] }) => {
   const description = blurb(post)
   const canonical = abs(`writing/${post.slug}/`)
-  const image = post.og ? abs(`writing/${post.slug}/${post.og}`) : abs('assets/og-default.webp')
+  const image = post.og ? abs(`writing/${post.slug}/${post.og}`) : abs(featurePhotoSitePath)
+  const ogSize = post.og ? { width: 1200, height: 630 } : null
   const body = `<article class="piece">
     <div class="piece-wrap">
       <header class="piece-head">
@@ -110,7 +114,7 @@ export const renderArticle = ({ post, cssHref, edit = false, more: next = [] }) 
       ${ending(next)}
     </div>
   </article>`
-  return shell({ title: `${post.title} — ${site.name}`, description, cssHref, canonical, image, extra: tags(post, description, canonical, image), body })
+  return shell({ title: `${post.title} — ${site.name}`, description, cssHref, canonical, image, extra: tags(post, description, canonical, image, ogSize), body })
 }
 
 export const renderMissing = (cssHref) => shell({
@@ -118,6 +122,6 @@ export const renderMissing = (cssHref) => shell({
   description: site.description,
   cssHref,
   canonical: abs(''),
-  image: abs('assets/og-default.webp'),
+  image: abs(featurePhotoSitePath),
   body: `<article class="piece"><div class="piece-wrap"><a class="back" href="../../">${arrow('left')}Home</a><h1 class="piece-title">This piece isn’t here.</h1><p class="piece-dek">It may have been unpublished, or the link is mistyped.</p></div></article>`,
 })

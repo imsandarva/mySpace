@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { featurePhotoSitePath } from '../../data/featurePhoto'
 import { site } from '../../data/site'
 import { firstFigure } from '../../lib/post/figures'
 import { excerpt } from '../../lib/post/excerpt'
@@ -29,7 +30,7 @@ export default function SettingsMenu({ id, piece, live, onPreview, onClear, onUn
   const fig = firstFigure(piece.doc)
   const chosen = piece.preview?.src
   const media = (rel) => `/media/draft/${id}/${rel}`
-  const src = chosen ? media(chosen) : fig ? media(fig.src) : '/assets/og-default.webp'
+  const src = chosen ? media(chosen) : fig ? media(fig.src) : `/${featurePhotoSitePath}`
   const origin = chosen ? 'The image you chose.' : fig ? 'The first image in the piece.' : 'The site image — this piece has no image yet.'
   const description = piece.subtitle?.trim() || excerpt(piece.doc, 140) || site.description
   const address = piece.slug ? `${site.url.replace(/^https:\/\//, '')}/writing/${piece.slug}/` : ''

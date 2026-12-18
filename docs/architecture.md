@@ -50,5 +50,6 @@ Fonts are self-hosted. `@fontsource-variable/fraunces` (display serif) and `@fon
 ## Build
 
 Vite builds into `site/dist` (`emptyOutDir: true`, `base: './'`). `netlify.toml` runs that build on every push and publishes `site/dist`.
+`scripts/sync-feature-photo.mjs` runs before dev and production builds: it copies `feature_photo.webp` from the repo root into `site/public/` so the hero and default Open Graph image share one file and one URL (`./feature_photo.webp`). `src/data/featurePhoto.js` is the only place that names that path in code.
 The essays in `content/writing` are read while the build runs: the homepage list is baked into the script, and each essay page is written by `scripts/prerender-writings.mjs`. A date change in `post.json` reaches the live site only through that build. Localhost reads the same files directly, so it updates before Netlify does.
 `three` is split into its own `three-*.js` chunk and is only requested after the page is idle.
