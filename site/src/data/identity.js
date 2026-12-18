@@ -28,3 +28,4 @@ export const contact = {
     { id: 'github', label: 'GitHub', href: 'https://github.com/imsandarva', external: true },
   ],
 }
+
