@@ -96,13 +96,15 @@ export default function FocusSheet({ book, focus, inline }) {
       <div className="fl-inner">
         <div className="fl-grid">
           <div className="fl-book">
-            <div className="fl-book-frame">
+            <div className="fl-book-col">
               <FocusBack />
-              {/* The stage is the previous sibling of the 3D view, not its parent. A child's layout effect runs
-                  before React assigns the parent's ref, so reading that ref there misses once — dev Strict Mode
-                  runs the effect again and hides it; production keeps an empty stage. The shelf already uses this order. */}
-              <div ref={box} className="fl-stage" role="group" tabIndex={0} aria-label={`3D view of ${book.title}. Drag, or use the arrow keys, to rotate.`} data-dragging={rotate.dragging} {...rotate.handlers}>
-                {(flat || (gaveUp && !rigReady)) && <BookFlat book={book} />}
+              <div className="fl-book-frame">
+                {/* The stage is the previous sibling of the 3D view, not its parent. A child's layout effect runs
+                    before React assigns the parent's ref, so reading that ref there misses once — dev Strict Mode
+                    runs the effect again and hides it; production keeps an empty stage. The shelf already uses this order. */}
+                <div ref={box} className="fl-stage" role="group" tabIndex={0} aria-label={`3D view of ${book.title}. Drag, or use the arrow keys, to rotate.`} data-dragging={rotate.dragging} {...rotate.handlers}>
+                  {(flat || (gaveUp && !rigReady)) && <BookFlat book={book} />}
+                </div>
               </div>
             </div>
             <FocusView book={book} box={box} rig={rig} onReady={setRigReady} from={focus.rest} />

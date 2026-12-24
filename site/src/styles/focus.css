@@ -15,18 +15,18 @@
 .fl-inner { display: flex; flex-direction: column; gap: 0.5rem; min-height: 100%; padding-block: 0.25rem 1.5rem; }
 .is-fixed .fl-inner { width: min(100% - 2 * var(--pad), 76rem); margin-inline: auto; padding-block: 1.25rem 3rem; }
 
-.fl-back { display: inline-flex; align-items: center; gap: 0.32rem; z-index: 2; margin: 0.5rem 0 0 0.35rem; padding: 0.5rem 0.55rem 0.5rem 0.45rem; border-radius: 8px; font: var(--text-ui); line-height: 1; color: var(--ink-2); background: rgb(248 245 239 / 0.88); backdrop-filter: blur(6px); transition: color var(--fast), background var(--fast); }
-.fl-back .arrow { width: 1rem; height: 1rem; transition: transform var(--fast); }
-@media (hover: hover) { .fl-back:hover { color: var(--blue); background: rgb(248 245 239 / 0.96); } .fl-back:hover .arrow { transform: translateX(-3px); } }
+.fl-back { display: inline-flex; align-items: center; gap: 0.2rem; margin: 0 0 1.05rem -0.85rem; padding: 0.45rem 0.65rem 0.45rem 0.35rem; border-radius: 8px; font: var(--text-ui); line-height: 1; color: var(--ink-2); background: rgb(248 245 239 / 0.88); backdrop-filter: blur(6px); transition: color var(--fast), background var(--fast); }
+.fl-back .chev-left { flex: none; width: 0.52rem; height: 0.94rem; margin-right: 0.12rem; transition: transform var(--fast); }
+@media (hover: hover) { .fl-back:hover { color: var(--blue); background: rgb(248 245 239 / 0.96); } .fl-back:hover .chev-left { transform: translateX(-2px); } }
 
 .fl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-items: center; flex: 1; }
 @media (min-width: 860px) { .fl-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: calc(var(--gap) * 3); } }
 
 /* The book's box: big enough to turn comfortably, with room around it so no angle clips. A drag here rotates; elsewhere the page scrolls. */
 .fl-book { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.fl-book-col { display: inline-flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
 .fl-book-frame { display: inline-grid; place-items: center; max-width: 100%; }
 .fl-book-frame > .fl-stage { grid-area: 1 / 1; }
-.fl-book-frame > .fl-back { grid-area: 1 / 1; align-self: start; justify-self: start; pointer-events: auto; }
 /* Invisible hit target for drag/keyboard — the book floats on the page; no frame or shadow chrome. */
 .fl-stage { position: relative; height: min(26rem, 52svh); aspect-ratio: 1 / 1.04; max-width: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; background: transparent; }
 .fl-stage:focus { outline: none; }

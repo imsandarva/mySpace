@@ -1,11 +1,11 @@
-import Arrow from '../../../ui/Arrow'
+import ChevronLeft from '../../../ui/ChevronLeft'
 import { focusStore } from './focusStore'
 
-/* Dismiss control — sits on the book stage's top-left; label is short, aria stays explicit. */
+/* Dismiss control — above the stage, inset left; iOS chevron + short label. */
 export default function FocusBack() {
   return (
     <button type="button" className="fl-back" onClick={() => focusStore.close()} aria-label="Back to collection">
-      <Arrow kind="left" /><span>Back</span>
+      <ChevronLeft /><span>back</span>
     </button>
   )
 }
