@@ -29,7 +29,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 
 | Folder | Responsibility |
 | --- | --- |
-| `features/home` | `HomePage`, `Hero` (lead → portrait → story), `HomeLead`, `HomePortrait`, `HomeStory`, `HomeNav`, `HomeLink`; copy in `data/home.js`, paragraphs in `data/homeStory.js` |
+| `features/home` | `HomePage`, `Hero` (lead → portrait → story), `HomeLead`, `HomePortrait`, `HomeStory`, `HomeNav`, `HomeLink`, `SandarvaIntro` (once-per-load particle greeting); copy in `data/home.js`, paragraphs in `data/homeStory.js` |
 | `features/writings` | Preview (lead + rows), archive feed (`WritingFeed`, `WritingFeedItem`), `WritingsPageToolbar` (dev), legacy `WritingItem` for home preview |
 | `features/readings` | The 3D collection — see [reading-collection.md](reading-collection.md); `webgl/` — flat-mode nudge sheet on the archive |
 | `features/pin` | Hidden Pinterest widget comparison (`#/pin`), outside the shell |
