@@ -38,7 +38,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 
 Dev only (`#/write`, `#/drafts`) — these routes are not in the production bundle. A piece is JSON (`lib/post/schema.js`); `lib/post/markup.js` renders it to the reading page, and the editor wears that same CSS.
 
-A figure is one block (image, alt, caption, layout). The **first figure** in a piece is promoted to the farza-style hero banner on the reading page (`lib/post/heroFigure.js` + `renderHeroFigure` in `markup.js`); if there is no figure, `og` is used. `layout` (`column` / `wide`) remains in the editor; on the published page all figures share the 600px art column. Upload keeps three WebP widths — 800, 1600, 2400. Static HTML is composed in `server/page.js` with the same unified nav as the SPA (`server/navHtml.js`).
+A figure is one block (image, alt, caption, layout). The **first figure** in a piece is promoted to the farza-style hero banner on the reading page (`lib/post/heroFigure.js` + `renderHeroFigure` in `markup.js`), **including its caption**; if there is no figure, `og` is used. `layout` (`column` / `wide`) remains in the editor; on the published page all figures share the 600px art column. Upload keeps three WebP widths — 800, 1600, 2400. Static HTML is composed in `server/page.js` with the same unified nav as the SPA (`server/navHtml.js`).
 
 Writings lists (home preview, archive, drafts) show a second line only when `subtitle` is set — body text is never substituted.
 

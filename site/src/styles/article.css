@@ -135,6 +135,17 @@ body.essay .piece-edit {
   object-fit: cover;
 }
 
+.piece-hero figcaption {
+  margin: 0.55rem 0 0;
+  font-family: var(--art-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+  color: #999999;
+  text-wrap: pretty;
+}
+
 /* ── Prose (post-content / article-body) ───────────────────────────────────── */
 
 .article-body,

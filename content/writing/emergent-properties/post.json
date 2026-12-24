@@ -5,7 +5,7 @@
   "title": "Emergent Properties",
   "subtitle": "On emergent properties of Nature and Intelligence.",
   "published": "2026-05-28",
-  "updatedAt": "2026-11-01T23:50:22.482Z",
+  "updatedAt": "2026-12-24T06:36:17.365Z",
   "preview": null,
   "og": "og-eb0766c6b9.webp",
   "doc": {
@@ -34,6 +34,10 @@
           "caption": "Murmuration, an entity of its own. None of the bird has any idea about this",
           "layout": "column"
         }
+      },
+      {
+        "type": "paragraph",
+        "content": []
       },
       {
         "type": "paragraph",

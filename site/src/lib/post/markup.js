@@ -49,16 +49,20 @@ const figure = (node, resolve, eager) => {
   const a = node.attrs || {}
   const img = imageTag(a, resolve, { sizes: FIGURE_SIZES[a.layout === 'wide' ? 'wide' : 'column'], loading: eager.used ? 'lazy' : 'eager' })
   if (!img) return ''
-  const cap = (a.caption || '').trim()
   const wide = a.layout === 'wide'
-  return `<figure class="${wide ? 'fig is-wide' : 'fig'}">${img}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`
+  return `<figure class="${wide ? 'fig is-wide' : 'fig'}">${img}${figcaption(a.caption)}</figure>`
 }
 
-/* Hero banner between the date and the prose — same image ladder, eager load. */
+const figcaption = (caption) => {
+  const cap = (caption || '').trim()
+  return cap ? `<figcaption>${esc(cap)}</figcaption>` : ''
+}
+
+/* Hero banner between the date and the prose — caption travels with the promoted first figure. */
 export const renderHeroFigure = (attrs, resolve) => {
   if (!attrs?.src) return ''
   const img = imageTag(attrs, resolve, { sizes: FIGURE_SIZES.hero, loading: 'eager' })
-  return img ? `<div class="piece-hero">${img}</div>` : ''
+  return img ? `<figure class="piece-hero">${img}${figcaption(attrs.caption)}</figure>` : ''
 }
 
 export const renderOgHero = (ogPath, resolve) => {
