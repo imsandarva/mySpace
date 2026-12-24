@@ -5,6 +5,7 @@ import { excerpt } from '../src/lib/post/excerpt.js'
 import { splitHeroFigure } from '../src/lib/post/heroFigure.js'
 import { esc, renderDoc, renderHeroFigure, renderOgHero } from '../src/lib/post/markup.js'
 import { renderSiteRail } from './navHtml.js'
+import { shareScript } from './share.js'
 
 /* A finished reading page: farza-style article HTML with unified chrome, for share previews and no-JS reading. */
 
@@ -43,11 +44,9 @@ const shell = ({ title, description, cssHref, canonical, image, extra = '', body
     <div class="wrap site-header-row">${renderSiteRail({ prefix: '../../', currentSection: 'writings' })}</div>
   </header>
   <main id="article" tabindex="-1">${body}</main>
-  <script>${SHARE_JS}</script>
+  <script>${shareScript()}</script>
 </body>
 </html>`
-
-const SHARE_JS = `(()=>{const b=document.querySelector('[data-share]'),s=document.querySelector('[data-share-note]');if(!b)return;const n=navigator,say=m=>{s.textContent=m;setTimeout(()=>{s.textContent=''},2200)};if(n.share)b.textContent='Share';b.hidden=false;b.onclick=async()=>{try{if(n.share)await n.share({title:document.title,url:location.href});else{await n.clipboard.writeText(location.href);say('Link copied')}}catch(e){if(e.name!=='AbortError')say('Couldn\\u2019t copy the link')}}})()`
 
 const more = (items) => items.length ? `<h2 class="end-label">More writing</h2>
       <ul class="more-list">${items.map((w) => `<li><a href="${esc(w.href)}"${w.external ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="more-title">${esc(w.title)}${w.external ? arrow('out') : ''}</span>${w.blurb ? `<span class="more-blurb">${esc(w.blurb)}</span>` : ''}</a></li>`).join('')}</ul>` : ''
@@ -56,7 +55,7 @@ const ending = (items) => `<footer class="piece-end">
       ${more(items)}
       <div class="end-row">
         <a class="end-all" href="../../#/writings">${arrow('left')}All writings</a>
-        <span class="end-share-group"><span class="end-note" data-share-note role="status" aria-live="polite"></span><button type="button" class="end-share" data-share hidden>Copy link</button></span>
+        <button type="button" class="end-share" data-share data-copy-label="Copy link" data-copied-label="Link copied" hidden aria-live="polite">Copy link</button>
       </div>
     </footer>`
 

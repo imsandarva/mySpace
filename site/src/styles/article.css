@@ -325,13 +325,29 @@ body.essay .piece-edit {
   font-weight: 600;
   font-size: 0.9375rem;
   color: var(--art-body);
-  transition: color var(--fast);
 }
 
-.end-all { display: inline-flex; align-items: center; gap: 0.25em; text-decoration: none; }
+.end-all { display: inline-flex; align-items: center; gap: 0.25em; text-decoration: none; transition: color var(--fast); }
 .end-all .arrow { transition: transform var(--fast); }
-.end-share { border: 0; background: transparent; cursor: pointer; color: var(--art-link); }
-.end-note { font-family: var(--art-font); font-size: 0.8125rem; color: var(--art-date); }
+
+.end-share {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--art-link);
+  min-width: 7.25rem;
+  text-align: end;
+  letter-spacing: -0.01em;
+  transition: color 420ms var(--ease), opacity 320ms var(--ease), transform 420ms var(--ease);
+}
+
+.end-share.is-changing { opacity: 0.42; transform: translateY(1px) scale(0.985); }
+.end-share.is-copied { color: var(--art-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .end-share { transition: color var(--fast); }
+  .end-share.is-changing { opacity: 1; transform: none; }
+}
 
 @media (hover: hover) {
   .prose a:hover { color: #0077cc; }
