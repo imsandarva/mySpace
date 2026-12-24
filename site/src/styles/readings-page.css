@@ -84,20 +84,17 @@
 
 .is-unified .fl-back {
   margin-bottom: 1.15rem;
-  margin-left: -1rem;
-  padding-inline: 0.35rem 0.5rem;
+  margin-left: -1.05rem;
+  padding: 0.62rem 1rem 0.62rem 0.38rem;
   font-family: var(--essay-ui-font);
-  font-weight: 400;
   font-size: 17px;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  color: var(--chrome-nav-link, #007aff);
-  background: transparent;
+  font-weight: 500;
+  letter-spacing: -0.024em;
+  color: var(--fl-back);
 }
-.is-unified .fl-back .chev-left { width: 0.5rem; height: 0.92rem; stroke-width: 2.35; }
+.is-unified .fl-back .chev-left { width: 0.5rem; height: 0.9rem; }
 @media (hover: hover) {
-  .is-unified .fl-back:hover { color: var(--chrome-nav-link-hover, #005ecb); }
+  .is-unified .fl-back:hover { color: var(--fl-back-hover); font-weight: 600; background: rgb(0 17 34 / 0.06); }
 }
 
 /* Focus copy — same roles as writings page title, feed title, and feed date. */

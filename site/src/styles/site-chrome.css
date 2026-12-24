@@ -9,6 +9,8 @@
   --essay-ui-font: var(--font-essay-ui);
   --essay-ui-ink: #001122;
   --essay-ui-meta: #666666;
+  --fl-back: rgb(0 17 34 / 0.72);
+  --fl-back-hover: var(--essay-ui-ink);
   /* iOS action-sheet link blue — site rail only (in-content links stay --blue). */
   --chrome-nav-link: #007aff;
   --chrome-nav-link-hover: #0062cc;
