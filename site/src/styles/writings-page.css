@@ -1,7 +1,7 @@
 /* Writings route — centered column, square thumbs, title + long date (farza.com/blog). */
 
 .is-unified .wr-page {
-  width: min(calc(100% - 2 * var(--pad)), var(--chrome-measure));
+  width: min(calc(100% - 2 * var(--pad)), min(40rem, 100%));
   margin-inline: auto;
   padding-block: clamp(0.35rem, 0.1rem + 0.8vw, 1rem) clamp(3.5rem, 2.5rem + 5vw, 7rem);
 }

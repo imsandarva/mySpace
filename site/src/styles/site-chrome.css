@@ -5,6 +5,13 @@
   --paper-deep: #f6f6f8;
   --header-h: clamp(3.5rem, 2.75rem + 2vw, 4.5rem);
   --chrome-measure: min(34rem, 100%);
+  /* iOS action-sheet link blue — site rail only (in-content links stay --blue). */
+  --chrome-nav-link: #007aff;
+  --chrome-nav-link-hover: #0062cc;
+  --chrome-nav-size: clamp(1.375rem, 1.15rem + 1.1vw, 1.75rem);
+  --chrome-nav-inset-start: clamp(0.45rem, 0.2rem + 0.75vw, 1.05rem);
+  --chrome-nav-pad-top: clamp(2.05rem, 1.45rem + 1.9vw, 3.2rem);
+  --chrome-nav-pad-bottom: clamp(2.25rem, 1.35rem + 3.2vw, 4.25rem);
 }
 
 .is-unified .wrap {
@@ -13,27 +20,17 @@
   margin-inline-end: auto;
 }
 
-/* Writings archive — one centered column for nav and feed (farza.com/blog rhythm). */
-.is-unified.is-route-writings { --chrome-measure: min(40rem, 100%); }
-.is-unified.is-route-writings .wrap { margin-inline: auto; }
+.is-unified .site-header .wrap { margin-inline-start: calc(var(--pad) + var(--chrome-nav-inset-start)); }
 
 .is-unified .site-header {
   position: sticky;
   top: 0;
   z-index: 22;
   height: auto;
-  padding-block: clamp(1.35rem, 1rem + 1.2vw, 2.15rem) clamp(0.65rem, 0.4rem + 0.8vw, 1rem);
+  padding-block: var(--chrome-nav-pad-top) var(--chrome-nav-pad-bottom);
   background: rgb(255 255 255 / 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-}
-
-.is-unified:not(.is-route-home) .site-header::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 1px;
-  background: linear-gradient(90deg, rgb(18 22 43 / 0.14), rgb(18 22 43 / 0.04) 70%, transparent);
 }
 
 .is-unified .site-header-row { justify-content: flex-start; height: auto; }
@@ -41,8 +38,19 @@
 .site-rail {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(0.85rem, 0.35rem + 1.6vw, 1.35rem);
-  font: var(--w-regular) var(--fs-body) / 1.35 var(--font-text);
+  gap: clamp(0.95rem, 0.45rem + 1.75vw, 1.5rem);
+  font: var(--w-regular) var(--chrome-nav-size) / 1.38 var(--font-text);
+  letter-spacing: -0.012em;
 }
 
-.site-rail-link.home-link[aria-current='page'] { color: var(--ink); text-decoration-color: var(--ink); }
+.is-unified .site-rail-link.home-link {
+  color: var(--chrome-nav-link);
+  text-decoration-color: color-mix(in srgb, var(--chrome-nav-link) 55%, transparent);
+}
+
+.is-unified .site-rail-link.home-link[aria-current='page'] { text-decoration-color: var(--chrome-nav-link); }
+
+@media (hover: hover) {
+  .is-unified .site-rail-link.home-link:hover { color: var(--chrome-nav-link-hover); }
+  .is-unified .site-rail-link.home-link[aria-current='page']:hover { color: var(--chrome-nav-link-hover); }
+}

@@ -72,7 +72,7 @@ To retune the site's voice, change tokens only: swap a family (`--font-display` 
 
 ## Writings archive (`#/writings`)
 
-On `is-route-writings`, the site header and feed share one **centered** column (`--chrome-measure`: 40rem max, side inset `--pad`) so the page matches a farza-style blog index: large lowercase `writings.` title, then newest-first rows with a square thumb (14px radius), semibold title, and long month date. Layout tokens live in `site-chrome.css` and `writings-page.css`; data and sort rules are unchanged.
+The **header rail stays left-aligned on every route** (`site-chrome.css`: `--pad` + `--chrome-nav-inset-start`; top air via `--chrome-nav-pad-top`, generous space under the links via `--chrome-nav-pad-bottom` without shifting the bar up; never centered). Nav links use `--chrome-nav-link` (#007AFF) at regular weight and a large fluid `--chrome-nav-size` (about 22–28px); no hairline under the header. The writings **feed only** is a centered 40rem column (`writings-page.css`): large lowercase `writings.` title, then newest-first rows with a square thumb (14px radius), semibold title, and long month date. In-content `home-link` rows keep site ultramarine (`--blue`).
 
 ## Motion language
 

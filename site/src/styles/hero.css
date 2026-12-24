@@ -17,7 +17,6 @@
 
 @media (hover: hover) {
   .home-link:hover { color: var(--blue-deep); }
-  .site-rail-link[aria-current='page']:hover { color: var(--ink); }
 }
 
 .home-hero {
