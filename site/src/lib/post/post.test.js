@@ -47,6 +47,14 @@ test('italic and bold survive, unknown marks do not', () => {
   assert.equal(renderDoc(post.doc, (src) => src), '<p><em>a</em>b</p>')
 })
 
+test('bullet and numbered lists render as lists a reader can see', () => {
+  const html = renderDoc({ type: 'doc', content: [
+    { type: 'bulletList', content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'one' }] }] }] },
+    { type: 'orderedList', content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'two' }] }] }] },
+  ] }, (src) => src)
+  assert.equal(html, '<ul><li><p>one</p></li></ul><ol><li><p>two</p></li></ol>')
+})
+
 test('the empty line kept after a last figure is not shown to readers', () => {
   const html = renderDoc({ type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'a' }] }, { type: 'paragraph' }] }, (src) => src)
   assert.equal(html, '<p>a</p>')

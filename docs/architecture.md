@@ -38,6 +38,8 @@ features compose `ui/`, `hooks/` and `lib/`.
 
 Dev only (`#/write`, `#/drafts`) — these routes are not in the production bundle. A piece is JSON (`lib/post/schema.js`); `lib/post/markup.js` renders it to the reading page. The desk wears the same unified rail, white field, and `article.css` stack (title, date, first-figure hero, body). Author controls (save state, settings, publish) sit on the right edge; subtitle lives in Settings because the article page does not show it.
 
+Bulleted and numbered lists are TipTap `bulletList` / `orderedList` nodes. Each Enter starts the next item; Enter on an empty item leaves the list. `base.css` hides list markers site-wide, so `article.css` restores discs and decimals on `.prose` lists for both the desk and the reading page.
+
 A figure is one block (image, alt, caption, layout). The **first figure** in a piece is promoted to the farza-style hero banner on the reading page (`lib/post/heroFigure.js` + `renderHeroFigure` in `markup.js`), **including its caption**; if there is no figure, `og` is used. `layout` (`column` / `wide`) remains in the editor; on the published page all figures share the 600px art column. Upload keeps three WebP widths — 800, 1600, 2400. Static HTML is composed in `server/page.js` with the same unified nav as the SPA (`server/navHtml.js`). Copy-link feedback morphs the share button label in place (`server/share.js` — no separate status line).
 
 Writings lists (home preview, archive, drafts) show a second line only when `subtitle` is set — body text is never substituted.

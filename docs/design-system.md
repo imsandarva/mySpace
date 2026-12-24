@@ -25,6 +25,7 @@ Static reading pages share the **unified chrome** (`html.is-unified`): lowercase
 | Title (`.article-title`) | Inter 700, 72px / 86.4px, −3.8px, `#001122`, centered |
 | Date (`.article-date`) | Inter 700, 14px / 16.8px, −0.2px, `#999999`, centered |
 | Body (`.article-body`) | Inter 400, 18px / 36px, 0 tracking, `#333333`; `em` / `strong` same size and line-height (400 italic / 700) |
+| Lists | Disc / decimal markers in body colour; nested lists step to circle, square, lower-alpha, lower-roman |
 | Hero | First in-content figure (or `og` fallback), 10px radius, cover |
 | Links in body | `#0099ff`, no underline |
 | Dev Edit | Fixed top-right (`var(--pad)` from screen edge) on article pages when the dev server renders with `edit: true` |
