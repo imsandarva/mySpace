@@ -1,0 +1,31 @@
+/* Flat typographic covers (WebGL off) — vivid cloth and white lettering; 3D books still use muted [data-tone] in tokens.css. */
+
+.flat {
+  --flat-ink: #ffffff;
+  color: var(--flat-ink);
+  background: linear-gradient(
+    168deg,
+    color-mix(in srgb, var(--tone-flat) 80%, white) 0%,
+    var(--tone-flat) 40%,
+    color-mix(in srgb, var(--tone-flat) 84%, black) 100%
+  );
+  box-shadow:
+    0 2px 4px rgb(18 22 43 / 0.14),
+    0 18px 40px -16px rgb(18 22 43 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(0 0 0 / 0.14);
+}
+
+.flat-title { color: var(--flat-ink); text-shadow: 0 1px 2px rgb(0 0 0 / 0.32), 0 0 1px rgb(0 0 0 / 0.14); }
+.flat-author { color: var(--flat-ink); opacity: 0.9; text-shadow: 0 1px 1px rgb(0 0 0 / 0.26); }
+
+.flat[data-tone='ink'] { --tone-flat: #434b7e; }
+.flat[data-tone='slate'] { --tone-flat: #5a7feb; }
+.flat[data-tone='moss'] { --tone-flat: #3f9a66; }
+.flat[data-tone='sage'] { --tone-flat: #52a87d; }
+.flat[data-tone='sand'] { --tone-flat: #cf9848; }
+.flat[data-tone='ochre'] { --tone-flat: #e6ab2e; }
+.flat[data-tone='terracotta'] { --tone-flat: #eb7a45; }
+.flat[data-tone='clay'] { --tone-flat: #cc5c38; }
+.flat[data-tone='burgundy'] { --tone-flat: #b3354f; }
+.flat[data-tone='plum'] { --tone-flat: #8060b5; }
