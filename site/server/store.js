@@ -1,15 +1,12 @@
-import { createHash } from 'crypto'
 import { access, cp, mkdir, readdir, readFile, rename, rm, writeFile } from 'fs/promises'
 import path from 'path'
 import { sortByPublishedDesc } from '../src/lib/post/order.js'
 import { emptyDoc, fail, isBlank, normalize } from '../src/lib/post/schema.js'
 import { todayISO } from '../src/lib/post/dates.js'
 import { referencedImages } from '../src/lib/post/figures.js'
-import { resolveThumb } from '../src/lib/post/thumbnail.js'
 import { allocateSlug } from '../src/lib/post/slug.js'
 import { visibleDrafts } from '../src/lib/post/summary.js'
-import { makeOg } from './images.js'
-import { ID_RE, IMAGE_RE, SLUG_RE, assertId, contentDir, draftPath, draftsDir, inside, piecePath } from './paths.js'
+import { ID_RE, IMAGE_RE, SLUG_RE, assertId, contentDir, draftPath, draftsDir, piecePath } from './paths.js'
 
 const exists = async (p) => { try { await access(p); return true } catch { return false } }
 
@@ -146,7 +143,7 @@ export const publishPost = async (input) => {
       if (!IMAGE_RE.test(name)) throw fail(400, 'An image path was not valid.')
       await copyImage(name, sources, imageDir)
     }
-    post.og = await writeOg(post, staging)
+    post.og = null
     await writeJson(path.join(staging, 'post.json'), post)
   } catch (err) {
     await rm(staging, { recursive: true, force: true })
@@ -165,17 +162,6 @@ export const publishPost = async (input) => {
   await rm(backup, { recursive: true, force: true })
   await rm(draftPath(post.id), { recursive: true, force: true })
   return post
-}
-
-const writeOg = async (post, dir) => {
-  const rel = resolveThumb(post)?.src
-  if (!rel) return null
-  const source = path.join(dir, 'images', path.basename(rel))
-  if (!await exists(source)) return null
-  const buf = await makeOg(await readFile(source))
-  const file = `og-${createHash('sha1').update(buf).digest('hex').slice(0, 10)}.webp`
-  await writeFile(inside(dir, file), buf)
-  return file
 }
 
 export const unpublish = async (id) => {

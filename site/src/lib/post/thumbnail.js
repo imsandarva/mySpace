@@ -20,7 +20,10 @@ const figureThumb = (post) => {
 
 /* The image a reader (or a crawler) should treat as this piece's thumbnail. */
 export const resolveThumb = (post) => {
-  if (post?.preview?.src) return { src: post.preview.src, srcset: '', width: post.preview.width, height: post.preview.height, from: 'preview' }
+  if (post?.preview?.src) {
+    const fig = figuresOf(post.doc).find((item) => item.src === post.preview.src)
+    return { src: post.preview.src, srcset: post.preview.srcset || fig?.srcset || '', width: post.preview.width, height: post.preview.height, from: 'preview' }
+  }
   const fig = figureThumb(post)
   return fig ? { ...fig, from: 'figure' } : null
 }

@@ -42,8 +42,7 @@ export const handle = async (req, res, url) => {
     else if (p[2] === 'unpublish') send(res, 200, await unpublish((await json(req)).id))
     else if (p[2] === 'delete') { await removePiece((await json(req)).id); send(res, 200, { ok: true }) }
     else if (p[2] === 'image') {
-      const role = req.headers['x-image-role'] === 'preview' ? 'preview' : 'figure'
-      send(res, 200, await storeImage(req.headers['x-draft-id'], await readBody(req, 12 * 1024 * 1024), role))
+      send(res, 200, await storeImage(req.headers['x-draft-id'], await readBody(req, 12 * 1024 * 1024)))
     } else send(res, 404, { error: 'Not found.' })
     return true
   }

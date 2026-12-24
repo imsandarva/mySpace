@@ -5,9 +5,9 @@
   "title": "hello this is the cool thing",
   "subtitle": "",
   "published": "2026-12-24",
-  "updatedAt": "2026-12-24T07:47:50.459Z",
+  "updatedAt": "2026-12-24T07:51:00.165Z",
   "preview": null,
-  "thumb": "none",
+  "thumb": "images/33cc83478472fe1f-2400.webp",
   "og": null,
   "doc": {
     "type": "doc",
@@ -125,8 +125,16 @@
         "content": []
       },
       {
-        "type": "paragraph",
-        "content": []
+        "type": "figure",
+        "attrs": {
+          "src": "images/33cc83478472fe1f-2400.webp",
+          "srcset": "images/33cc83478472fe1f-2400.webp 1536w",
+          "width": 1536,
+          "height": 1024,
+          "alt": "",
+          "caption": "",
+          "layout": "column"
+        }
       },
       {
         "type": "bulletList",

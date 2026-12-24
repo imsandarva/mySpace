@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { site } from '../../data/site'
-import { figuresOf, resolveThumb, useArticleThumb, dropFigureThumb, setPreviewThumb, clearPreviewThumb } from '../../lib/post/thumbnail'
+import { figuresOf, resolveThumb, useArticleThumb, dropFigureThumb, pickFigureThumb, setPreviewThumb, clearPreviewThumb } from '../../lib/post/thumbnail'
 import { upload } from './api'
 import { clipboardImages } from './paste'
 
@@ -22,7 +22,8 @@ export default function LinkPreview({ id, piece, onThumb, onError }) {
     setBusy(true)
     try {
       const saved = await upload(id, picked, 'preview')
-      onThumb(setPreviewThumb({ src: saved.src, width: saved.width, height: saved.height }))
+      if (figuresOf(piece.doc).some((fig) => fig.src === saved.src)) onThumb(pickFigureThumb(saved.src))
+      else onThumb(setPreviewThumb({ src: saved.src, srcset: saved.srcset, width: saved.width, height: saved.height }))
     } catch (err) { onError?.(err.message) }
     setBusy(false)
   }

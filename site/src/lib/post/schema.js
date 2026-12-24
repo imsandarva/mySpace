@@ -43,12 +43,7 @@ const figureLayout = (value) => (value === 'wide' ? 'wide' : 'column')
 const figure = (node) => {
   const src = media(node.attrs?.src)
   if (!src) return null
-  const srcset = String(node.attrs?.srcset || '').split(',').map((part) => {
-    const [url, desc] = part.trim().split(/\s+/)
-    const safe = media(url)
-    return safe ? `${safe}${/^(\d+)w$/.test(desc || '') ? ` ${desc}` : ''}` : ''
-  }).filter(Boolean).join(', ')
-  return { type: 'figure', attrs: { src, srcset, width: num(node.attrs?.width), height: num(node.attrs?.height), alt: clip(node.attrs?.alt, 300), caption: clip(node.attrs?.caption, 500), layout: figureLayout(node.attrs?.layout) } }
+  return { type: 'figure', attrs: { src, srcset: srcsetOf(node.attrs?.srcset), width: num(node.attrs?.width), height: num(node.attrs?.height), alt: clip(node.attrs?.alt, 300), caption: clip(node.attrs?.caption, 500), layout: figureLayout(node.attrs?.layout) } }
 }
 
 /* `budget` caps a hostile or accidental document before it is written to disk. */
@@ -85,11 +80,17 @@ export const isDocEmpty = (doc) => (doc?.content || []).every((n) => n.type === 
 
 export const isBlank = (post) => !post?.title?.trim() && !post?.subtitle?.trim() && !post?.preview && isDocEmpty(post?.doc)
 
+const srcsetOf = (value) => String(value || '').split(',').map((part) => {
+  const [url, desc] = part.trim().split(/\s+/)
+  const safe = media(url)
+  return safe ? `${safe}${/^(\d+)w$/.test(desc || '') ? ` ${desc}` : ''}` : ''
+}).filter(Boolean).join(', ')
+
 const preview = (value) => {
   if (!value || typeof value !== 'object') return null
   const src = media(value.src)
   if (!src) return null
-  return { src, width: num(value.width), height: num(value.height) }
+  return { src, srcset: srcsetOf(value.srcset), width: num(value.width), height: num(value.height) }
 }
 
 /* `auto` follows the first figure, `none` means no thumbnail, a figure src pins that image. Unknown values become auto. */

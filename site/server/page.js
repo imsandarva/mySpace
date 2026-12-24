@@ -92,13 +92,15 @@ const articleHero = (post) => {
   return { banner, doc }
 }
 
-/* Share image is the cropped og file when publish made one; otherwise the thumbnail itself. No site portrait. */
+/* Share the thumbnail file itself. An older cropped og file is used only when the piece has no thumbnail. */
 const shareOf = (post) => {
-  if (post.og) return { image: abs(`writing/${post.slug}/${post.og}`), size: { width: 1200, height: 630 } }
   const thumb = resolveThumb(post)
-  if (!thumb?.src) return { image: '', size: null }
-  const size = thumb.width && thumb.height ? { width: thumb.width, height: thumb.height } : null
-  return { image: abs(`writing/${post.slug}/${thumb.src}`), size }
+  if (thumb?.src) {
+    const size = thumb.width && thumb.height ? { width: thumb.width, height: thumb.height } : null
+    return { image: abs(`writing/${post.slug}/${thumb.src}`), size }
+  }
+  if (post.og) return { image: abs(`writing/${post.slug}/${post.og}`), size: { width: 1200, height: 630 } }
+  return { image: '', size: null }
 }
 
 export const renderArticle = ({ post, cssHref, edit = false, more: next = [] }) => {

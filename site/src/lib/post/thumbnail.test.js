@@ -34,6 +34,13 @@ test('a pasted thumbnail overrides every figure, and clearing it restores the fi
   assert.equal(resolveThumb(cleared).src, b)
 })
 
+test('a thumbnail that is also an article figure keeps that figure’s srcset', () => {
+  const srcset = 'images/aaaaaaaaaaaaaaaa-800.webp 800w, images/aaaaaaaaaaaaaaaa-1600.webp 1600w'
+  const post = normalize({ title: 'Note', preview: { src: a, width: 1600, height: 900 }, doc: doc(fig(a, { srcset })) }, id)
+  assert.equal(resolveThumb(post).src, a)
+  assert.equal(resolveThumb(post).srcset, srcset)
+})
+
 test('a thumbnail can exist with no image in the article, and an article image can exist with no thumbnail', () => {
   const onlyThumb = normalize({ title: 'Note', preview: { src: 'images/preview.webp', width: 900, height: 600 }, doc: doc() }, id)
   assert.equal(resolveThumb(onlyThumb).src, 'images/preview.webp')

@@ -1,5 +1,5 @@
-import { randomBytes } from 'crypto'
-import { mkdir, writeFile } from 'fs/promises'
+import { createHash } from 'crypto'
+import { access, mkdir, readdir, readFile, writeFile } from 'fs/promises'
 import path from 'path'
 import sharp from 'sharp'
 import { fail } from '../src/lib/post/schema.js'
@@ -9,6 +9,8 @@ import { IMAGE_RE, draftPath, inside } from './paths.js'
    `withMetadata()` drops the rest, including location. Do not add `withMetadata()`. */
 
 const MAX_PIXELS = 40_000_000
+const exists = async (p) => { try { await access(p); return true } catch { return false } }
+const stampOf = (buf) => createHash('sha1').update(buf).digest('hex').slice(0, 16)
 
 const sniff = (buf) => {
   if (buf.length > 2 && buf[0] === 0xff && buf[1] === 0xd8) return 'jpeg'
@@ -39,35 +41,53 @@ const renditions = async (buffer) => {
   return made
 }
 
-export const makeOg = async (input) => {
-  const run = (position) => sharp(input, { failOn: 'none', animated: false, limitInputPixels: MAX_PIXELS }).rotate().resize(1200, 630, { fit: 'cover', position }).webp({ quality: 82 }).toBuffer()
-  try { return await run('attention') } catch { return run('centre') }
+const attrsOf = async (dir, stamp) => {
+  const parts = []
+  let largest = null
+  for (const target of [800, 1600, 2400]) {
+    const name = `${stamp}-${target}.webp`
+    if (!IMAGE_RE.test(name) || !await exists(path.join(dir, name))) continue
+    const meta = await sharp(path.join(dir, name)).metadata()
+    parts.push(`images/${name} ${meta.width}w`)
+    if (!largest || meta.width > largest.width) largest = { src: `images/${name}`, width: meta.width, height: meta.height }
+  }
+  return largest ? { ...largest, srcset: parts.join(', ') } : null
 }
 
-/* `role` is `figure` (the essay ladder) or `preview` (the image used when the link is shared). */
-export const storeImage = async (id, buffer, role) => {
+/* Same picture, same files. New uploads are named by the hash of the largest WebP; older random names are reused when the bytes match. */
+const findStamp = async (dir, hash, largest) => {
+  if (await attrsOf(dir, hash)) return hash
+  let names = []
+  try { names = await readdir(dir) } catch { return '' }
+  const stamps = [...new Set(names.map((name) => name.match(/^([a-f0-9]{16})-/)?.[1]).filter(Boolean))]
+  for (const stamp of stamps) {
+    const found = await attrsOf(dir, stamp)
+    if (!found) continue
+    const buf = await readFile(path.join(dir, path.basename(found.src)))
+    if (buf.length === largest.length && stampOf(buf) === hash) return stamp
+  }
+  return ''
+}
+
+/* One stored picture per unique image. Article figures and thumbnails share these files. */
+export const storeImage = async (id, buffer) => {
   if (!Buffer.isBuffer(buffer) || !buffer.length) throw fail(400, 'That image was empty.')
   if (!sniff(buffer)) throw fail(400, 'Use a JPEG, PNG, WebP, or GIF.')
   const dir = inside(draftPath(id), 'images')
   await mkdir(dir, { recursive: true })
   try {
-    if (role === 'preview') {
-      const out = await sized(buffer, 1600)
-      await writeFile(path.join(dir, 'preview.webp'), out.data)
-      return { src: 'images/preview.webp', width: out.info.width, height: out.info.height }
-    }
     const made = await renditions(buffer)
     if (!made.length) throw fail(400, 'That image could not be read.')
-    const stamp = randomBytes(8).toString('hex')
-    const parts = []
+    const largest = made[0]
+    const hash = stampOf(largest.data)
+    const reused = await findStamp(dir, hash, largest.data)
+    if (reused) return attrsOf(dir, reused)
     for (const file of made) {
-      const name = `${stamp}-${file.target}.webp`
+      const name = `${hash}-${file.target}.webp`
       if (!IMAGE_RE.test(name)) throw fail(500, 'Could not name that image.')
       await writeFile(path.join(dir, name), file.data)
-      parts.push(`images/${name} ${file.width}w`)
     }
-    const largest = made[0]
-    return { src: `images/${stamp}-${largest.target}.webp`, srcset: parts.reverse().join(', '), width: largest.width, height: largest.height }
+    return attrsOf(dir, hash)
   } catch (err) {
     if (err.status) throw err
     throw fail(400, 'That image could not be read.')
