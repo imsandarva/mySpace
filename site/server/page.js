@@ -23,7 +23,7 @@ const blurb = (post) => {
   return text.length > 180 ? `${text.slice(0, 177).trim()}…` : text
 }
 
-const shell = ({ title, description, cssHref, canonical, image, extra = '', body }) => `<!DOCTYPE html>
+const shell = ({ title, description, cssHref, canonical, image, extra = '', body, editLink = '' }) => `<!DOCTYPE html>
 <html lang="en" class="is-unified">
 <head>
   <meta charset="UTF-8" />
@@ -38,6 +38,7 @@ const shell = ({ title, description, cssHref, canonical, image, extra = '', body
 </head>
 <body class="essay">
   <a class="skip" href="#article">Skip to content</a>
+  ${editLink}
   <header class="site-header">
     <div class="wrap site-header-row">${renderSiteRail({ prefix: '../../', currentSection: 'writings' })}</div>
   </header>
@@ -96,19 +97,20 @@ export const renderArticle = ({ post, cssHref, edit = false, more: next = [] }) 
   const image = post.og ? abs(`writing/${post.slug}/${post.og}`) : abs(featurePhotoSitePath)
   const ogSize = post.og ? { width: 1200, height: 630 } : null
   const { banner, doc } = articleHero(post)
+  const editLink = edit ? `<a class="piece-edit" href="../../#/write/${esc(post.id)}">Edit</a>` : ''
   const body = `<article class="piece">
     <div class="piece-stack">
       <header class="piece-head">
-        <h1 class="piece-title">${esc(post.title)}</h1>
-        <p class="piece-meta piece-date"><time datetime="${esc(post.published)}">${esc(formatDate(post.published))}</time>${edit ? `<a class="piece-edit" href="../../#/write/${esc(post.id)}">Edit</a>` : ''}</p>
+        <h1 class="piece-title article-title">${esc(post.title)}</h1>
+        <p class="piece-meta piece-date article-date"><time datetime="${esc(post.published)}">${esc(formatDate(post.published))}</time></p>
         ${post.subtitle ? `<p class="piece-dek">${esc(post.subtitle)}</p>` : ''}
       </header>
       ${banner}
-      <div class="prose post-content">${renderDoc(doc, (src) => `./${src}`)}</div>
+      <div class="prose post-content article-body">${renderDoc(doc, (src) => `./${src}`)}</div>
       ${ending(next)}
     </div>
   </article>`
-  return shell({ title: `${post.title} — ${site.name}`, description, cssHref, canonical, image, extra: tags(post, description, canonical, image, ogSize), body })
+  return shell({ title: `${post.title} — ${site.name}`, description, cssHref, canonical, image, extra: tags(post, description, canonical, image, ogSize), body, editLink })
 }
 
 export const renderMissing = (cssHref) => shell({

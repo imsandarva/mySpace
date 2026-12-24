@@ -51,8 +51,8 @@ export default function Sheet({ id, piece, status, live, error, onChange, onPubl
       >
         <div className="piece-stack">
           <header className="piece-head">
-            <textarea ref={title} className="write-title piece-title" rows={1} value={piece.title} placeholder="Untitled" aria-label="Title" spellCheck onChange={(e) => onChange({ title: e.target.value.replace(/\n/g, ' ') })} onKeyDown={toDate} />
-            <p className="piece-meta piece-date"><DateField value={piece.published} onChange={(published) => onChange({ published })} /></p>
+            <textarea ref={title} className="write-title piece-title article-title" rows={1} value={piece.title} placeholder="Untitled" aria-label="Title" spellCheck onChange={(e) => onChange({ title: e.target.value.replace(/\n/g, ' ') })} onKeyDown={toDate} />
+            <p className="piece-meta piece-date article-date"><DateField value={piece.published} onChange={(published) => onChange({ published })} /></p>
           </header>
           <textarea ref={dek} className="write-dek piece-dek" rows={1} value={piece.subtitle} placeholder="Add a subtitle" aria-label="Subtitle" spellCheck onChange={(e) => onChange({ subtitle: e.target.value.replace(/\n/g, ' ') })} onKeyDown={toBody} />
           <Editor id={id} doc={piece.doc} onChange={(doc) => onChange({ doc })} onError={onError} onBusy={setAdding} insertRef={insert} focusRef={focus} onPickImage={() => file.current?.click()} />

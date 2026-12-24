@@ -55,34 +55,51 @@ html.is-unified:has(body.essay) { --paper: #ffffff; }
   text-align: center;
 }
 
-/* ── Title & date (tx38 / tx39) ─────────────────────────────────────────────── */
+/* ── Article typography (fixed Inter spec) ─────────────────────────────────── */
 
-.piece-title, .write-title {
+.article-title,
+.piece-title,
+.write-title {
   margin: 0;
   font-family: var(--art-font);
+  font-size: 72px;
   font-weight: 700;
-  font-size: clamp(2.75rem, 2rem + 3.2vw, 4.5rem);
-  line-height: 1.2;
-  letter-spacing: -0.053em;
-  color: var(--art-ink);
+  line-height: 86.4px;
+  letter-spacing: -3.8px;
+  color: #001122;
   text-wrap: balance;
   text-align: center;
 }
 
-.piece-date, .piece-head .piece-meta {
+.article-date,
+.piece-date,
+.piece-head .piece-meta {
   justify-content: center;
-  gap: 0.75rem;
   margin: 0;
   font-family: var(--art-font);
+  font-size: 14px;
   font-weight: 700;
-  font-size: 0.875rem;
-  line-height: 1.2;
-  letter-spacing: -0.014em;
-  color: var(--art-date);
+  line-height: 16.8px;
+  letter-spacing: -0.2px;
+  color: #999999;
 }
 
 .piece-head .piece-meta time { font: inherit; color: inherit; font-variant-numeric: tabular-nums; }
-.piece-edit { font-weight: 500; color: var(--chrome-nav-link, #007aff); }
+
+/* Dev preview only — pinned to the viewport’s right edge. */
+body.essay .piece-edit {
+  position: fixed;
+  top: max(var(--chrome-nav-pad-top, 2.05rem), env(safe-area-inset-top));
+  right: max(var(--pad), env(safe-area-inset-right));
+  z-index: 30;
+  padding: 0.35rem 0;
+  font-family: var(--art-font);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--chrome-nav-link, #007aff);
+  text-decoration: none;
+}
 
 .piece-dek, .write-dek {
   margin: 0;
@@ -118,24 +135,45 @@ html.is-unified:has(body.essay) { --paper: #ffffff; }
   object-fit: cover;
 }
 
-/* ── Prose (post-content) ──────────────────────────────────────────────────── */
+/* ── Prose (post-content / article-body) ───────────────────────────────────── */
 
-.prose {
+.article-body,
+.prose.post-content {
   width: 100%;
   font-family: var(--art-font);
+  font-size: 18px;
   font-weight: 400;
-  font-size: 1.125rem;
-  line-height: 2;
-  letter-spacing: normal;
-  color: var(--art-body);
+  line-height: 36px;
+  letter-spacing: 0;
+  color: #333333;
   text-align: start;
   overflow-wrap: break-word;
 }
 
-.prose p { margin: 0; text-wrap: pretty; white-space: pre-wrap; }
+.article-body p,
+.prose.post-content p { margin: 0; text-wrap: pretty; white-space: pre-wrap; font: inherit; letter-spacing: inherit; color: inherit; }
 .prose > :not(:first-child) { margin-top: 0; }
-.prose strong { font-weight: 700; }
-.prose em { font-style: italic; }
+
+.article-body em,
+.prose.post-content em {
+  font-family: var(--art-font);
+  font-size: 18px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 36px;
+  letter-spacing: 0;
+  color: #333333;
+}
+
+.article-body strong,
+.prose.post-content strong {
+  font-family: var(--art-font);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 36px;
+  letter-spacing: 0;
+  color: #333333;
+}
 
 .prose a {
   color: var(--art-link);

@@ -22,10 +22,12 @@ Static reading pages share the **unified chrome** (`html.is-unified`): lowercase
 
 | Role | Spec |
 | --- | --- |
-| Title | Inter 700, up to 72px, −3.8px tracking, `#001122`, centered |
-| Date | Inter 700, 14px, `#999999`, centered under title |
+| Title (`.article-title`) | Inter 700, 72px / 86.4px, −3.8px, `#001122`, centered |
+| Date (`.article-date`) | Inter 700, 14px / 16.8px, −0.2px, `#999999`, centered |
+| Body (`.article-body`) | Inter 400, 18px / 36px, 0 tracking, `#333333`; `em` / `strong` same size and line-height (400 italic / 700) |
 | Hero | First in-content figure (or `og` fallback), 10px radius, cover |
-| Body | Inter 400, 18px / 36px, `#333333`; links `#0099ff`, no underline |
+| Links in body | `#0099ff`, no underline |
+| Dev Edit | Fixed top-right (`var(--pad)` from screen edge) on article pages when the dev server renders with `edit: true` |
 | Ending | More writings + way back; same Inter scale as the writings feed |
 
 The editor desk wears the same CSS (`article.css`); subtitle is editor-only (lists and meta still use it). Wide figures are visual-only — the column is always the art measure.
