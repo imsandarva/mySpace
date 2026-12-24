@@ -1,6 +1,6 @@
 /* WebGL-off nudge — centered card, rises from below the viewport (#/readings). */
 
-:root { --wgl-dur: 420ms; }
+:root { --wgl-dur: 640ms; }
 
 html.wgl-sheet-open { overflow: hidden; }
 
