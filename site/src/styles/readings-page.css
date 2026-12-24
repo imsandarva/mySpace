@@ -52,10 +52,11 @@
 .is-unified.is-route-readings .slot-box .bk-currently {
   position: absolute;
   left: 0.12rem;
-  bottom: 0;
+  top: 100%;
+  margin-top: -0.85rem;
   z-index: 2;
   pointer-events: none;
-  transform: translateY(calc(100% + 0.14rem)) rotate(-1.35deg) scale(0.9);
+  transform: rotate(-1.35deg) scale(0.9);
   transform-origin: left top;
 }
 .is-unified.is-route-readings .slot-box .bk-currently .book-currently { margin-top: 0; transform: none; }
