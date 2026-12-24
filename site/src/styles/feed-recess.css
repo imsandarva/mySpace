@@ -1,0 +1,36 @@
+/* Sibling recess — hovered feed row lifts slightly; peers soften with a light blur (see rest.css history). */
+
+.is-unified.is-route-writings {
+  --feed-recess: 520ms var(--ease-settle);
+  --feed-recess-lift: 420ms var(--ease-settle);
+  --feed-recess-lift-scale: 1.02;
+  --feed-recess-scale: 0.993;
+  --feed-recess-blur: 2.5px;
+}
+
+.is-unified.is-route-writings .wr-feed { overflow: visible; }
+
+.is-unified.is-route-writings .wr-feed-item {
+  position: relative;
+  z-index: 0;
+  transform: translate3d(0, 0, 0) scale(1);
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform var(--feed-recess-lift), filter var(--feed-recess), opacity var(--fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .is-unified.is-route-writings .wr-feed-item:is(:hover, :focus-visible) {
+    z-index: 1;
+    transform: translate3d(0, 0, 0) scale(var(--feed-recess-lift-scale));
+  }
+
+  .is-unified.is-route-writings .wr-feed:has(.wr-feed-item:is(:hover, :focus-visible)) .wr-feed-item:not(:is(:hover, :focus-visible)) {
+    filter: blur(var(--feed-recess-blur));
+    transform: translate3d(0, 0, 0) scale(var(--feed-recess-scale));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-unified.is-route-writings .wr-feed-item { transition: opacity var(--fast); }
+}
