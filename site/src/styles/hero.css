@@ -25,25 +25,31 @@
   padding-block: clamp(0.35rem, 0.1rem + 0.8vw, 1rem) clamp(3rem, 2rem + 5vw, 6rem);
 }
 
+/* Home masthead type — fixed Inter spec (title + description stack). */
 .home-greeting {
-  font: var(--w-semibold) clamp(1.65rem, 1.25rem + 1.35vw, 2.125rem) / 1.15 var(--font-text);
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  font-family: var(--font-essay-ui);
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 60px;
+  letter-spacing: -2.1px;
+  color: #111111;
 }
 
-.home-voice {
+.home-voice,
+.home-story {
   max-width: 32rem;
-  font: var(--w-regular) clamp(0.98rem, 0.92rem + 0.25vw, 1.0625rem) / 1.55 var(--font-text);
-  color: var(--ink-2);
+  font-family: var(--font-essay-ui);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 30px;
+  letter-spacing: -0.7px;
+  color: #888888;
 }
 
 .home-story {
   display: grid;
   gap: 1.35em;
-  max-width: 32rem;
   margin-top: clamp(0.65rem, 0.25rem + 1.2vw, 1.35rem);
-  font: var(--w-regular) clamp(0.98rem, 0.92rem + 0.25vw, 1.0625rem) / 1.58 var(--font-text);
-  color: var(--ink-2);
 }
 
 .home-portrait { width: var(--home-portrait-w); margin-top: clamp(0.35rem, 0.1rem + 0.6vw, 0.85rem); }
