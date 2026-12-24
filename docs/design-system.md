@@ -72,7 +72,7 @@ To retune the site's voice, change tokens only: swap a family (`--font-display` 
 
 ## Writings archive (`#/writings`)
 
-The **header rail stays left-aligned on every route** (`site-chrome.css`: `--pad` + `--chrome-nav-inset-start`; top air via `--chrome-nav-pad-top`, generous space under the links via `--chrome-nav-pad-bottom` without shifting the bar up; never centered). Nav links use `--chrome-nav-link` (#007AFF) at regular weight and a large fluid `--chrome-nav-size` (about 22–28px); no hairline under the header. The writings **feed only** is a centered 40rem column (`writings-page.css`): large lowercase `writings.` title, then newest-first rows with a square thumb (14px radius), semibold title, and long month date. In-content `home-link` rows keep site ultramarine (`--blue`).
+The **header rail stays left-aligned on every route** (`site-chrome.css`: `--pad` + `--chrome-nav-inset-start`; top air via `--chrome-nav-pad-top`, generous space under the links via `--chrome-nav-pad-bottom` without shifting the bar up; never centered). Nav links use `--chrome-nav-link` (#007AFF) at regular weight and a large fluid `--chrome-nav-size` (about 22–28px); no hairline under the header. The writings **feed** is a centered 40rem column (`writings-page.css`): a display-scale lowercase `writings.` title, then newest-first rows with a square thumb (14px radius), semibold title, and long month date. In dev, `WritingsPageToolbar` sits in the same full-width head row as `writings.`, with the title aligned to the feed column and Drafts / + Write flush to the right page edge (`var(--pad)`). In-content `home-link` rows keep site ultramarine (`--blue`).
 
 ## Motion language
 

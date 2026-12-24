@@ -1,28 +1,39 @@
 /* Writings route — centered column, square thumbs, title + long date (farza.com/blog). */
 
-.is-unified .wr-page {
-  width: min(calc(100% - 2 * var(--pad)), min(40rem, 100%));
-  margin-inline: auto;
-  padding-block: clamp(0.35rem, 0.1rem + 0.8vw, 1rem) clamp(3.5rem, 2.5rem + 5vw, 7rem);
-}
+:root.is-unified.is-route-writings { --wr-measure: min(40rem, calc(100% - 2 * var(--pad))); }
 
-.wr-page-head { margin-bottom: clamp(2.25rem, 1.5rem + 2.5vw, 3.35rem); }
+.is-unified.is-route-writings .wr-page-head {
+  margin-bottom: clamp(2.35rem, 1.55rem + 2.75vw, 3.65rem);
+  padding-block: clamp(0.35rem, 0.1rem + 0.8vw, 1rem) 0;
+}
 
 .wr-page-head-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 0.75rem 1.25rem;
+  padding-inline: var(--pad);
 }
 
 .wr-page-title {
-  font: var(--w-semibold) clamp(2rem, 1.45rem + 1.75vw, 2.75rem) / 1.12 var(--font-text);
-  letter-spacing: -0.024em;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: var(--wr-measure);
+  margin-inline-start: max(0px, calc((100% - var(--wr-measure)) / 2));
+  font: var(--w-semibold) clamp(2.85rem, 1.75rem + 4.6vw, 4.75rem) / 1.04 var(--font-text);
+  letter-spacing: -0.032em;
   color: var(--ink);
+  text-wrap: balance;
 }
 
-.wr-page-head .author-bar { margin-left: auto; }
+.wr-page-head-row .author-bar { flex: none; align-items: flex-end; gap: 0.55rem; }
+
+.is-unified .wr-page {
+  width: min(calc(100% - 2 * var(--pad)), min(40rem, 100%));
+  margin-inline: auto;
+  padding-block: 0 clamp(3.5rem, 2.5rem + 5vw, 7rem);
+}
 
 .wr-feed { display: flex; flex-direction: column; gap: clamp(1.75rem, 1.15rem + 1.6vw, 2.35rem); }
 
