@@ -22,7 +22,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 - `useRoute.js` — keeps route state in sync with `location.hash`. Every change runs inside a native **View Transition** (`lib/viewTransition.js`), skipped under reduced motion.
 - `scroll.js` — scroll policy: home resumes where you left it; every other page starts at the top.
 - `views.js` — route name → page component. Adding a page = one row in `routes.js` + one line here.
-- `Shell.jsx` — skip link, `SiteHeader`, `<main>`, `SiteFooter`; sets `document.title` and `is-unified` on `<html>` for home, readings, and writings (`app/chrome.js`).
+- `Shell.jsx` — skip link, `SiteHeader`, `<main>`; sets `document.title` and `is-unified` on `<html>` for home, readings, and writings (`app/chrome.js`). (`SiteFooter.jsx` remains unused until contact is designed back in.)
 - `siteNav.js` + `features/chrome/SiteNav.jsx` — one lowercase nav rail site-wide.
 
 ## Features
@@ -30,7 +30,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 | Folder | Responsibility |
 | --- | --- |
 | `features/home` | `HomePage`, `Hero` (lead → portrait → story), `HomeLead`, `HomePortrait`, `HomeStory`, `HomeNav`, `HomeLink`; copy in `data/home.js`, paragraphs in `data/homeStory.js` |
-| `features/writings` | Preview (lead + rows), archive grouped by year, shared `WritingItem` |
+| `features/writings` | Preview (lead + rows), archive feed (`WritingFeed`, `WritingFeedItem`), legacy `WritingItem` for home preview |
 | `features/readings` | The 3D collection — see [reading-collection.md](reading-collection.md) |
 | `features/pin` | Hidden Pinterest widget comparison (`#/pin`), outside the shell |
 

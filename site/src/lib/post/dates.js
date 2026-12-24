@@ -1,6 +1,7 @@
 /* Reader-facing dates are a calendar day, chosen by the writer. `updatedAt` is separate and never shown. */
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 export const isISODate = (s) => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return false
@@ -13,6 +14,12 @@ export const formatDate = (iso) => {
   if (!isISODate(iso)) return ''
   const [y, m, d] = iso.split('-').map(Number)
   return `${MONTHS[m - 1]} ${d}, ${y}`
+}
+
+export const formatDateLong = (iso) => {
+  if (!isISODate(iso)) return ''
+  const [y, m, d] = iso.split('-').map(Number)
+  return `${MONTHS_LONG[m - 1]} ${d}, ${y}`
 }
 
 /* Local calendar day, so an evening in Nepal doesn't roll over to tomorrow. */
