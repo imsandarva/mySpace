@@ -8,6 +8,7 @@
   --art-date: #999999;
   --art-link: #0099ff;
   --art-font: var(--font-essay-ui);
+  --art-img-elevate: 0 2px 4px rgb(0 17 34 / 0.08), 0 10px 28px -6px rgb(0 17 34 / 0.16), 0 0 0 1px rgb(0 17 34 / 0.07);
 }
 
 html:has(body.essay),
@@ -131,9 +132,10 @@ body.essay .piece-edit {
 
 .piece-hero {
   width: 100%;
-  border-radius: 10px;
-  overflow: hidden;
-  background: var(--paper-deep);
+  margin: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
 }
 
 .piece-hero img {
@@ -142,6 +144,8 @@ body.essay .piece-edit {
   height: auto;
   max-height: min(46.375rem, 88svh);
   object-fit: cover;
+  border-radius: 10px;
+  box-shadow: var(--art-img-elevate);
 }
 
 .piece-hero figcaption {
@@ -229,12 +233,20 @@ body.essay .piece-edit {
 .prose .fig {
   width: 100%;
   margin: 2rem 0 0;
-  border-radius: 10px;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .prose .fig.is-wide { width: 100%; margin-inline: 0; }
-.prose .fig img { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--paper-deep); }
+
+.prose .fig img,
+.prose .fig .fig-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: var(--paper-deep);
+  box-shadow: var(--art-img-elevate);
+}
 
 .prose .fig figcaption {
   margin: 0.55rem 0 0;
