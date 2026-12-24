@@ -5,6 +5,7 @@ import BookFlat from '../book/BookFlat'
 import { focusStore, useFocus } from '../focus/focusStore'
 import { useBookEngine } from '../view/engineStore'
 import BookView from '../view/BookView'
+import ArchiveCurrentlyMark from './ArchiveCurrentlyMark'
 
 /* Resting pose when a layout doesn't prescribe one: the book's own turn, a slight look down at its top edge. */
 export const restOf = (book) => ({ yaw: (book.shape.ry * Math.PI) / 180, pitch: 0.17 })
@@ -43,7 +44,10 @@ export default function BookSlot({ as: Tag = 'li', book, rest = restOf(book), ti
         onFocus={(e) => e.target.matches(':focus-visible') && setHover(true)}
         onBlur={() => setHover(false)}
       >
-        <span ref={boxRef} className="slot-box">{flat && <BookFlat book={book} />}</span>
+        <span ref={boxRef} className="slot-box">
+          {flat && <BookFlat book={book} />}
+          {book.current && caption ? <ArchiveCurrentlyMark /> : null}
+        </span>
         <BookView elRef={boxRef} book={book} tier={tier} rest={rest} fill={fill} hover={hover && !focus.slug} away={away} faded={others} reveal={reveal} active={persist || near} onReady={setLive} />
         {caption}
         {note}
