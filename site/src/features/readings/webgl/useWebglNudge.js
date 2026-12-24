@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useBookEngine } from '../view/engineStore'
 
-const EXIT_MS = 280
+const EXIT_MS = 265
 
 /* #/readings: show when 3D is unavailable; hide only after Okay and the exit animation finishes. */
 export function useWebglNudge() {
@@ -9,6 +9,8 @@ export function useWebglNudge() {
   const [dismissed, setDismissed] = useState(false)
   const [visible, setVisible] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const closeTimer = useRef(0)
+  const isClosing = useRef(false)
 
   const shouldOffer = status === 'unsupported' && !dismissed
 
@@ -20,20 +22,30 @@ export function useWebglNudge() {
   }, [shouldOffer])
 
   useEffect(() => {
-    document.documentElement.classList.toggle('wgl-sheet-open', mounted && visible)
+    document.documentElement.classList.toggle('wgl-sheet-open', mounted)
     return () => document.documentElement.classList.remove('wgl-sheet-open')
-  }, [mounted, visible])
+  }, [mounted])
+
+  const settleClose = () => {
+    if (!isClosing.current) return
+    isClosing.current = false
+    if (closeTimer.current) { clearTimeout(closeTimer.current); closeTimer.current = 0 }
+    setMounted(false)
+    setDismissed(true)
+  }
 
   const dismiss = () => {
+    isClosing.current = true
     setVisible(false)
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => { setMounted(false); setDismissed(true) }, EXIT_MS)
+    closeTimer.current = window.setTimeout(settleClose, EXIT_MS + 50)
   }
 
   const onTransitionEnd = (e) => {
     if (visible || e.currentTarget !== e.target || e.propertyName !== 'transform') return
-    setMounted(false)
-    setDismissed(true)
+    settleClose()
   }
+
+  useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current) }, [])
 
   return { mounted, visible, dismiss, onTransitionEnd }
 }
