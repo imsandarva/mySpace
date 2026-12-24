@@ -123,11 +123,6 @@
 
 .is-unified .book-currently-text { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: lowercase; }
 
-.is-unified .fl-stage {
-  border-radius: 4px;
-  box-shadow: 0 20px 50px -32px rgb(18 22 43 / 0.55);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .is-unified.is-route-readings .rd-page-head { animation: rise 760ms var(--ease) both; }
   .is-unified.is-route-readings .rd-page .book-grid { animation: rise 860ms var(--ease) 80ms both; }

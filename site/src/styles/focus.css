@@ -24,7 +24,10 @@
 
 /* The book's box: big enough to turn comfortably, with room around it so no angle clips. A drag here rotates; elsewhere the page scrolls. */
 .fl-book { display: flex; flex-direction: column; align-items: center; }
-.fl-stage { position: relative; height: min(26rem, 52svh); aspect-ratio: 1 / 1.04; max-width: 100%; touch-action: none; cursor: grab; border-radius: 10px; user-select: none; -webkit-user-select: none; }
+/* Invisible hit target for drag/keyboard — the book floats on the page; no frame or shadow chrome. */
+.fl-stage { position: relative; height: min(26rem, 52svh); aspect-ratio: 1 / 1.04; max-width: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; background: transparent; }
+.fl-stage:focus { outline: none; }
+.fl-stage:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; border-radius: 2px; }
 .fl-stage[data-dragging='true'] { cursor: grabbing; }
 @media (min-width: 860px) { .fl-stage { height: min(36rem, 70svh); } }
 .fl-stage > .flat { inset: 8% 20%; }
