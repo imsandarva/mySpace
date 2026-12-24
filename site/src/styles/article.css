@@ -23,8 +23,9 @@ html:has(body.essay) { color-scheme: light; }
 body.essay.is-unified,
 html.is-unified:has(body.essay) { --paper: #ffffff; }
 
-/* Article only: less air under the rail (nav top/size untouched); title sits closer to chrome. */
-html.is-unified:has(body.essay) .site-header {
+/* Article + write desk: less air under the rail (nav top/size untouched); title sits closer to chrome. */
+html.is-unified:has(body.essay) .site-header,
+html.is-unified.is-route-write .site-header {
   padding-bottom: clamp(1.15rem, 0.8rem + 1.15vw, 1.85rem);
 }
 

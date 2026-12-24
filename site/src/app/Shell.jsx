@@ -9,6 +9,7 @@ export default function Shell({ route, children }) {
   const onHome = route.name === 'home'
   const onReadings = route.name === 'readings'
   const onWritings = route.name === 'writings'
+  const onWrite = route.name === 'write'
   const unified = hasUnifiedChrome(route)
   useHoverEntryTone(onReadings || onWritings)
 
@@ -19,10 +20,13 @@ export default function Shell({ route, children }) {
     root.classList.toggle('is-route-home', onHome)
     root.classList.toggle('is-route-readings', onReadings)
     root.classList.toggle('is-route-writings', onWritings)
+    root.classList.toggle('is-route-write', onWrite)
+    document.body.classList.toggle('essay', onWrite)
     return () => {
-      root.classList.remove('is-unified', 'is-route-home', 'is-route-readings', 'is-route-writings')
+      root.classList.remove('is-unified', 'is-route-home', 'is-route-readings', 'is-route-writings', 'is-route-write')
+      document.body.classList.remove('essay')
     }
-  }, [unified, onHome, onReadings, onWritings])
+  }, [unified, onHome, onReadings, onWritings, onWrite])
 
   return (
     <>

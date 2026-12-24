@@ -30,7 +30,7 @@ Static reading pages share the **unified chrome** (`html.is-unified`): lowercase
 | Dev Edit | Fixed top-right (`var(--pad)` from screen edge) on article pages when the dev server renders with `edit: true` |
 | Ending | More writings + way back; same Inter scale as the writings feed |
 
-The editor desk wears the same CSS (`article.css`); subtitle is editor-only (lists and meta still use it). Wide figures are visual-only — the column is always the art measure.
+The write desk (`#/write`) is the same page: unified rail, white field, identical title/date/hero/body. Publish and settings sit on the right edge. Subtitle is edited in Settings (listings still use it). The first figure is marked `is-hero` so crop, caption, and spacing match the published banner. Wide figures are visual-only — the column is always the art measure.
 
 ## Typography
 

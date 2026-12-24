@@ -22,7 +22,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 - `useRoute.js` — keeps route state in sync with `location.hash`. Every change runs inside a native **View Transition** (`lib/viewTransition.js`), skipped under reduced motion.
 - `scroll.js` — scroll policy: home resumes where you left it; every other page starts at the top.
 - `views.js` — route name → page component. Adding a page = one row in `routes.js` + one line here.
-- `Shell.jsx` — skip link, `SiteHeader`, `<main>`; sets `document.title` and `is-unified` on `<html>` for home, readings, and writings (`app/chrome.js`). (`SiteFooter.jsx` remains unused until contact is designed back in.)
+- `Shell.jsx` — skip link, `SiteHeader`, `<main>`; sets `document.title` and `is-unified` on `<html>` for home, readings, writings, and the write desk (`app/chrome.js`). On `#/write`, `body.essay` is set so the desk shares article spacing. (`SiteFooter.jsx` remains unused until contact is designed back in.)
 - `siteNav.js` + `features/chrome/SiteNav.jsx` — one lowercase nav rail site-wide.
 
 ## Features
@@ -36,7 +36,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 
 ## Writing desk
 
-Dev only (`#/write`, `#/drafts`) — these routes are not in the production bundle. A piece is JSON (`lib/post/schema.js`); `lib/post/markup.js` renders it to the reading page, and the editor wears that same CSS.
+Dev only (`#/write`, `#/drafts`) — these routes are not in the production bundle. A piece is JSON (`lib/post/schema.js`); `lib/post/markup.js` renders it to the reading page. The desk wears the same unified rail, white field, and `article.css` stack (title, date, first-figure hero, body). Author controls (save state, settings, publish) sit on the right edge; subtitle lives in Settings because the article page does not show it.
 
 A figure is one block (image, alt, caption, layout). The **first figure** in a piece is promoted to the farza-style hero banner on the reading page (`lib/post/heroFigure.js` + `renderHeroFigure` in `markup.js`), **including its caption**; if there is no figure, `og` is used. `layout` (`column` / `wide`) remains in the editor; on the published page all figures share the 600px art column. Upload keeps three WebP widths — 800, 1600, 2400. Static HTML is composed in `server/page.js` with the same unified nav as the SPA (`server/navHtml.js`). Copy-link feedback morphs the share button label in place (`server/share.js` — no separate status line).
 

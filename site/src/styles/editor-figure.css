@@ -2,8 +2,8 @@
    so selecting, captioning and describing an image never moves the words around it. */
 
 .write .prose .fig { cursor: default; }
-.fig-frame { position: relative; border-radius: 4px; outline: 1.5px solid transparent; outline-offset: 5px; transition: outline-color var(--fast); }
-.fig.is-selected .fig-frame { outline-color: rgb(18 22 43 / 0.6); }
+.fig-frame { position: relative; border-radius: 10px; outline: 1.5px solid transparent; outline-offset: 5px; transition: outline-color var(--fast); }
+.write .ProseMirror:focus-within .fig.is-selected .fig-frame { outline-color: rgb(0 17 34 / 0.45); }
 .fig-frame img { user-select: none; -webkit-user-drag: none; }
 
 /* Tools float over the picture's corner: shown when the figure is selected, hovered, or holds focus.
@@ -11,12 +11,15 @@
 .fig-tools {
   position: absolute; top: 0.65rem; right: 0.65rem; z-index: 1;
   display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px; max-width: calc(100% - 1.3rem); padding: 3px;
-  background: rgb(255 253 249 / 0.96); border: 1px solid var(--rule); border-radius: 8px;
+  background: rgb(255 255 255 / 0.96); border: 1px solid rgb(0 17 34 / 0.1); border-radius: 8px;
   box-shadow: 0 6px 18px -6px rgb(18 22 43 / 0.28);
   opacity: 0; pointer-events: none; transition: opacity var(--fast);
 }
 .fig-sep { width: 1px; align-self: stretch; margin: 0.28rem 0.15rem; background: var(--rule); }
-.fig.is-selected .fig-tools, .fig:focus-within .fig-tools { opacity: 1; pointer-events: auto; }
+/* Tools and the selection ring only while the body has the caret — otherwise the desk matches the published page. */
+.write .ProseMirror:focus-within .fig.is-selected .fig-tools,
+.write .ProseMirror:focus-within .fig:focus-within .fig-tools { opacity: 1; pointer-events: auto; }
+.write .ProseMirror:not(:focus-within) .fig.is-selected .fig-frame { outline-color: transparent; }
 .fig-tools button { padding: 0.32rem 0.6rem; border-radius: 5px; font: var(--text-meta); color: var(--ink-2); transition: background var(--fast), color var(--fast); }
 .fig-tools button.has-alt { color: var(--blue); }
 .fig-tools .fig-width { padding: 0.28rem 0.55rem; border-radius: 5px; color: var(--ink-3); white-space: nowrap; transition: color var(--fast), background var(--fast), box-shadow var(--fast); }
@@ -25,7 +28,7 @@
 .fig-alt {
   position: absolute; left: 0.65rem; right: 0.65rem; bottom: 0.65rem; z-index: 1;
   display: flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.35rem 0.3rem 0.85rem;
-  background: rgb(255 253 249 / 0.97); border: 1px solid var(--rule); border-radius: 10px;
+  background: rgb(255 255 255 / 0.97); border: 1px solid rgb(0 17 34 / 0.1); border-radius: 10px;
   box-shadow: 0 8px 22px -8px rgb(18 22 43 / 0.32);
 }
 .fig-alt input { flex: 1; min-width: 0; height: 2rem; border: 0; background: transparent; font: var(--text-ui); color: var(--ink); caret-color: var(--blue); }

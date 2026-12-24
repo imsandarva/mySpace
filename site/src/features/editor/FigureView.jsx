@@ -12,12 +12,24 @@ const withBase = (base, srcset) => String(srcset || '').split(',').map((part) =>
 
 const stop = (e) => e.stopPropagation() // typing in a field must not reach the editor
 
+/* First figure in the piece is the published hero — mark it so the desk can wear the same banner. */
+const isHeroFigure = (editor, getPos) => {
+  try {
+    const pos = getPos()
+    if (typeof pos !== 'number') return false
+    let first = null
+    editor.state.doc.descendants((node, at) => { if (first == null && node.type.name === 'figure') { first = at; return false } return first == null })
+    return first === pos
+  } catch { return false }
+}
+
 /* The figure, as a writer sees it: the same image and caption a reader gets. Its tools (alt text, remove) exist only
    while it is selected, hovered or has focus, and float over the image, so nothing around it ever moves. */
 export default function FigureView({ node, updateAttributes, selected, deleteNode, editor, getPos }) {
   const base = useContext(MediaBase)
   const { src, srcset, width, height, alt, caption, layout } = node.attrs
   const wide = layout === 'wide'
+  const hero = isHeroFigure(editor, getPos)
   const [altOpen, setAltOpen] = useState(false)
   const cap = useRef(null)
   useAutosize(cap, caption)
@@ -31,7 +43,7 @@ export default function FigureView({ node, updateAttributes, selected, deleteNod
   const onAltKey = (e) => { stop(e); if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); setAltOpen(false) } }
 
   return (
-    <NodeViewWrapper as="figure" className={`fig${wide ? ' is-wide' : ''}${selected ? ' is-selected' : ''}${caption ? ' has-caption' : ''}`}>
+    <NodeViewWrapper as="figure" className={`fig${wide ? ' is-wide' : ''}${hero ? ' is-hero' : ''}${selected ? ' is-selected' : ''}${caption ? ' has-caption' : ''}`}>
       <div className="fig-frame" data-drag-handle>
         <img src={`${base}${src}`} srcSet={withBase(base, srcset) || undefined} sizes={FIGURE_SIZES[wide ? 'wide' : 'column']} alt={alt || ''} width={width || undefined} height={height || undefined} draggable="false" />
         <div className="fig-tools" onMouseDown={stop}>

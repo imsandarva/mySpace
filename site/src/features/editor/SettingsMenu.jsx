@@ -8,7 +8,7 @@ import Icon from './icons'
 
 /* The less-used things about a piece, one click away and out of the page: how its link looks when shared, where it lives,
    and the two ways to take it back. Link preview defaults to the first image, then the site image. */
-export default function SettingsMenu({ id, piece, live, onPreview, onClear, onUnpublish, onDelete, onError }) {
+export default function SettingsMenu({ id, piece, live, onPreview, onClear, onSubtitle, onUnpublish, onDelete, onError }) {
   const [open, setOpen] = useState(false)
   const [armed, setArmed] = useState(null)
   const [copied, setCopied] = useState(false)
@@ -56,6 +56,11 @@ export default function SettingsMenu({ id, piece, live, onPreview, onClear, onUn
       </button>
       {open && (
         <div className="pop set-pop" role="dialog" aria-label="Settings">
+          <section>
+            <h2 className="set-label">Subtitle</h2>
+            <input className="set-input" value={piece.subtitle || ''} placeholder="Optional line for the writings list" aria-label="Subtitle" onChange={(e) => onSubtitle?.(e.target.value.replace(/\n/g, ' '))} />
+            <p className="set-note">Shown on the writings list. The article page does not print it.</p>
+          </section>
           <section>
             <h2 className="set-label">Link preview</h2>
             <div className="set-card">

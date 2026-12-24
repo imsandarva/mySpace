@@ -11,7 +11,7 @@ export default function WriteDesk({ id }) {
     return (
       <div className="write">
         <p className="write-opening">{error || 'Opening…'}</p>
-        {error && <a className="back write-opening-back" href="#/writings">Writings</a>}
+        {error && <a className="write-opening-back" href="#/writings">writings</a>}
       </div>
     )
   }

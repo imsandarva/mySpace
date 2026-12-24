@@ -1,8 +1,6 @@
-/* The writing desk, dev only. The type of the piece itself lives in article.css and is shared with the reading page,
-   so what you write is what is read. This file is only the chrome around it: the bar, the sheet's fields, notices.
-   Menus are in editor-menus.css; the figure in editor-figure.css. */
+/* The writing desk, dev only. The piece itself lives in article.css so the desk is the reading page.
+   This file is only the author rail, field behaviour, and notices. Menus: editor-menus.css. Figures: editor-figure.css. */
 
-/* The desk's chrome is Inter. The piece itself matches the reader's farza-style article.css. */
 .write {
   min-height: 100svh;
   --font-text: var(--font-essay-ui);
@@ -10,107 +8,130 @@
   --text-meta: var(--w-regular) var(--fs-essay-meta) / var(--lh-meta) var(--font-essay-ui);
 }
 
-/* ── The bar ─────────────────────────────────────────────────────────────── */
+/* ── Author rail — pinned to the viewport’s right edge, like Edit on the preview ─ */
 .write-bar {
-  position: sticky; top: 0; z-index: 30;
-  display: flex; align-items: center; gap: 0.9rem;
-  height: var(--header-h); padding-inline: var(--pad);
-  background: var(--paper);
-  box-shadow: 0 1px 0 transparent;
-  transition: box-shadow var(--fast);
+  position: fixed;
+  top: max(var(--chrome-nav-pad-top, 2.05rem), env(safe-area-inset-top));
+  right: max(var(--pad), env(safe-area-inset-right));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
 }
-.write-bar.is-scrolled { box-shadow: 0 1px 0 var(--rule); }
 
-.write-back {
-  display: inline-flex; align-items: center;
-  margin-left: -0.6rem; padding: 0.55rem 0.6rem; border-radius: 6px;
-  font: var(--text-ui); line-height: 1; color: var(--ink-2);
-  transition: color var(--fast), background var(--fast);
+.write-status {
+  font-family: var(--art-font, var(--font-essay-ui));
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #999999;
+  white-space: nowrap;
 }
-.write-back .arrow { transition: transform var(--fast); }
+.write-status[data-state='error'] { color: var(--accent-rose); font-weight: 600; }
+.write-status[data-state='saving'],
+.write-status[data-state='publishing'] { color: #666666; }
 
-/* Save state: words first, a dot second. Saved goes quiet on its own; trouble does not. */
-.write-status { display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; font: var(--text-meta); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.write-status:not(:empty)::before { content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.write-status[data-state='saved']::before { content: none; }
-.write-status[data-state='dirty']::before { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
-.write-status[data-state='saving']::before { background: var(--marigold); }
-.write-status[data-state='error'] { color: var(--accent-rose); font-weight: var(--w-semibold); }
-
-.write-tools { display: flex; align-items: center; gap: 0.3rem; margin-left: auto; }
-.write-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 8px; color: var(--ink-2); transition: color var(--fast), background var(--fast); }
-.write-icon[aria-expanded='true'] { color: var(--ink); background: rgb(18 22 43 / 0.07); }
+.write-icon {
+  display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px;
+  color: #666666; transition: color var(--fast), background var(--fast);
+}
+.write-icon[aria-expanded='true'] { color: #001122; background: rgb(0 17 34 / 0.06); }
 
 .write-publish {
-  height: 2.25rem; padding-inline: 1rem; border-radius: 6px;
-  background: var(--ink); color: var(--paper); font: var(--text-ui); line-height: 1;
-  transition: background var(--fast), opacity var(--fast);
+  padding: 0.35rem 0;
+  font-family: var(--art-font, var(--font-essay-ui));
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--chrome-nav-link, #007aff);
+  transition: color var(--fast), opacity var(--fast);
 }
-.write-publish:active:not(:disabled) { background: #000; }
 .write-publish:disabled { opacity: 0.55; cursor: progress; }
 
-/* ── The sheet ───────────────────────────────────────────────────────────── */
-/* Full page, so the sheet can be the measuring box for a wide figure. The column is the fields and the prose, not this box. */
-.write-sheet { width: 100%; padding-top: 0; padding-bottom: 38svh; }
-.write-sheet.piece { padding-top: clamp(0.55rem, 0.35rem + 0.55vw, 1rem); align-items: stretch; }
+/* ── The sheet — same stack as the reading page ──────────────────────────── */
+.write-sheet { width: 100%; padding-bottom: 38svh; }
+.write-sheet.piece { align-items: center; }
 
-.write-title, .write-dek {
-  display: block; width: 100%; border: 0; border-radius: 0; padding: 0; background: transparent; resize: none; overflow: hidden; caret-color: var(--blue);
+/* Textareas ignore surrounding type unless we restate the article roles — and this file loads after article.css. */
+.write .write-title.article-title {
+  display: block; width: 100%; border: 0; border-radius: 0; padding: 0;
+  background: transparent; resize: none; overflow: hidden; caret-color: #001122;
+  font-family: var(--art-font); font-size: 72px; font-weight: 700; line-height: 86.4px;
+  letter-spacing: -3.8px; color: #001122; text-align: center;
 }
-.write-title::placeholder, .write-dek::placeholder { color: rgb(18 22 43 / 0.3); }
-.write-title:focus-visible, .write-dek:focus-visible { outline: none; }
+.fig-caption {
+  font-family: inherit; font-size: inherit; font-weight: inherit; font-style: inherit;
+  line-height: inherit; letter-spacing: inherit; color: inherit;
+}
+.write-title::placeholder { color: rgb(0 17 34 / 0.28); }
+.write-title:focus-visible { outline: none; }
 
 .write-date { position: relative; display: inline-block; }
-.write-date button { margin: -0.15rem -0.4rem; padding: 0.15rem 0.4rem; border-radius: 4px; font: inherit; letter-spacing: inherit; color: inherit; transition: color var(--fast), background var(--fast); }
+.write-date button {
+  margin: 0; padding: 0; border-radius: 4px;
+  font-family: var(--art-font); font-size: 14px; font-weight: 700; line-height: 16.8px;
+  letter-spacing: -0.2px; color: #999999;
+  transition: color var(--fast);
+}
 .write-date input { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
-/* The document. No outline, no frame: the page is the field. */
-.ProseMirror { min-height: 46svh; outline: none; caret-color: var(--blue); }
+.ProseMirror { width: 100%; min-height: 46svh; outline: none; caret-color: #001122; }
+.write .piece-stack > div { width: 100%; }
 .write .prose { width: 100%; margin-inline: 0; }
 .ProseMirror:focus, .ProseMirror:focus-visible { outline: none; }
 .ProseMirror-selectednode { outline: none; }
-.ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); float: left; height: 0; pointer-events: none; color: rgb(18 22 43 / 0.3); }
-.ProseMirror-gapcursor::after { border-top-color: var(--blue); }
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder); float: left; height: 0; pointer-events: none; color: rgb(51 51 51 / 0.38);
+}
+.ProseMirror-gapcursor::after { border-top-color: #0099ff; }
 
-.write-sheet.is-dropping .ProseMirror { border-radius: 6px; background: rgb(42 61 179 / 0.04); box-shadow: 0 0 0 14px rgb(42 61 179 / 0.04); transition: background var(--fast), box-shadow var(--fast); }
+.write-sheet.is-dropping .ProseMirror {
+  border-radius: 10px; background: rgb(0 153 255 / 0.04); box-shadow: 0 0 0 14px rgb(0 153 255 / 0.04);
+  transition: background var(--fast), box-shadow var(--fast);
+}
+
+/* First figure wears the published hero: cover crop, caption always on, stack gap before the body. */
+.write .prose .fig.is-hero { margin-top: 0; margin-bottom: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); }
+.write .prose .fig.is-hero img,
+.write .prose .fig.is-hero .fig-frame img {
+  max-height: min(46.375rem, 88svh);
+  object-fit: cover;
+}
+.write .prose .fig.is-hero figcaption {
+  font-family: var(--art-font); font-size: 14px; font-weight: 500; line-height: 1.45; color: #999999;
+}
 
 /* ── Notices ─────────────────────────────────────────────────────────────── */
 .notice {
   position: fixed; left: 50%; bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: 60; translate: -50% 0;
   display: flex; align-items: center; gap: 0.5rem;
   width: max-content; max-width: min(34rem, calc(100vw - 2rem)); padding: 0.55rem 0.55rem 0.55rem 1rem;
-  background: var(--ink); color: var(--paper); border-radius: 10px;
+  background: #001122; color: #ffffff; border-radius: 10px;
   font: var(--text-ui); line-height: 1.35;
-  box-shadow: 0 14px 36px -10px rgb(18 22 43 / 0.45);
+  box-shadow: 0 14px 36px -10px rgb(0 17 34 / 0.4);
 }
 .notice p { flex: 1; padding-block: 0.25rem; }
-.notice button { flex: none; padding: 0.4rem 0.65rem; border-radius: 6px; font: var(--text-meta); color: var(--paper); transition: background var(--fast), opacity var(--fast); }
+.notice button { flex: none; padding: 0.4rem 0.65rem; border-radius: 6px; font: var(--text-meta); color: #ffffff; transition: background var(--fast), opacity var(--fast); }
 .notice button.is-quiet { opacity: 0.7; }
 
-.write-opening { padding: calc(var(--header-h) + 1rem) var(--pad) 0; font: var(--text-meta); color: var(--ink-3); }
-.write-opening-back { margin: 1rem var(--pad) 0; }
+.write-opening { padding: clamp(0.55rem, 0.35rem + 0.55vw, 1rem) var(--pad) 0; font: 500 14px/1.4 var(--font-essay-ui); color: #999999; text-align: center; }
+.write-opening-back { display: block; margin: 1rem auto 0; width: max-content; font: 500 14px/1.2 var(--font-essay-ui); color: var(--chrome-nav-link, #007aff); }
 
-/* ── Arrivals: short, quiet, and only where the user allows motion ───────── */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes pop-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  @keyframes rest { to { opacity: 0.5; } }
+  @keyframes rest { to { opacity: 0.45; } }
   @keyframes toast-in { from { opacity: 0; translate: -50% 8px; } }
   .notice { animation: toast-in 180ms var(--ease) backwards; }
   .write-status[data-state='saved'] { animation: rest 500ms var(--ease) 2.4s forwards; }
 }
 
-/* ── Interaction ─────────────────────────────────────────────────────────── */
 @media (hover: hover) {
-  .write-back:hover { color: var(--blue); }
-  .write-back:hover .arrow { transform: translateX(-3px); }
-  .write-icon:hover { color: var(--ink); background: rgb(18 22 43 / 0.06); }
-  .write-publish:hover:not(:disabled) { background: var(--blue-deep); }
-  .write-date button:hover { color: var(--ink); background: rgb(18 22 43 / 0.05); }
+  .write-icon:hover { color: #001122; background: rgb(0 17 34 / 0.05); }
+  .write-publish:hover:not(:disabled) { color: var(--chrome-nav-link-hover, #0062cc); }
+  .write-date button:hover { color: #666666; }
   .notice button:hover { background: rgb(255 255 255 / 0.14); }
 }
 
-@media (max-width: 560px) {
-  .write-back span { display: none; }
-  .write-back { margin-left: -0.55rem; padding-inline: 0.55rem; }
-  .write-bar { gap: 0.5rem; }
+@media (max-width: 640px) {
+  .write-status { display: none; }
 }

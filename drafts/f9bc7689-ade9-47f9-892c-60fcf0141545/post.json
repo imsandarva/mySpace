@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "f9bc7689-ade9-47f9-892c-60fcf0141545",
+  "slug": null,
+  "title": "hello this is the cool thing.",
+  "subtitle": "",
+  "published": "2026-12-24",
+  "updatedAt": "2026-12-24T06:57:17.554Z",
+  "preview": null,
+  "og": null,
+  "doc": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "and the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thingand the main thing"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "and the main thing"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": []
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "and the main thing"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": []
+      }
+    ]
+  }
+}
