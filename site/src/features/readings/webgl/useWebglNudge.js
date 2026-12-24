@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useBookEngine } from '../view/engineStore'
 
-/* #/readings only: nudge when 3D is unavailable — on page entry, not only when a book is focused. Resets on each visit. */
+const EASE_MS = 560
+const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/* #/readings: show when 3D is unavailable; hide only after Okay and the exit animation finishes. */
 export function useWebglNudge() {
   const { status } = useBookEngine()
   const [dismissed, setDismissed] = useState(false)
@@ -18,13 +21,18 @@ export function useWebglNudge() {
     return () => { cancelAnimationFrame(outer); cancelAnimationFrame(inner) }
   }, [shouldOffer])
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('wgl-sheet-open', mounted && visible)
+    return () => document.documentElement.classList.remove('wgl-sheet-open')
+  }, [mounted, visible])
+
   const dismiss = () => {
     setVisible(false)
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setMounted(false); setDismissed(true) }
+    if (reduced()) setTimeout(() => { setMounted(false); setDismissed(true) }, EASE_MS)
   }
 
   const onTransitionEnd = (e) => {
-    if (e.propertyName !== 'transform' || visible) return
+    if (visible || e.currentTarget !== e.target || e.propertyName !== 'transform') return
     setMounted(false)
     setDismissed(true)
   }

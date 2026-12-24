@@ -1,44 +1,77 @@
-/* WebGL-off nudge — Apple-style bottom sheet on #/readings when a book is focused. */
+/* WebGL-off nudge — large centered sheet, blurred scrim, slides up from below (#/readings). */
+
+:root { --wgl-ease: cubic-bezier(0.32, 0.72, 0, 1); --wgl-dur: 560ms; }
+
+html.wgl-sheet-open { overflow: hidden; }
 
 .wgl-sheet {
   position: fixed;
-  inset: auto 0 0;
+  inset: 0;
   z-index: 48;
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 0 clamp(0.5rem, 0.25rem + 1vw, 0.75rem) max(0.65rem, env(safe-area-inset-bottom));
+  padding: max(var(--pad), env(safe-area-inset-top)) var(--pad) max(var(--pad), env(safe-area-inset-bottom));
   pointer-events: none;
 }
 
 .wgl-sheet.is-visible { pointer-events: auto; }
 
-.wgl-sheet-card {
-  width: min(100%, 26rem);
-  overflow: hidden;
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.88);
-  backdrop-filter: blur(28px) saturate(1.35);
-  -webkit-backdrop-filter: blur(28px) saturate(1.35);
-  box-shadow:
-    0 0 0 0.5px rgb(0 0 0 / 0.06),
-    0 22px 60px -18px rgb(18 22 43 / 0.35);
-  transform: translate3d(0, calc(100% + 1.25rem), 0);
-  transition: transform 520ms cubic-bezier(0.32, 0.72, 0, 1);
-  will-change: transform;
+.wgl-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(248 249 252 / 0.42);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  opacity: 0;
+  transition: opacity var(--wgl-dur) var(--wgl-ease);
 }
 
-.wgl-sheet.is-visible .wgl-sheet-card { transform: translate3d(0, 0, 0); }
+.wgl-sheet.is-visible .wgl-sheet-backdrop { opacity: 1; }
 
-.wgl-sheet-body {
+.wgl-sheet-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 24rem);
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(32px) saturate(1.4);
+  -webkit-backdrop-filter: blur(32px) saturate(1.4);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.05),
+    0 28px 80px -24px rgb(18 22 43 / 0.42);
+  transform: translate3d(0, 72vh, 0);
+  opacity: 0;
+  transition:
+    transform var(--wgl-dur) var(--wgl-ease),
+    opacity calc(var(--wgl-dur) - 80ms) var(--wgl-ease);
+  will-change: transform, opacity;
+}
+
+.wgl-sheet.is-visible .wgl-sheet-card { transform: translate3d(0, 0, 0); opacity: 1; }
+
+.wgl-sheet-copy { padding: 1.65rem 1.5rem 1.35rem; text-align: center; }
+
+.wgl-sheet-lead {
   margin: 0;
-  padding: 1.15rem 1.25rem 1.05rem;
+  font-family: var(--font-essay-ui);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.42;
+  letter-spacing: -0.018em;
+  color: #001122;
+  text-wrap: pretty;
+}
+
+.wgl-sheet-hint {
+  margin: 0.75rem 0 0;
   font-family: var(--font-essay-ui);
   font-weight: 500;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  letter-spacing: -0.012em;
-  text-align: center;
-  color: #001122;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: -0.014em;
+  color: rgb(0 17 34 / 0.72);
   text-wrap: pretty;
 }
 
@@ -49,9 +82,9 @@
 }
 
 .wgl-sheet-btn {
-  padding: 0.9rem 0.75rem;
+  padding: 1.05rem 0.85rem;
   font-family: var(--font-essay-ui);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.2;
   letter-spacing: -0.01em;
   color: var(--chrome-nav-link, #007aff);
@@ -63,7 +96,14 @@
 
 .wgl-sheet-btn:active { background: rgb(0 122 255 / 0.1); }
 
+@media (min-width: 480px) {
+  .wgl-sheet-card { width: min(100%, 30rem); }
+  .wgl-sheet-copy { padding: 1.85rem 1.75rem 1.5rem; }
+  .wgl-sheet-lead { font-size: 1.1875rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .wgl-sheet-card { transition-duration: 1ms; transform: none; }
-  .wgl-sheet:not(.is-visible) .wgl-sheet-card { transform: translate3d(0, calc(100% + 1.25rem), 0); }
+  :root { --wgl-dur: 1ms; }
+  .wgl-sheet-card { transform: none; }
+  .wgl-sheet:not(.is-visible) .wgl-sheet-card { opacity: 0; transform: translate3d(0, 8vh, 0); }
 }
