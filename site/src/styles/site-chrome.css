@@ -23,14 +23,11 @@
 .is-unified .site-header .wrap { margin-inline-start: calc(var(--pad) + var(--chrome-nav-inset-start)); }
 
 .is-unified .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
   z-index: 22;
   height: auto;
   padding-block: var(--chrome-nav-pad-top) var(--chrome-nav-pad-bottom);
-  background: rgb(255 255 255 / 0.92);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: var(--paper);
 }
 
 .is-unified .site-header-row { justify-content: flex-start; height: auto; }
