@@ -22,7 +22,8 @@ features compose `ui/`, `hooks/` and `lib/`.
 - `useRoute.js` — keeps route state in sync with `location.hash`. Every change runs inside a native **View Transition** (`lib/viewTransition.js`), skipped under reduced motion.
 - `scroll.js` — scroll policy: home resumes where you left it; every other page starts at the top.
 - `views.js` — route name → page component. Adding a page = one row in `routes.js` + one line here.
-- `Shell.jsx` — skip link, `SiteHeader`, `<main>`, `SiteFooter`; sets `document.title`.
+- `Shell.jsx` — skip link, `SiteHeader`, `<main>`, `SiteFooter`; sets `document.title` and `is-unified` on `<html>` for home, readings, and writings (`app/chrome.js`).
+- `siteNav.js` + `features/chrome/SiteNav.jsx` — one lowercase nav rail site-wide.
 
 ## Features
 

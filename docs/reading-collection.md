@@ -28,6 +28,7 @@ features/readings/
    The DOM node a book is drawn into must already be assigned before `BookView`'s layout effect reads it. React runs that effect before it assigns a **parent** ref, and only dev Strict Mode runs the effect a second time — so the open stage is the previous sibling of `BookView` (the same order as a shelf slot), never its parent. A production build otherwise opens onto an empty stage on every device.
 3. **Keep what you've built.** The homepage shelf (`persist`) creates its books as soon as the 3D layer is ready and does not tear them down when they leave the rail or the viewport. Archive books (`useShelfPresence`) latch the first time they come near and stay built for the rest of the page, so scrolling back does not reconstruct them. `view/engineStore.js` imports the 3D layer on first use, only if WebGL2 exists (and the visitor hasn't asked to save data). Each slot's box reserves space from the first paint. Only when WebGL is unavailable is a flat cover shown — instead of, never alongside, the 3D book.
 4. **Slots are real buttons** (`collection/BookSlot.jsx`): keyboard focus, screen-reader names and the focus ring come from the DOM. Hover or keyboard focus lifts the 3D book; click opens it.
+5. **Leave the route, leave the canvas.** `useReadingsScope` (on `ReadingsPage` and any home preview) calls `engine.purge()` on unmount, clears `rigHost`, and releases focus — the canvas is hidden off `#/readings` so books cannot sit on other pages.
 
 ## The model contract (`hardcover.glb`)
 

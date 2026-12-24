@@ -3,9 +3,11 @@ import { books } from '../../lib/books'
 import FocusLayer from './focus/FocusLayer'
 import Shelf from './Shelf'
 import { useFocus } from './focus/focusStore'
+import { useReadingsScope } from './useReadingsScope'
 
 /* Homepage Readings: the old shelf — current book, hand-circled "Currently", and a rail — drawn with real 3D books. */
 export default function ReadingsPreview() {
+  useReadingsScope()
   const focused = !!useFocus().slug
 
   return (

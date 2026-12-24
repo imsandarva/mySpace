@@ -1,0 +1,89 @@
+/* Readings route — layout and type on top of the 3D collection (models and motion unchanged). */
+
+.is-unified .rd-page {
+  width: min(calc(100% - 2 * var(--pad)), min(76rem, 100% - 2 * var(--pad)));
+  margin-inline-start: var(--pad);
+  margin-inline-end: auto;
+  padding-block: clamp(0.35rem, 0.1rem + 0.8vw, 1rem) clamp(3.5rem, 2.5rem + 5vw, 7rem);
+}
+
+.rd-page-head {
+  max-width: 36rem;
+  margin-bottom: clamp(2rem, 1.25rem + 2.5vw, 3.5rem);
+}
+
+.rd-page-title {
+  font: var(--w-semibold) clamp(1.65rem, 1.25rem + 1.35vw, 2.125rem) / 1.15 var(--font-text);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.rd-page-dek {
+  margin-top: 0.55rem;
+  max-width: 32rem;
+  font: var(--w-regular) clamp(0.98rem, 0.92rem + 0.25vw, 1.0625rem) / 1.55 var(--font-text);
+  color: var(--ink-2);
+}
+
+.is-unified .archive { padding-bottom: 0; }
+
+.is-unified .book-grid {
+  gap: clamp(1.35rem, 0.9rem + 1.6vw, 2.35rem) clamp(0.5rem, 0.25rem + 0.8vw, 1rem);
+}
+
+.is-unified .bk-author {
+  margin: 0.45rem 0.35rem 0 10%;
+  font: var(--w-regular) 0.75rem / 1.4 var(--font-text);
+  letter-spacing: 0.01em;
+  color: var(--ink-3);
+  transition: color var(--fast);
+}
+
+@media (hover: hover) {
+  .is-unified .slot-btn { transition: transform 420ms var(--ease); }
+  .is-unified .slot-btn:hover { transform: translateY(-4px); }
+  .is-unified .slot-btn:hover .bk-author { color: var(--ink-2); }
+}
+
+.is-unified .archive.is-shelf-dimmed { opacity: 0.42; transition: opacity 380ms var(--ease); }
+
+/* Focus view copy — sans hierarchy to match the rest of the site. */
+.is-unified .fl-scrim { background: var(--paper); }
+
+.is-unified .fl-back {
+  font: var(--w-regular) var(--fs-small) / 1 var(--font-text);
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  color: var(--blue);
+}
+
+.is-unified .fl-copy .t-detail {
+  font: var(--w-semibold) clamp(1.5rem, 1.15rem + 1.1vw, 2.25rem) / 1.18 var(--font-text);
+  letter-spacing: -0.018em;
+  color: var(--ink);
+}
+
+.is-unified .detail-sub {
+  font: var(--w-regular) clamp(1rem, 0.92rem + 0.35vw, 1.1875rem) / 1.45 var(--font-text);
+  letter-spacing: -0.006em;
+  color: var(--ink-2);
+}
+
+.is-unified .detail-author {
+  font: var(--w-medium) 0.9375rem / 1.45 var(--font-text);
+  letter-spacing: 0.02em;
+  text-transform: lowercase;
+  color: var(--ink-3);
+}
+
+.is-unified .book-currently-text { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: lowercase; }
+
+.is-unified .fl-stage {
+  border-radius: 4px;
+  box-shadow: 0 20px 50px -32px rgb(18 22 43 / 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-unified .rd-page-head { animation: rise 760ms var(--ease) both; }
+  .is-unified .rd-page .book-grid { animation: rise 860ms var(--ease) 80ms both; }
+}

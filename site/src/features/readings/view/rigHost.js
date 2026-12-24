@@ -33,3 +33,5 @@ export function restoreRig(slug) {
   rig.refresh()
   rig.wake()
 }
+
+export function clearRigHosts() { hosts.clear() }

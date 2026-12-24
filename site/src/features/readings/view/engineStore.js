@@ -26,3 +26,5 @@ function start() {
 const subscribe = (cb) => { listeners.add(cb); start(); return () => listeners.delete(cb) }
 
 export const useBookEngine = () => useSyncExternalStore(subscribe, () => state)
+
+export const peekBookEngine = () => (state.status === 'ready' ? state.api : null)

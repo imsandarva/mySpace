@@ -5,6 +5,7 @@
 
 /* The one shared WebGL canvas: above page content, below the header, never in the way of the pointer. */
 .gl-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+html:not(.is-route-readings) .gl-canvas { visibility: hidden; }
 .is-locked { overflow: hidden; }
 
 /* The stage holds the shelf and, stacked on top of it in the same cell, the inline focused view. */

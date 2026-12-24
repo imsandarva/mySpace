@@ -85,6 +85,19 @@ class Engine {
     return h
   }
 
+  /* Leave-readings: drop every view and clear the shared canvas so nothing bleeds onto other routes. */
+  purge() {
+    for (const view of this.views) view.dispose?.()
+    this.views.clear()
+    if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0 }
+    this.until = 0
+    this.last = 0
+    const { renderer } = this
+    renderer.setScissorTest(false)
+    renderer.clear(true, true, true)
+    renderer.setScissorTest(true)
+  }
+
   frame = (now) => {
     this.raf = 0
     const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 1 / 60

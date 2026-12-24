@@ -28,7 +28,7 @@ Pieces written in the editor are stored in `content/writing/<slug>/post.json`. T
 ## Homepage curation — `data/home.js`
 
 - `greeting`, `voice`, `role` — the headline block on `#/`.
-- `nav` — lowercase links on the home chrome (`home`, `writings`, `readings`, `content i like`).
+Nav labels live in `data/siteNav.js` (shared by every page).
 
 ## Home story — `data/homeStory.js`
 

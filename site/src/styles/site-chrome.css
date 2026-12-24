@@ -1,0 +1,50 @@
+/* Unified public chrome — home, readings, and writings share one white field and one nav. */
+
+:root.is-unified {
+  --paper: #ffffff;
+  --paper-deep: #f6f6f8;
+  --header-h: clamp(3.5rem, 2.75rem + 2vw, 4.5rem);
+  --chrome-measure: min(34rem, 100%);
+}
+
+.is-unified .wrap {
+  width: min(calc(100% - 2 * var(--pad)), var(--chrome-measure));
+  margin-inline-start: var(--pad);
+  margin-inline-end: auto;
+}
+
+.is-unified .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 22;
+  height: auto;
+  padding-block: clamp(1.35rem, 1rem + 1.2vw, 2.15rem) clamp(0.65rem, 0.4rem + 0.8vw, 1rem);
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.is-unified:not(.is-route-home) .site-header::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgb(18 22 43 / 0.14), rgb(18 22 43 / 0.04) 70%, transparent);
+}
+
+.is-unified .site-header-row { justify-content: flex-start; height: auto; }
+
+.site-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.85rem, 0.35rem + 1.6vw, 1.35rem);
+  font: var(--w-regular) var(--fs-body) / 1.35 var(--font-text);
+}
+
+.site-rail-link.home-link[aria-current='page'] { color: var(--ink); text-decoration-color: var(--ink); }
+
+.is-unified .site-footer {
+  margin-top: 0;
+  border-top: 1px solid rgb(18 22 43 / 0.1);
+  background: var(--paper);
+}
