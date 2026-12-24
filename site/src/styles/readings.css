@@ -113,10 +113,11 @@ html:not(.is-route-readings) .gl-canvas { visibility: hidden; }
 .flat-author { font: var(--w-semibold) 4.4cqw/1.25 var(--font-text); letter-spacing: 0.07em; text-transform: uppercase; }
 
 /* Words belong to their book: they appear with it, not before it. */
-.slot:not(.is-ready) .slot-note, .slot:not(.is-ready) .bk-author, .slot:not(.is-ready) .bk-currently { opacity: 0; }
-.slot-note, .bk-author, .bk-currently { transition: opacity 360ms var(--ease); }
+.slot:not(.is-ready) .slot-note, .slot:not(.is-ready) .bk-author, .slot:not(.is-ready) .bk-meta, .slot:not(.is-ready) .bk-currently { opacity: 0; }
+.slot-note, .bk-author, .bk-meta, .bk-currently { transition: opacity 360ms var(--ease); }
 
-.is-others .flat, .is-open .flat, .is-others .bk-author, .is-others .slot-note, .is-others .bk-currently, .is-open:not(.is-returning) .slot-note, .is-open:not(.is-returning) .bk-author, .is-open:not(.is-returning) .bk-currently { opacity: 0; transition: opacity 280ms var(--ease); }
+/* Archive grid uses `.bk-meta` / `.bk-title`; rail slots use `.bk-author` alone — hide all shelf copy while a book is open. */
+.is-others .flat, .is-open .flat, .is-others .bk-author, .is-others .bk-meta, .is-others .bk-title, .is-others .slot-note, .is-others .bk-currently, .is-open:not(.is-returning) .slot-note, .is-open:not(.is-returning) .bk-author, .is-open:not(.is-returning) .bk-meta, .is-open:not(.is-returning) .bk-title, .is-open:not(.is-returning) .bk-currently { opacity: 0; transition: opacity 280ms var(--ease); }
 .is-others { pointer-events: none; }
 
 .slot-note {

@@ -3,6 +3,8 @@
 
 /* Scrim: paper field between shelf and focus UI (canvas books sit at z-index 15). */
 .fl-scrim { position: fixed; inset: var(--header-h) 0 0 0; z-index: 14; background: var(--paper); pointer-events: none; opacity: 0; animation: fl-scrim-in 420ms var(--ease) forwards; }
+/* Full-bleed under site chrome (header stays above at z-index 22); avoids a header-h gap where scrolled shelf type can show through. */
+.is-unified .fl-scrim, .is-unified .fl.is-fixed { inset: 0; }
 .fl-scrim.is-inline { position: absolute; inset: 0; grid-area: 1 / 1; }
 .fl-scrim.is-closing { animation: none; opacity: 0; transition: opacity 340ms var(--ease) 120ms; }
 @keyframes fl-scrim-in { from { opacity: 0; } to { opacity: 1; } }
