@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "f9bc7689-ade9-47f9-892c-60fcf0141545",
   "slug": null,
-  "title": "hello this is the cool thing.",
+  "title": "hello this is the cool thing",
   "subtitle": "",
   "published": "2026-12-24",
-  "updatedAt": "2026-12-24T07:13:47.905Z",
+  "updatedAt": "2026-12-24T07:20:48.282Z",
   "preview": null,
   "og": null,
   "doc": {
@@ -93,6 +93,18 @@
             "text": "and the main thing. "
           }
         ]
+      },
+      {
+        "type": "figure",
+        "attrs": {
+          "src": "images/fb9dfab4a81352e3-2400.webp",
+          "srcset": "images/fb9dfab4a81352e3-800.webp 800w, images/fb9dfab4a81352e3-1600.webp 1600w, images/fb9dfab4a81352e3-2400.webp 2400w",
+          "width": 2400,
+          "height": 1268,
+          "alt": "",
+          "caption": "",
+          "layout": "column"
+        }
       },
       {
         "type": "paragraph",
