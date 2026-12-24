@@ -47,8 +47,8 @@
 
 .wr-feed-item {
   display: grid;
-  grid-template-columns: clamp(5.25rem, 4.25rem + 3.5vw, 6.375rem) minmax(0, 1fr);
-  gap: clamp(1rem, 0.7rem + 1.1vw, 1.35rem);
+  grid-template-columns: clamp(7.25rem, 5.75rem + 4.8vw, 9.25rem) minmax(0, 1fr);
+  gap: clamp(1.15rem, 0.85rem + 1.2vw, 1.5rem);
   align-items: start;
   padding: 0.1rem 0;
   text-decoration: none;
