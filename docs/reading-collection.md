@@ -72,7 +72,7 @@ Fading a book raises a **veil in the page's own colour** instead of making mater
 ## Accessibility
 
 Each slot is a `<button>` named "Title, Author. Open"; the canvas is `aria-hidden`. The focused view is a labelled region; the title receives focus on landing.
-The book's box is a focusable group ("Drag, or use the arrow keys, to rotate"). Escape closes. Reduced motion removes flights and fades and makes poses snap. If 3D is unavailable the focused view shows the flat cover and all text. On **#/readings** only, when WebGL is unavailable, `WebglNudgeSheet` shows copy from `zinfo.md` (open `chrome://settings/system` in a new tab — **Copy** + **Open settings** — then enable graphics acceleration). Light scrim, transform-only slide (no backdrop blur); dismiss **only** via **Okay**.
+The book's box is a focusable group ("Drag, or use the arrow keys, to rotate"). Escape closes. Reduced motion removes flights and fades and makes poses snap. If 3D is unavailable the focused view shows the flat cover and all text. On **#/readings** only, when WebGL is unavailable, `WebglNudgeSheet` shows centered copy (`To enable it:` → open URL with **Copy** → enable graphics acceleration). Light scrim, transform-only slide; dismiss **only** via **Okay**.
 
 ## Extending
 

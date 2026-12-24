@@ -41,7 +41,7 @@ html.wgl-sheet-open { overflow: hidden; }
 
 .wgl-sheet.is-visible .wgl-sheet-card { transform: translate3d(0, 0, 0); }
 
-.wgl-sheet-copy { padding: 1.5rem 1.35rem 1.25rem; text-align: left; }
+.wgl-sheet-copy { padding: 1.5rem 1.35rem 1.25rem; text-align: center; }
 
 .wgl-sheet-lead {
   margin: 0 0 1rem;
@@ -63,6 +63,15 @@ html.wgl-sheet-open { overflow: hidden; }
   color: #001122;
 }
 
+.wgl-sheet-enable-k {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-essay-ui);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #001122;
+}
+
 .wgl-sheet-step-k { font-weight: 600; }
 .wgl-sheet-step-after { margin-top: 0.35rem; color: rgb(0 17 34 / 0.82); }
 
@@ -70,7 +79,8 @@ html.wgl-sheet-open { overflow: hidden; }
   display: flex;
   align-items: stretch;
   gap: 0;
-  margin: 0.45rem 0 0;
+  margin: 0.45rem auto 0;
+  max-width: 100%;
   border: 1px solid rgb(0 0 0 / 0.12);
   border-radius: 10px;
   overflow: hidden;
@@ -114,15 +124,13 @@ html.wgl-sheet-open { overflow: hidden; }
   text-wrap: pretty;
 }
 
-.wgl-sheet-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid rgb(0 0 0 / 0.1);
-}
+.wgl-sheet-actions { border-top: 1px solid rgb(0 0 0 / 0.1); }
 
 .wgl-sheet-btn {
+  width: 100%;
   padding: 1rem 0.85rem;
   font-family: var(--font-essay-ui);
+  font-weight: 600;
   font-size: 1.0625rem;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -130,8 +138,6 @@ html.wgl-sheet-open { overflow: hidden; }
   transition: background var(--fast);
 }
 
-.wgl-sheet-btn.is-left { font-weight: 400; }
-.wgl-sheet-btn.is-right { font-weight: 600; border-left: 1px solid rgb(0 0 0 / 0.1); }
 .wgl-sheet-btn:active { background: rgb(0 122 255 / 0.1); }
 
 @media (min-width: 480px) { .wgl-sheet-card { width: min(100%, 28rem); } }
