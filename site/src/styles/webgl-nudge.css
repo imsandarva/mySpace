@@ -1,6 +1,6 @@
-/* WebGL-off nudge — large centered sheet, blurred scrim, slides up from below (#/readings). */
+/* WebGL-off nudge — centered sheet, light scrim, transform-only motion (#/readings). */
 
-:root { --wgl-ease: cubic-bezier(0.32, 0.72, 0, 1); --wgl-dur: 560ms; }
+:root { --wgl-dur: 280ms; }
 
 html.wgl-sheet-open { overflow: hidden; }
 
@@ -20,11 +20,9 @@ html.wgl-sheet-open { overflow: hidden; }
 .wgl-sheet-backdrop {
   position: absolute;
   inset: 0;
-  background: rgb(248 249 252 / 0.42);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  background: rgb(18 22 43 / 0.22);
   opacity: 0;
-  transition: opacity var(--wgl-dur) var(--wgl-ease);
+  transition: opacity var(--wgl-dur) linear;
 }
 
 .wgl-sheet.is-visible .wgl-sheet-backdrop { opacity: 1; }
@@ -34,43 +32,84 @@ html.wgl-sheet-open { overflow: hidden; }
   z-index: 1;
   width: min(100%, 24rem);
   overflow: hidden;
-  border-radius: 20px;
-  background: rgb(255 255 255 / 0.94);
-  backdrop-filter: blur(32px) saturate(1.4);
-  -webkit-backdrop-filter: blur(32px) saturate(1.4);
-  box-shadow:
-    0 0 0 0.5px rgb(0 0 0 / 0.05),
-    0 28px 80px -24px rgb(18 22 43 / 0.42);
-  transform: translate3d(0, 72vh, 0);
-  opacity: 0;
-  transition:
-    transform var(--wgl-dur) var(--wgl-ease),
-    opacity calc(var(--wgl-dur) - 80ms) var(--wgl-ease);
-  will-change: transform, opacity;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 16px 48px -20px rgb(18 22 43 / 0.35);
+  transform: translate3d(0, 110%, 0);
+  transition: transform var(--wgl-dur) ease-out;
 }
 
-.wgl-sheet.is-visible .wgl-sheet-card { transform: translate3d(0, 0, 0); opacity: 1; }
+.wgl-sheet.is-visible .wgl-sheet-card { transform: translate3d(0, 0, 0); }
 
-.wgl-sheet-copy { padding: 1.65rem 1.5rem 1.35rem; text-align: center; }
+.wgl-sheet-copy { padding: 1.5rem 1.35rem 1.25rem; text-align: left; }
 
 .wgl-sheet-lead {
-  margin: 0;
+  margin: 0 0 1rem;
   font-family: var(--font-essay-ui);
   font-weight: 600;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.42;
-  letter-spacing: -0.018em;
+  letter-spacing: -0.016em;
   color: #001122;
   text-wrap: pretty;
 }
 
-.wgl-sheet-hint {
-  margin: 0.75rem 0 0;
+.wgl-sheet-step {
+  margin: 0;
   font-family: var(--font-essay-ui);
   font-weight: 500;
   font-size: 1rem;
-  line-height: 1.5;
-  letter-spacing: -0.014em;
+  line-height: 1.45;
+  color: #001122;
+}
+
+.wgl-sheet-step-k { font-weight: 600; }
+.wgl-sheet-step-after { margin-top: 0.35rem; color: rgb(0 17 34 / 0.82); }
+
+.wgl-sheet-codebox {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 0.45rem 0 0;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f4f6fa;
+}
+
+.wgl-sheet-code {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: #001122;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.wgl-sheet-copy-btn {
+  flex: none;
+  padding: 0 0.9rem;
+  border-left: 1px solid rgb(0 0 0 / 0.1);
+  font-family: var(--font-essay-ui);
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--chrome-nav-link, #007aff);
+  background: rgb(255 255 255 / 0.65);
+  transition: background var(--fast);
+}
+
+.wgl-sheet-copy-btn:active { background: rgb(0 122 255 / 0.12); }
+
+.wgl-sheet-hint {
+  margin: 1rem 0 0;
+  font-family: var(--font-essay-ui);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.48;
+  letter-spacing: -0.012em;
   color: rgb(0 17 34 / 0.72);
   text-wrap: pretty;
 }
@@ -82,28 +121,23 @@ html.wgl-sheet-open { overflow: hidden; }
 }
 
 .wgl-sheet-btn {
-  padding: 1.05rem 0.85rem;
+  padding: 1rem 0.85rem;
   font-family: var(--font-essay-ui);
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.2;
   letter-spacing: -0.01em;
   color: var(--chrome-nav-link, #007aff);
-  transition: background var(--fast), color var(--fast);
+  transition: background var(--fast);
 }
 
 .wgl-sheet-btn.is-left { font-weight: 400; }
 .wgl-sheet-btn.is-right { font-weight: 600; border-left: 1px solid rgb(0 0 0 / 0.1); }
-
 .wgl-sheet-btn:active { background: rgb(0 122 255 / 0.1); }
 
-@media (min-width: 480px) {
-  .wgl-sheet-card { width: min(100%, 30rem); }
-  .wgl-sheet-copy { padding: 1.85rem 1.75rem 1.5rem; }
-  .wgl-sheet-lead { font-size: 1.1875rem; }
-}
+@media (min-width: 480px) { .wgl-sheet-card { width: min(100%, 28rem); } }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --wgl-dur: 1ms; }
+  :root { --wgl-dur: 0ms; }
   .wgl-sheet-card { transform: none; }
-  .wgl-sheet:not(.is-visible) .wgl-sheet-card { opacity: 0; transform: translate3d(0, 8vh, 0); }
+  .wgl-sheet:not(.is-visible) .wgl-sheet-card { transform: translate3d(0, 110%, 0); }
 }

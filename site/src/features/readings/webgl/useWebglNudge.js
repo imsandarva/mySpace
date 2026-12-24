@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useBookEngine } from '../view/engineStore'
 
-const EASE_MS = 560
-const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const EXIT_MS = 280
 
 /* #/readings: show when 3D is unavailable; hide only after Okay and the exit animation finishes. */
 export function useWebglNudge() {
@@ -16,9 +15,8 @@ export function useWebglNudge() {
   useEffect(() => {
     if (!shouldOffer) return
     setMounted(true)
-    let inner = 0
-    const outer = requestAnimationFrame(() => { inner = requestAnimationFrame(() => setVisible(true)) })
-    return () => { cancelAnimationFrame(outer); cancelAnimationFrame(inner) }
+    const id = requestAnimationFrame(() => setVisible(true))
+    return () => cancelAnimationFrame(id)
   }, [shouldOffer])
 
   useEffect(() => {
@@ -28,7 +26,7 @@ export function useWebglNudge() {
 
   const dismiss = () => {
     setVisible(false)
-    if (reduced()) setTimeout(() => { setMounted(false); setDismissed(true) }, EASE_MS)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTimeout(() => { setMounted(false); setDismissed(true) }, EXIT_MS)
   }
 
   const onTransitionEnd = (e) => {
