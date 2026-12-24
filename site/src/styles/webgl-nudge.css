@@ -1,0 +1,69 @@
+/* WebGL-off nudge — Apple-style bottom sheet on #/readings when a book is focused. */
+
+.wgl-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 48;
+  display: flex;
+  justify-content: center;
+  padding: 0 clamp(0.5rem, 0.25rem + 1vw, 0.75rem) max(0.65rem, env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.wgl-sheet.is-visible { pointer-events: auto; }
+
+.wgl-sheet-card {
+  width: min(100%, 26rem);
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.88);
+  backdrop-filter: blur(28px) saturate(1.35);
+  -webkit-backdrop-filter: blur(28px) saturate(1.35);
+  box-shadow:
+    0 0 0 0.5px rgb(0 0 0 / 0.06),
+    0 22px 60px -18px rgb(18 22 43 / 0.35);
+  transform: translate3d(0, calc(100% + 1.25rem), 0);
+  transition: transform 520ms cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+}
+
+.wgl-sheet.is-visible .wgl-sheet-card { transform: translate3d(0, 0, 0); }
+
+.wgl-sheet-body {
+  margin: 0;
+  padding: 1.15rem 1.25rem 1.05rem;
+  font-family: var(--font-essay-ui);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  text-align: center;
+  color: #001122;
+  text-wrap: pretty;
+}
+
+.wgl-sheet-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid rgb(0 0 0 / 0.1);
+}
+
+.wgl-sheet-btn {
+  padding: 0.9rem 0.75rem;
+  font-family: var(--font-essay-ui);
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--chrome-nav-link, #007aff);
+  transition: background var(--fast), color var(--fast);
+}
+
+.wgl-sheet-btn.is-left { font-weight: 400; }
+.wgl-sheet-btn.is-right { font-weight: 600; border-left: 1px solid rgb(0 0 0 / 0.1); }
+
+.wgl-sheet-btn:active { background: rgb(0 122 255 / 0.1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wgl-sheet-card { transition-duration: 1ms; transform: none; }
+  .wgl-sheet:not(.is-visible) .wgl-sheet-card { transform: translate3d(0, calc(100% + 1.25rem), 0); }
+}

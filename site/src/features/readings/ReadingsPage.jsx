@@ -3,6 +3,7 @@ import FocusLayer from './focus/FocusLayer'
 import { useFocus } from './focus/focusStore'
 import ReadingsPageHead from './ReadingsPageHead'
 import { useReadingsScope } from './useReadingsScope'
+import WebglNudgeSheet from './webgl/WebglNudgeSheet'
 
 /* The complete shelf — same chrome as home, same 3D books and focus flight as before. */
 export default function ReadingsPage() {
@@ -16,6 +17,7 @@ export default function ReadingsPage() {
         <ArchiveGrid inert={focused} />
       </section>
       <FocusLayer />
+      <WebglNudgeSheet />
     </div>
   )
 }
