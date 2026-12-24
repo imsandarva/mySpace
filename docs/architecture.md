@@ -40,7 +40,7 @@ Dev only (`#/write`, `#/drafts`) — these routes are not in the production bund
 
 Bulleted and numbered lists are TipTap `bulletList` / `orderedList` nodes. Each Enter starts the next item; Enter on an empty item leaves the list. `base.css` hides list markers site-wide, so `article.css` restores discs and decimals on `.prose` lists for both the desk and the reading page.
 
-A figure is one block (image, alt, caption, layout). The **first figure** in a piece is promoted to the farza-style hero banner on the reading page (`lib/post/heroFigure.js` + `renderHeroFigure` in `markup.js`), **including its caption**; if there is no figure, `og` is used. `layout` (`column` / `wide`) remains in the editor; on the published page all figures share the 600px art column. Upload keeps three WebP widths — 800, 1600, 2400. Static HTML is composed in `server/page.js` with the same unified nav as the SPA (`server/navHtml.js`). Copy-link feedback morphs the share button label in place (`server/share.js` — no separate status line).
+A figure is one block (image, alt, caption, layout). The **first figure** in a piece is promoted to the farza-style hero banner on the reading page (`lib/post/heroFigure.js` + `renderHeroFigure` in `markup.js`), **including its caption**. The article hero and the share/list thumbnail are separate: `lib/post/thumbnail.js` resolves the thumbnail (pasted `preview` image, else a chosen figure, else the first figure, else none). `layout` (`column` / `wide`) remains in the editor; on the published page all figures share the 600px art column. Upload keeps three WebP widths — 800, 1600, 2400. Static HTML is composed in `server/page.js` with the same unified nav as the SPA (`server/navHtml.js`). Copy-link feedback morphs the share button label in place (`server/share.js` — no separate status line).
 
 Writings lists (home preview, archive, drafts) show a second line only when `subtitle` is set — body text is never substituted.
 
@@ -53,6 +53,6 @@ Fonts are self-hosted. `@fontsource-variable/fraunces` (display serif) and `@fon
 ## Build
 
 Vite builds into `site/dist` (`emptyOutDir: true`, `base: './'`). `netlify.toml` runs that build on every push and publishes `site/dist`.
-`scripts/sync-feature-photo.mjs` runs before dev and production builds: it copies `feature_photo.webp` from the repo root into `site/public/` so the hero and default Open Graph image share one file and one URL (`./feature_photo.webp`). `src/data/featurePhoto.js` is the only place that names that path in code.
+`scripts/sync-feature-photo.mjs` runs before dev and production builds: it copies `feature_photo.webp` from the repo root into `site/public/` so the homepage hero uses one file and one URL (`./feature_photo.webp`). `src/data/featurePhoto.js` is the only place that names that path in code. Article share cards use the piece thumbnail; they do not fall back to the portrait.
 The essays in `content/writing` are read while the build runs: the homepage list is baked into the script, and each essay page is written by `scripts/prerender-writings.mjs`. A date change in `post.json` reaches the live site only through that build. Localhost reads the same files directly, so it updates before Netlify does.
 `three` is split into its own `three-*.js` chunk and is only requested after the page is idle.

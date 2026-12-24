@@ -65,12 +65,6 @@ export const renderHeroFigure = (attrs, resolve) => {
   return img ? `<figure class="piece-hero">${img}${figcaption(attrs.caption)}</figure>` : ''
 }
 
-export const renderOgHero = (ogPath, resolve) => {
-  if (!ogPath) return ''
-  const src = resolve(ogPath)
-  return src ? `<div class="piece-hero"><img src="${esc(src)}" alt="" loading="eager" decoding="async"></div>` : ''
-}
-
 /* The editor keeps one empty line after a trailing figure so you can keep writing; a reader should not get it as blank space. */
 const trimEnd = (nodes = []) => {
   let end = nodes.length

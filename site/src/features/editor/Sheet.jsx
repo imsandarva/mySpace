@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { figureThumbSrc, dropFigureThumb, pickFigureThumb } from '../../lib/post/thumbnail'
+import { figuresIn } from '../../lib/post/figures'
 import DateField from './DateField'
 import Editor from './Editor'
+import { ThumbDesk } from './media'
 import Notice from './Notice'
 import { useAutosize } from './useAutosize'
 import WriteBar from './WriteBar'
@@ -28,14 +31,22 @@ export default function Sheet({ id, piece, status, live, error, onChange, onPubl
     onPublish()
   }
 
+  const figs = figuresIn(piece.doc)
+  const desk = {
+    many: figs.length > 1,
+    chosen: figureThumbSrc(piece),
+    pick: (src) => onChange(pickFigureThumb(src)),
+    drop: () => onChange(dropFigureThumb()),
+  }
+
   return (
-    <>
+    <ThumbDesk.Provider value={desk}>
       <WriteBar
         status={status}
         adding={adding}
         live={live}
         onPublish={publish}
-        settings={{ id, piece, live, onError, onUnpublish, onDelete, onPreview: (preview) => onChange({ preview }), onClear: () => onChange({ preview: null }), onSubtitle: (subtitle) => onChange({ subtitle }) }}
+        settings={{ id, piece, live, onError, onUnpublish, onDelete, onThumb: (patch) => onChange(patch), onSubtitle: (subtitle) => onChange({ subtitle }) }}
       />
       <div
         className={`write-sheet piece${dropping ? ' is-dropping' : ''}`}
@@ -53,6 +64,6 @@ export default function Sheet({ id, piece, status, live, error, onChange, onPubl
         <input ref={file} type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden onChange={(e) => { insert.current?.([...e.target.files]); e.target.value = '' }} />
       </div>
       <Notice message={error} onRetry={status === 'error' ? onRetry : null} onDismiss={() => onError('')} />
-    </>
+    </ThumbDesk.Provider>
   )
 }

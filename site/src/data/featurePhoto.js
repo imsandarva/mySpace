@@ -1,4 +1,4 @@
-/* One portrait for the hero, link previews, and anywhere else the site needs a default image.
+/* One portrait for the homepage hero. Article share cards use the piece thumbnail instead.
    The file you edit lives at the repository root; the build copies it into the public site. */
 
 export const FEATURE_PHOTO_FILE = 'feature_photo.webp'

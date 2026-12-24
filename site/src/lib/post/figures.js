@@ -1,11 +1,14 @@
 import { walk } from './walk.js'
 
-/* The first figure in reading order. Link previews and the writings list both start here. */
-export const firstFigure = (doc) => {
-  let found = null
-  walk(doc, (n) => { if (!found && n.type === 'figure' && n.attrs?.src) found = n.attrs })
+/* Every figure in reading order. Thumbnail choice and the hero both start from this list. */
+export const figuresIn = (doc) => {
+  const found = []
+  walk(doc, (n) => { if (n.type === 'figure' && n.attrs?.src) found.push(n.attrs) })
   return found
 }
+
+/* The first figure in reading order. The published hero starts here. */
+export const firstFigure = (doc) => figuresIn(doc)[0] || null
 
 /* Every image file a piece points at. Paths stay relative (`images/…`); the caller decides the folder. */
 export const referencedImages = (post) => {

@@ -84,3 +84,12 @@ test('an empty piece is blank, a titled one is not', () => {
   assert.equal(isBlank(normalize({ title: '  ' }, id)), true)
   assert.equal(isBlank(normalize({ title: 'A note' }, id)), false)
 })
+
+test('thumbnail choice is kept only when it still names a figure, or when it is none', () => {
+  const src = 'images/0123456789abcdef-1600.webp'
+  const doc = { type: 'doc', content: [{ type: 'figure', attrs: { src, layout: 'column' } }] }
+  assert.equal(normalize({ thumb: 'none', doc }, id).thumb, 'none')
+  assert.equal(normalize({ thumb: src, doc }, id).thumb, src)
+  assert.equal(normalize({ thumb: 'images/ffffffffffffffff-1600.webp', doc }, id).thumb, 'auto')
+  assert.equal(normalize({ title: 'x' }, id).thumb, 'auto')
+})

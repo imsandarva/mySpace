@@ -4,6 +4,13 @@ const OK = /^image\/(jpeg|png|webp|gif|avif)$/
 
 export const imageFiles = (list) => [...(list || [])].filter((file) => OK.test(file.type))
 
+/* Clipboard files first; some browsers only expose the image as an item. */
+export const clipboardImages = (data) => {
+  const files = imageFiles(data?.files)
+  if (files.length) return files
+  return [...(data?.items || [])].map((item) => (item.kind === 'file' ? item.getAsFile() : null)).filter((file) => file && OK.test(file.type))
+}
+
 /* Rich paste keeps the words and the few marks we use. Remote images are dropped; a file on the clipboard is rehosted instead. */
 export const pastedHtml = (html) => {
   const doc = new DOMParser().parseFromString(html, 'text/html')

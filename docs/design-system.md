@@ -27,7 +27,7 @@ Static reading pages share the **unified chrome** (`html.is-unified`): lowercase
 | Date (`.article-date`) | Inter 400, 14px / 16.8px, −0.2px, `#999999`, centered |
 | Body (`.article-body`) | Inter 400, 18px / 36px, 0 tracking, `#333333`; `em` / `strong` same size and line-height (400 italic / 700) |
 | Lists | Disc / decimal markers in body colour; nested lists step to circle, square, lower-alpha, lower-roman |
-| Hero | First in-content figure (or `og` fallback), 10px radius, cover |
+| Hero | First in-content figure, 10px radius, cover. A share thumbnail is not shown here |
 | Links in body | `#0099ff`, no underline |
 | Dev Edit | Fixed top-right (`var(--pad)` from screen edge) on article pages when the dev server renders with `edit: true` |
 | Ending | More writings + way back; same Inter scale as the writings feed |

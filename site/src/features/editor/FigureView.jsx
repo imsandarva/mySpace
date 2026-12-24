@@ -2,7 +2,8 @@ import { NodeViewWrapper } from '@tiptap/react'
 import { useContext, useRef, useState } from 'react'
 import { FIGURE_SIZES } from '../../lib/post/markup'
 import FigureWidth from './FigureWidth'
-import { MediaBase } from './media'
+import Icon from './icons'
+import { MediaBase, ThumbDesk } from './media'
 import { useAutosize } from './useAutosize'
 
 const withBase = (base, srcset) => String(srcset || '').split(',').map((part) => {
@@ -23,13 +24,15 @@ const isHeroFigure = (editor, getPos) => {
   } catch { return false }
 }
 
-/* The figure, as a writer sees it: the same image and caption a reader gets. Its tools (alt text, remove) exist only
+/* The figure, as a writer sees it: the same image and caption a reader gets. Its tools exist only
    while it is selected, hovered or has focus, and float over the image, so nothing around it ever moves. */
 export default function FigureView({ node, updateAttributes, selected, deleteNode, editor, getPos }) {
   const base = useContext(MediaBase)
+  const desk = useContext(ThumbDesk)
   const { src, srcset, width, height, alt, caption, layout } = node.attrs
   const wide = layout === 'wide'
   const hero = isHeroFigure(editor, getPos)
+  const thumb = desk.many && desk.chosen === src
   const [altOpen, setAltOpen] = useState(false)
   const cap = useRef(null)
   useAutosize(cap, caption)
@@ -41,6 +44,7 @@ export default function FigureView({ node, updateAttributes, selected, deleteNod
     if (e.key === 'Escape') { e.preventDefault(); editor.commands.setNodeSelection(getPos()) }
   }
   const onAltKey = (e) => { stop(e); if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); setAltOpen(false) } }
+  const toggleThumb = () => { if (thumb) desk.drop(); else desk.pick(src) }
 
   return (
     <NodeViewWrapper as="figure" className={`fig${wide ? ' is-wide' : ''}${hero ? ' is-hero' : ''}${selected ? ' is-selected' : ''}${caption ? ' has-caption' : ''}`}>
@@ -50,7 +54,13 @@ export default function FigureView({ node, updateAttributes, selected, deleteNod
           <FigureWidth wide={wide} onToggle={() => updateAttributes({ layout: wide ? 'column' : 'wide' })} />
           <span className="fig-sep" aria-hidden="true" />
           <button type="button" className={alt ? 'has-alt' : ''} aria-expanded={altOpen} title="Describe the image for someone who can’t see it" onClick={() => setAltOpen((v) => !v)}>{alt ? 'Alt ✓' : 'Alt'}</button>
-          <button type="button" onClick={deleteNode}>Remove</button>
+          {desk.many && (
+            <>
+              <span className="fig-sep" aria-hidden="true" />
+              <button type="button" className={thumb ? 'is-thumb' : ''} aria-pressed={thumb} title={thumb ? 'Stop using this image as the thumbnail' : 'Use this image as the thumbnail'} onClick={toggleThumb}>{thumb ? '✓ Thumbnail' : 'Thumbnail'}</button>
+            </>
+          )}
+          <button type="button" className="fig-trash" aria-label="Remove image" title="Remove image" onClick={deleteNode}><Icon name="trash" size={15} /></button>
         </div>
         {altOpen && (
           <div className="fig-alt" onMouseDown={stop}>

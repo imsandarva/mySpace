@@ -21,7 +21,8 @@
 .write .ProseMirror:focus-within .fig:focus-within .fig-tools { opacity: 1; pointer-events: auto; }
 .write .ProseMirror:not(:focus-within) .fig.is-selected .fig-frame { outline-color: transparent; }
 .fig-tools button { padding: 0.32rem 0.6rem; border-radius: 5px; font: var(--text-meta); color: var(--ink-2); transition: background var(--fast), color var(--fast); }
-.fig-tools button.has-alt { color: var(--blue); }
+.fig-tools button.has-alt, .fig-tools button.is-thumb { color: var(--blue); }
+.fig-tools button.fig-trash { display: grid; place-items: center; padding: 0.28rem 0.42rem; color: #c23b3b; }
 .fig-tools .fig-width { padding: 0.28rem 0.55rem; border-radius: 5px; color: var(--ink-3); white-space: nowrap; transition: color var(--fast), background var(--fast), box-shadow var(--fast); }
 .fig-tools .fig-width[aria-pressed='true'] { background: rgb(18 22 43 / 0.06); color: var(--ink); box-shadow: inset 0 0 0 0.5px rgb(18 22 43 / 0.14); }
 
@@ -54,6 +55,7 @@
 @media (hover: hover) {
   .fig:hover .fig-tools { opacity: 1; pointer-events: auto; }
   .fig-tools button:hover, .fig-alt button:hover { background: rgb(18 22 43 / 0.06); color: var(--ink); }
-  .fig-tools button.has-alt:hover, .fig-alt button:hover { color: var(--blue); }
+  .fig-tools button.has-alt:hover, .fig-tools button.is-thumb:hover, .fig-alt button:hover { color: var(--blue); }
+  .fig-tools button.fig-trash:hover { background: rgb(194 59 59 / 0.1); color: #a82f2f; }
   .fig-tools .fig-width[aria-pressed='true']:hover { background: rgb(18 22 43 / 0.08); color: var(--ink); }
 }

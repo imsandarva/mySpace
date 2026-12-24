@@ -1,4 +1,5 @@
 import { isISODate, todayISO } from './dates.js'
+import { figuresIn } from './figures.js'
 
 /* The document is JSON, not HTML. schemaVersion is 1 so a later editor can still open what gets written today.
    Unknown nodes are dropped on the way in; text is escaped on the way out. Both have to be true. */
@@ -91,6 +92,14 @@ const preview = (value) => {
   return { src, width: num(value.width), height: num(value.height) }
 }
 
+/* `auto` follows the first figure, `none` means no thumbnail, a figure src pins that image. Unknown values become auto. */
+const thumb = (value, doc) => {
+  if (value === 'none') return 'none'
+  const src = media(value)
+  if (src && src !== 'images/preview.webp' && figuresIn(doc).some((fig) => fig.src === src)) return src
+  return 'auto'
+}
+
 /* Keep only the fields the reader knows. Anything else a request sends is ignored. */
 export const normalize = (input, id) => {
   if (input?.schemaVersion && input.schemaVersion !== SCHEMA_VERSION) throw fail(409, 'This piece uses a newer format than this site knows.')
@@ -105,6 +114,7 @@ export const normalize = (input, id) => {
     published: isISODate(input?.published) ? input.published : todayISO(),
     updatedAt: new Date().toISOString(),
     preview: preview(input?.preview),
+    thumb: thumb(input?.thumb, doc),
     og: OG.test(input?.og || '') ? input.og : null,
     doc,
   }

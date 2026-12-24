@@ -4,7 +4,8 @@ import path from 'path'
 import { sortByPublishedDesc } from '../src/lib/post/order.js'
 import { emptyDoc, fail, isBlank, normalize } from '../src/lib/post/schema.js'
 import { todayISO } from '../src/lib/post/dates.js'
-import { firstFigure, referencedImages } from '../src/lib/post/figures.js'
+import { referencedImages } from '../src/lib/post/figures.js'
+import { resolveThumb } from '../src/lib/post/thumbnail.js'
 import { allocateSlug } from '../src/lib/post/slug.js'
 import { visibleDrafts } from '../src/lib/post/summary.js'
 import { makeOg } from './images.js'
@@ -65,7 +66,7 @@ export const listUnpublished = async () => {
   return visibleDrafts(posts, live)
 }
 
-export const blank = (id) => ({ schemaVersion: 1, id, slug: null, title: '', subtitle: '', published: todayISO(), updatedAt: null, preview: null, og: null, doc: emptyDoc() })
+export const blank = (id) => ({ schemaVersion: 1, id, slug: null, title: '', subtitle: '', published: todayISO(), updatedAt: null, preview: null, thumb: 'auto', og: null, doc: emptyDoc() })
 
 /* Two opens of the same piece (a double click, or React mounting twice) must share one copy. */
 const opening = new Map()
@@ -167,7 +168,7 @@ export const publishPost = async (input) => {
 }
 
 const writeOg = async (post, dir) => {
-  const rel = post.preview?.src || firstFigure(post.doc)?.src
+  const rel = resolveThumb(post)?.src
   if (!rel) return null
   const source = path.join(dir, 'images', path.basename(rel))
   if (!await exists(source)) return null

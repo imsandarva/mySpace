@@ -3,7 +3,8 @@ import { site } from '../src/data/site.js'
 import { formatDate } from '../src/lib/post/dates.js'
 import { excerpt } from '../src/lib/post/excerpt.js'
 import { splitHeroFigure } from '../src/lib/post/heroFigure.js'
-import { esc, renderDoc, renderHeroFigure, renderOgHero } from '../src/lib/post/markup.js'
+import { esc, renderDoc, renderHeroFigure } from '../src/lib/post/markup.js'
+import { resolveThumb } from '../src/lib/post/thumbnail.js'
 import { renderSiteRail } from './navHtml.js'
 import { shareScript } from './share.js'
 
@@ -66,19 +67,20 @@ const tags = (post, description, canonical, image, ogSize) => {
   const json = JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Article', headline: post.title, description,
     datePublished: post.published, dateModified: post.updatedAt || post.published,
-    author: { '@type': 'Person', name: site.author }, image, mainEntityOfPage: canonical,
+    author: { '@type': 'Person', name: site.author }, ...(image ? { image } : {}), mainEntityOfPage: canonical,
   }).replace(/</g, '\\u003c')
+  const picture = image ? `<meta property="og:image" content="${esc(image)}" />
+  ${ogDims(ogSize)}
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="${esc(image)}" />` : `<meta name="twitter:card" content="summary" />`
   return `<meta property="og:type" content="article" />
   <meta property="og:site_name" content="${esc(site.name)}" />
   <meta property="og:title" content="${esc(post.title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${esc(canonical)}" />
-  <meta property="og:image" content="${esc(image)}" />
-  ${ogDims(ogSize)}
-  <meta name="twitter:card" content="summary_large_image" />
+  ${picture}
   <meta name="twitter:title" content="${esc(post.title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
-  <meta name="twitter:image" content="${esc(image)}" />
   <meta property="article:published_time" content="${esc(post.published)}" />
   <script type="application/ld+json">${json}</script>`
 }
@@ -86,15 +88,23 @@ const tags = (post, description, canonical, image, ogSize) => {
 const articleHero = (post) => {
   const resolve = (src) => `./${src}`
   const { hero, doc } = splitHeroFigure(post.doc)
-  const banner = hero ? renderHeroFigure(hero, resolve) : (post.og ? renderOgHero(post.og, resolve) : '')
+  const banner = hero ? renderHeroFigure(hero, resolve) : ''
   return { banner, doc }
+}
+
+/* Share image is the cropped og file when publish made one; otherwise the thumbnail itself. No site portrait. */
+const shareOf = (post) => {
+  if (post.og) return { image: abs(`writing/${post.slug}/${post.og}`), size: { width: 1200, height: 630 } }
+  const thumb = resolveThumb(post)
+  if (!thumb?.src) return { image: '', size: null }
+  const size = thumb.width && thumb.height ? { width: thumb.width, height: thumb.height } : null
+  return { image: abs(`writing/${post.slug}/${thumb.src}`), size }
 }
 
 export const renderArticle = ({ post, cssHref, edit = false, more: next = [] }) => {
   const description = blurb(post)
   const canonical = abs(`writing/${post.slug}/`)
-  const image = post.og ? abs(`writing/${post.slug}/${post.og}`) : abs(featurePhotoSitePath)
-  const ogSize = post.og ? { width: 1200, height: 630 } : null
+  const { image, size: ogSize } = shareOf(post)
   const { banner, doc } = articleHero(post)
   const editLink = edit ? `<a class="piece-edit" href="../../#/write/${esc(post.id)}">Edit</a>` : ''
   const body = `<article class="piece">
