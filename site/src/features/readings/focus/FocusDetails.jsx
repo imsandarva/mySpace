@@ -1,6 +1,6 @@
 import CurrentlyReading from '../CurrentlyReading'
 
-/* The words beside the book: title strongest, subtitle and author quieter. Only what the data holds — no invented notes. */
+/* Beside the book — essay-ui roles match writings page title, article title, and date. */
 export default function FocusDetails({ book, headingRef }) {
   return (
     <div className="fl-copy">

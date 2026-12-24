@@ -29,7 +29,7 @@
 @media (min-width: 860px) { .fl-stage { height: min(36rem, 70svh); } }
 .fl-stage > .flat { inset: 8% 20%; }
 
-/* The words: title strongest, subtitle and author quieter. They arrive after the book lands. */
+/* Copy beside the book — unified chrome uses essay-ui roles (see readings-page.css); legacy uses display/sans below. */
 .fl-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; max-width: var(--measure); opacity: 0; transform: translateY(10px); transition: opacity 320ms var(--ease), transform 480ms var(--ease); }
 .fl-copy .book-currently { margin-bottom: 0.15rem; }
 .fl-copy h2:focus { outline: none; }
