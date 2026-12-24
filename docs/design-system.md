@@ -18,12 +18,13 @@ The 3D layer reads them from there (`three/tones.js`), as does the flat fallback
 
 ## Article pages (`body.essay`)
 
-Static reading pages share the **unified chrome** (`html.is-unified`): lowercase site rail, white field, no footer colophon. Layout matches [farza.com](https://farza.com) posts — centered **600px** stack (`--art-measure` in `article.css`), title then date, hero banner, Inter body.
+Static reading pages share the **unified chrome** (`html.is-unified`): lowercase site rail, white field, no footer colophon. Layout matches [farza.com](https://farza.com) posts — centered **600px** stack (`--art-measure` in `article.css`), title, optional subtitle, date, hero banner, Inter body.
 
 | Role | Spec |
 | --- | --- |
 | Title (`.article-title`) | Inter 700, 72px / 86.4px, −3.8px, `#001122`, centered |
-| Date (`.article-date`) | Inter 700, 14px / 16.8px, −0.2px, `#999999`, centered |
+| Subtitle (`.article-dek`) | Inter 500, fluid 18–22px / 1.47, −0.018em, `#666666`, ~33rem measure, centered; only when set in the editor |
+| Date (`.article-date`) | Inter 400, 14px / 16.8px, −0.2px, `#999999`, centered |
 | Body (`.article-body`) | Inter 400, 18px / 36px, 0 tracking, `#333333`; `em` / `strong` same size and line-height (400 italic / 700) |
 | Lists | Disc / decimal markers in body colour; nested lists step to circle, square, lower-alpha, lower-roman |
 | Hero | First in-content figure (or `og` fallback), 10px radius, cover |
@@ -31,7 +32,7 @@ Static reading pages share the **unified chrome** (`html.is-unified`): lowercase
 | Dev Edit | Fixed top-right (`var(--pad)` from screen edge) on article pages when the dev server renders with `edit: true` |
 | Ending | More writings + way back; same Inter scale as the writings feed |
 
-The write desk (`#/write`) is the same page: unified rail, white field, identical title/date/hero/body. Publish and settings sit on the right edge. Subtitle is edited in Settings (listings still use it). The first figure is marked `is-hero` so crop, caption, and spacing match the published banner. Wide figures are visual-only — the column is always the art measure.
+The write desk (`#/write`) is the same page: unified rail, white field, identical title/date/hero/body (subtitle is not shown while writing — edit it in Settings). Publish and settings sit on the right edge. The first figure is marked `is-hero` so crop, caption, and spacing match the published banner. Wide figures are visual-only — the column is always the art measure.
 
 ## Typography
 

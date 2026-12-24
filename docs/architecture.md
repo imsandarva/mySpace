@@ -36,7 +36,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 
 ## Writing desk
 
-Dev only (`#/write`, `#/drafts`) — these routes are not in the production bundle. A piece is JSON (`lib/post/schema.js`); `lib/post/markup.js` renders it to the reading page. The desk wears the same unified rail, white field, and `article.css` stack (title, date, first-figure hero, body). Author controls (save state, settings, publish) sit on the right edge; subtitle lives in Settings because the article page does not show it.
+Dev only (`#/write`, `#/drafts`) — these routes are not in the production bundle. A piece is JSON (`lib/post/schema.js`); `lib/post/markup.js` renders it to the reading page. The desk wears the same unified rail, white field, and `article.css` stack (title, date, first-figure hero, body). Author controls (save state, settings, publish) sit on the right edge; subtitle is edited in Settings and appears on the reading page (title → subtitle → date) when set.
 
 Bulleted and numbered lists are TipTap `bulletList` / `orderedList` nodes. Each Enter starts the next item; Enter on an empty item leaves the list. `base.css` hides list markers site-wide, so `article.css` restores discs and decimals on `.prose` lists for both the desk and the reading page.
 

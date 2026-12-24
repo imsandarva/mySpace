@@ -23,7 +23,7 @@ Subtitles are tidied for display (sentence case, curly apostrophes, no trailing 
 
 **Homepage.** The front page is greeting, voice, portrait, then the story stack (`data/homeStory.js`). `#/writings` is a single newest-first feed (square thumb, title, long month date); ordering rules above still apply.
 
-Pieces written in the editor are stored in `content/writing/<slug>/post.json`. The `published` field there is the date visitors see. Localhost shows it immediately. The live site shows it after Netlify’s build copies it into `site/dist`.
+Pieces written in the editor are stored in `content/writing/<slug>/post.json`. The `published` field there is the date visitors see; optional `subtitle` appears under the title on the article page and on writings lists. Localhost shows it immediately. The live site shows it after Netlify’s build copies it into `site/dist`.
 
 ## Homepage curation — `data/home.js`
 

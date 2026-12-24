@@ -19,7 +19,7 @@ export default function Sheet({ id, piece, status, live, error, onChange, onPubl
   useAutosize(title, piece.title)
   useEffect(() => { if (!piece.title) title.current?.focus() }, [])
 
-  /* Enter on the title drops into the body — the published page has no subtitle under the date. */
+  /* Enter on the title drops into the body — subtitle is edited in Settings and shown on the reading page under the title. */
   const toBody = (e) => { if (e.key === 'Enter') { e.preventDefault(); focus.current?.() } }
 
   /* Publishing needs a title; say so and put the caret there. */

@@ -101,8 +101,8 @@ export const renderArticle = ({ post, cssHref, edit = false, more: next = [] }) 
     <div class="piece-stack">
       <header class="piece-head">
         <h1 class="piece-title article-title">${esc(post.title)}</h1>
+        ${post.subtitle?.trim() ? `<p class="piece-dek article-dek">${esc(post.subtitle.trim())}</p>` : ''}
         <p class="piece-meta piece-date article-date"><time datetime="${esc(post.published)}">${esc(formatDate(post.published))}</time></p>
-        ${post.subtitle ? `<p class="piece-dek">${esc(post.subtitle)}</p>` : ''}
       </header>
       ${banner}
       <div class="prose post-content article-body">${renderDoc(doc, (src) => `./${src}`)}</div>

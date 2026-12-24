@@ -6,6 +6,7 @@
   --art-ink: #001122;
   --art-body: #333333;
   --art-date: #999999;
+  --art-dek: #666666;
   --art-link: #0099ff;
   --art-font: var(--font-essay-ui);
   --art-img-elevate: 0 2px 4px rgb(0 17 34 / 0.08), 0 10px 28px -6px rgb(0 17 34 / 0.16), 0 0 0 1px rgb(0 17 34 / 0.07);
@@ -89,7 +90,7 @@ body.essay .piece {
   margin: 0;
   font-family: var(--art-font);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 16.8px;
   letter-spacing: -0.2px;
   color: #999999;
@@ -112,22 +113,38 @@ body.essay .piece-edit {
   text-decoration: none;
 }
 
-.piece-dek, .write-dek {
+/* Subtitle — readable excerpt under the title; date stays the quiet metadata line beneath it. */
+.piece-head .piece-dek {
   margin: 0;
-  width: 100%;
+  width: min(100%, 33rem);
+  max-width: 100%;
   font-family: var(--art-font);
   font-weight: 500;
-  font-size: 1.125rem;
-  line-height: 1.55;
-  letter-spacing: -0.02em;
-  color: var(--art-date);
+  font-size: clamp(1.125rem, 1.02rem + 0.38vw, 1.375rem);
+  line-height: 1.47;
+  letter-spacing: -0.018em;
+  color: var(--art-dek);
   text-align: center;
   text-wrap: pretty;
 }
 
-/* Subtitle is editor-only — list blurbs use it; the reading page does not show it. */
-.piece-dek { display: none; }
-.write-sheet .piece-dek { display: block; }
+.piece-head:has(.piece-dek) { gap: 0; }
+.piece-head:has(.piece-dek) .piece-title { margin-bottom: clamp(0.65rem, 0.5rem + 0.4vw, 1rem); }
+.piece-head:has(.piece-dek) .piece-dek { margin-bottom: clamp(1.05rem, 0.85rem + 0.55vw, 1.5rem); }
+
+/* Error copy on the missing-piece page — same role, not a subtitle. */
+.piece-stack > .piece-dek:not(.article-dek) {
+  margin: 0;
+  width: min(100%, 33rem);
+  font-family: var(--art-font);
+  font-weight: 500;
+  font-size: clamp(1.0625rem, 1rem + 0.28vw, 1.25rem);
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--art-dek);
+  text-align: center;
+  text-wrap: pretty;
+}
 
 /* ── Hero banner (ly133) ───────────────────────────────────────────────────── */
 
