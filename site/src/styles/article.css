@@ -1,209 +1,277 @@
-/* A piece of writing. The editor wears these same rules, so the page you write is the page someone reads.
-   Sorts Mill Goudy is the essay: title, subtitle, body, and the caption under a picture.
-   Inter is the furniture around it — the way back, share, the editor's controls.
-   The date is the italic of the essay face, set smaller than the body. */
+/* A piece of writing — farza.com post layout. Inter throughout; white field; centered 600px stack.
+   The editor wears the same rules (article.css) so the desk matches the reading page. */
 
-.piece { padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); }
-
-/* Related things sit close (title with its subtitle). The body stands a step apart. */
-.piece, .write-sheet {
-  --rhythm-dek: 0.55rem;
-  --rhythm-meta: 1.1rem;
-  --rhythm-body: clamp(1.65rem, 1.15rem + 1.6vw, 2.5rem);
+:root {
+  --art-measure: 37.5rem;
+  --art-ink: #001122;
+  --art-body: #333333;
+  --art-date: #999999;
+  --art-link: #0099ff;
+  --art-font: var(--font-essay-ui);
 }
 
-/* The reading column. The writing sheet is the full page instead, so a wide figure can measure it; its fields stay on this column. */
-.piece-wrap {
-  width: min(100% - 2 * var(--pad), var(--measure-essay));
-  margin-inline: auto;
+html:has(body.essay),
+body.essay {
+  --paper: #ffffff;
+  --paper-deep: #f6f6f8;
+  background: #ffffff;
 }
 
-/* Full-width measuring boxes. A wide figure reads 100cqi from here — the page, not the text — so it never uses 100vw (which includes the scrollbar). */
+html:has(body.essay) { color-scheme: light; }
+
+body.essay.is-unified,
+html.is-unified:has(body.essay) { --paper: #ffffff; }
+
+/* ── Stack ─────────────────────────────────────────────────────────────────── */
+
+.piece {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(3.5rem, 2.5rem + 4vw, 5rem);
+  width: 100%;
+  padding: clamp(2.5rem, 1.75rem + 3vw, 6.25rem) 0 clamp(3.5rem, 2.5rem + 5vw, 7rem);
+}
+
+.piece-wrap,
+.piece-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+  width: min(100% - 2 * var(--pad), var(--art-measure));
+  max-width: 100%;
+  padding-inline: clamp(1rem, 0.65rem + 1.2vw, 1.25rem);
+}
+
 .piece, .write-sheet { container-type: inline-size; }
 
-.piece-wrap { padding-top: clamp(1.75rem, 1rem + 2vw, 3rem); }
+.piece-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  text-align: center;
+}
 
-/* Reading page only: the date leads, then the title, then the subtitle. The editor sets the date beneath, where it can be changed. */
-.piece-head > .piece-meta { margin: 0 0 clamp(0.8rem, 0.65rem + 0.45vw, 1.15rem); }
+/* ── Title & date (tx38 / tx39) ─────────────────────────────────────────────── */
 
 .piece-title, .write-title {
   margin: 0;
-  font: var(--w-display) var(--fs-essay-title)/var(--lh-essay-title) var(--font-essay);
-  letter-spacing: var(--ls-essay-body);
-  font-optical-sizing: auto;
+  font-family: var(--art-font);
+  font-weight: 700;
+  font-size: clamp(2.75rem, 2rem + 3.2vw, 4.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.053em;
+  color: var(--art-ink);
   text-wrap: balance;
-  color: var(--ink);
+  text-align: center;
 }
+
+.piece-date, .piece-head .piece-meta {
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-family: var(--art-font);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  letter-spacing: -0.014em;
+  color: var(--art-date);
+}
+
+.piece-head .piece-meta time { font: inherit; color: inherit; font-variant-numeric: tabular-nums; }
+.piece-edit { font-weight: 500; color: var(--chrome-nav-link, #007aff); }
 
 .piece-dek, .write-dek {
-  margin: var(--rhythm-dek) 0 0;
-  font: var(--w-regular) var(--fs-essay-dek)/var(--lh-essay-dek) var(--font-essay);
-  font-optical-sizing: auto;
-  color: var(--ink-2);
+  margin: 0;
+  width: 100%;
+  font-family: var(--art-font);
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: var(--art-date);
+  text-align: center;
   text-wrap: pretty;
 }
 
-/* Edit, while developing, stays the UI face. The date itself is restyled below, on the reading page only. */
-.piece-meta {
-  display: flex; align-items: baseline; gap: 0.9rem;
-  margin: var(--rhythm-meta) 0 0;
-  font: var(--w-regular) var(--fs-essay-meta)/var(--lh-meta) var(--font-essay-ui);
-  letter-spacing: 0;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink-3);
-}
-.piece-edit { color: var(--blue); }
+/* Subtitle is editor-only — list blurbs use it; the reading page does not show it. */
+.piece-dek { display: none; }
+.write-sheet .piece-dek { display: block; }
 
-/* Reading page only. Italic Sorts Mill Goudy, held down to the meta size: 13px, line 1.9 (24.7px), no tracking. */
-.piece-head .piece-meta time {
-  font: italic var(--w-regular) var(--fs-essay-date)/var(--lh-essay-body) var(--font-essay);
-  letter-spacing: var(--ls-essay-body);
-  font-variant-numeric: normal;
-  color: var(--ink-essay);
+/* ── Hero banner (ly133) ───────────────────────────────────────────────────── */
+
+.piece-hero {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--paper-deep);
 }
 
-.piece .back { font-family: var(--font-essay-ui); }
+.piece-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(46.375rem, 88svh);
+  object-fit: cover;
+}
 
-/* The masthead stays the site's. Only the links beside it, on an essay, switch to Inter. */
-.essay .site-nav a, .essay .colophon-mail, .essay .skip { font-family: var(--font-essay-ui); }
+/* ── Prose (post-content) ──────────────────────────────────────────────────── */
 
 .prose {
-  margin-top: var(--rhythm-body);
-  font: var(--w-regular) var(--fs-essay-body)/var(--lh-essay-body) var(--font-essay);
-  letter-spacing: var(--ls-essay-body);
+  width: 100%;
+  font-family: var(--art-font);
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 2;
+  letter-spacing: normal;
+  color: var(--art-body);
   text-align: start;
-  hanging-punctuation: first allow-end last;
   overflow-wrap: break-word;
-  color: var(--ink-essay);
 }
 
-/* 1.5em is the specimen's paragraph gap, so the air between blocks matches the line box above. */
-.prose p { margin: 0 0 1.5em; text-wrap: pretty; }
-.prose > :last-child { margin-bottom: 0; }
-.prose > :first-child { margin-top: 0; }
-/* The face has one weight. Size carries the heading; 400 keeps the real outlines instead of a synthesized bold. */
-.prose h2, .prose h3 { text-wrap: balance; letter-spacing: var(--ls-essay-h); color: inherit; }
-.prose h2 { margin: 1.65em 0 0.4em; font: var(--w-regular) var(--fs-essay-h2)/var(--lh-essay-h2) var(--font-essay); }
-.prose h3 { margin: 1.4em 0 0.35em; font: var(--w-regular) var(--fs-essay-h3)/var(--lh-essay-h3) var(--font-essay); }
-.prose strong { font-weight: 600; }
+.prose p { margin: 0; text-wrap: pretty; white-space: pre-wrap; }
+.prose > :not(:first-child) { margin-top: 0; }
+.prose strong { font-weight: 700; }
 .prose em { font-style: italic; }
+
 .prose a {
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-color: rgb(42 61 179 / 0.45);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-  text-decoration-skip-ink: auto;
+  color: var(--art-link);
+  text-decoration: none;
   overflow-wrap: anywhere;
-  transition: color var(--fast), text-decoration-color var(--fast);
-}
-.prose blockquote {
-  margin: 1.65em 0;
-  padding-left: 1.15rem;
-  border-left: 2px solid rgb(42 61 179 / 0.32);
-  font: italic var(--w-regular) var(--fs-essay-quote)/var(--lh-essay-quote) var(--font-essay);
-  color: inherit;
-}
-.prose blockquote em { font-style: normal; }
-.prose blockquote p:last-child { margin-bottom: 0; }
-.prose ul, .prose ol { margin: 0 0 1.5em; padding-left: 1.25em; }
-.prose ul { list-style: disc; }
-.prose ol { list-style: decimal; }
-.prose li { margin: 0.35em 0; padding-left: 0.25em; }
-.prose li::marker { color: var(--ink-3); }
-.prose li p { margin: 0; }
-
-/* A figure is one object: the picture on the column, its caption close beneath. An empty caption takes no room.
-   Wide breaks out of the text toward the reading canvas (or the page, below the reading room), with a small inset — never the viewport edge. */
-.prose .fig { position: relative; width: 100%; margin: 2.25rem 0 2.5rem; }
-.prose .fig.is-wide {
-  --fig-wide: calc(100cqi - 2 * var(--fig-inset));
-  width: var(--fig-wide);
-  max-width: none;
-  margin-left: calc((100% - var(--fig-wide)) / 2);
-  margin-right: calc((100% - var(--fig-wide)) / 2);
-}
-@media (max-width: 47.999rem) {
-  .prose .fig.is-wide { width: 100%; margin-inline: 0; }
-}
-.prose .fig img { width: 100%; height: auto; border-radius: 4px; background: var(--paper-deep); }
-.prose .fig figcaption {
-  margin: 0.6rem auto 0;
-  max-width: 32rem;
-  text-align: center;
-  font: var(--w-regular) var(--fs-essay-caption)/1.45 var(--font-essay);
-  letter-spacing: 0;
-  color: var(--ink-3);
-  text-wrap: pretty;
-}
-
-@media (hover: hover) {
-  .prose a:hover { color: var(--blue); text-decoration-color: var(--blue); }
-  .piece-edit:hover { color: var(--blue-deep); }
-  .more-list a:hover .more-title, .end-all:hover, .end-share:hover { color: var(--blue); }
-  .end-all:hover .arrow { transform: translateX(-3px); }
-}
-
-/* The ending — a hairline the width of the column, a few next pieces as plain type, the way back. */
-.piece-end { margin-top: clamp(3.25rem, 2.25rem + 4vw, 5.5rem); padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-.end-label { margin-bottom: 0.35rem; font: var(--w-regular) var(--fs-essay-meta)/var(--lh-meta) var(--font-essay-ui); letter-spacing: 0; color: var(--ink-3); }
-.more-list { display: grid; }
-.more-list a { display: block; padding-block: 0.95rem; }
-.more-title {
-  display: block;
-  font: var(--w-medium) clamp(1.25rem, 1.12rem + 0.35vw, 1.4rem)/1.25 var(--font-essay);
-  letter-spacing: var(--ls-essay-h);
-  font-optical-sizing: auto;
-  text-wrap: balance;
   transition: color var(--fast);
 }
-.more-title .arrow { margin-left: 0.3em; width: 0.7em; height: 0.7em; color: var(--ink-3); }
-.more-blurb {
-  display: -webkit-box;
-  margin-top: 0.3rem;
-  font: var(--w-regular) var(--fs-essay-ui)/1.45 var(--font-essay-ui);
-  color: var(--ink-2);
-  text-wrap: pretty;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+
+.prose h2, .prose h3 {
+  margin: 1.75em 0 0.35em;
+  font-family: var(--art-font);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--art-ink);
+  text-wrap: balance;
+}
+
+.prose blockquote {
+  margin: 1.5em 0;
+  padding-left: 1rem;
+  border-left: 2px solid rgb(0 153 255 / 0.35);
+  font-style: italic;
+  color: inherit;
+}
+
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose ul, .prose ol { margin: 1.75rem 0 0; padding-left: 1.15em; }
+.prose li { margin: 0.35em 0; }
+.prose li p { margin: 0; }
+
+.prose .fig {
+  width: 100%;
+  margin: 2rem 0 0;
+  border-radius: 10px;
   overflow: hidden;
 }
 
-.end-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1.5rem; margin-top: 1.15rem; }
-.end-all, .end-share { padding-block: 0.8rem; font: var(--w-medium) var(--fs-essay-ui)/1 var(--font-essay-ui); color: var(--ink-2); transition: color var(--fast); }
-.end-all { display: inline-flex; align-items: center; }
-.end-all .arrow { transition: transform var(--fast); }
-.end-share-group { display: inline-flex; align-items: center; gap: 0.9rem; }
-.end-note { font: var(--w-regular) var(--fs-essay-meta)/var(--lh-meta) var(--font-essay-ui); color: var(--ink-3); }
+.prose .fig.is-wide { width: 100%; margin-inline: 0; }
+.prose .fig img { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--paper-deep); }
 
-.colophon { border-top: 1px solid var(--rule); }
-.colophon-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.8rem 1.5rem; padding-block: 1.35rem 1.85rem; }
-.colophon-mail { font: var(--text-ui); color: var(--ink-2); transition: color var(--fast); }
-@media (hover: hover) {
-  .colophon-mail:hover { color: var(--blue); }
+.prose .fig figcaption {
+  margin: 0.55rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--art-date);
 }
 
-/* The reading room. From 69rem the viewport holds a 52rem canvas with 8.5rem of olive on each side.
-   Below that the olive would thin into a stripe, so the article returns to the ordinary paper page (including every phone).
-   The canvas is flat: no radius, shadow, or border. Colour and proportion do the separating.
-   Text is --measure-essay, centered, so it belongs to the canvas. A column image is that width.
-   A wide image is the canvas minus 2rem a side (48rem): wider than the text, still inside the olive, never the viewport edge. */
-@media (min-width: 69rem) {
-  html:has(body.essay),
-  body.essay { background: var(--read-surround); }
+.prose > .fig:not(:first-child),
+.prose > p:has(> img:only-child):not(:first-child) { margin-top: 2rem; }
 
-  .essay .site-header { background: var(--paper); }
+.piece .back { font-family: var(--art-font); font-weight: 500; color: var(--art-body); }
 
-  .essay .piece {
-    --fig-inset: 2rem;
-    width: min(var(--read-canvas), 100%);
-    margin-inline: auto;
-    background: var(--read-surface);
-    min-height: calc(100svh - var(--header-h));
-  }
+/* ── Ending ────────────────────────────────────────────────────────────────── */
 
-  .essay .piece-wrap { padding-top: clamp(3.5rem, 2.6rem + 1.6vw, 5rem); }
+.piece-end {
+  width: 100%;
+  margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid rgb(0 17 34 / 0.08);
+}
 
-  /* The masthead's paper again, so leaving the essay feels like leaving the room, not falling off a card. */
-  .essay .colophon { background: var(--paper); }
+.end-label {
+  margin: 0 0 0.5rem;
+  font-family: var(--art-font);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  color: var(--art-date);
+}
+
+.more-list { display: grid; margin: 0; padding: 0; list-style: none; }
+
+.more-list a {
+  display: block;
+  padding-block: 0.85rem;
+  text-decoration: none;
+  color: inherit;
+  border-top: 1px solid rgb(0 17 34 / 0.06);
+}
+
+.more-title {
+  display: block;
+  font-family: var(--art-font);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--art-ink);
+  transition: color var(--fast);
+}
+
+.more-blurb {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--art-font);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--art-date);
+}
+
+.end-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.end-all, .end-share {
+  padding-block: 0.65rem;
+  font-family: var(--art-font);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--art-body);
+  transition: color var(--fast);
+}
+
+.end-all { display: inline-flex; align-items: center; gap: 0.25em; text-decoration: none; }
+.end-all .arrow { transition: transform var(--fast); }
+.end-share { border: 0; background: transparent; cursor: pointer; color: var(--art-link); }
+.end-note { font-family: var(--art-font); font-size: 0.8125rem; color: var(--art-date); }
+
+@media (hover: hover) {
+  .prose a:hover { color: #0077cc; }
+  .piece-edit:hover { color: var(--chrome-nav-link-hover, #0062cc); }
+  .more-list a:hover .more-title { color: var(--art-link); }
+  .end-all:hover { color: var(--art-ink); }
+  .end-all:hover .arrow { transform: translateX(-3px); }
+  .end-share:hover { color: #0077cc; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.essay .piece-stack { animation: rise 760ms var(--ease) both; }
 }

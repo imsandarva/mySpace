@@ -1,6 +1,6 @@
 /* Global nav — same lowercase rail on every public page. */
 
-import { contact } from './identity'
+import { contact } from './identity.js'
 
 export const siteNav = [
   { id: 'home', label: 'home', href: '#/', section: 'home' },

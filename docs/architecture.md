@@ -38,7 +38,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 
 Dev only (`#/write`, `#/drafts`) — these routes are not in the production bundle. A piece is JSON (`lib/post/schema.js`); `lib/post/markup.js` renders it to the reading page, and the editor wears that same CSS.
 
-A figure is one block (image, alt, caption, layout). `layout` is `column` (the text measure) or `wide`. From 69rem, the article is a reading room (see [design-system.md](design-system.md#reading-environment)): a wide figure is the ivory canvas minus 2rem a side (48rem), not the viewport. Below that, wide breaks out of the column with `--fig-inset` (about 17–28px per side); under 48rem it stays column-width. The writer toggles **Full width** on the figure toolbar (press again for column). Upload keeps three WebP widths — 800, 1600, 2400 — and the browser fetches the one the layout actually shows. The desk itself is not the reading room; it still wears the shared article type on the full page.
+A figure is one block (image, alt, caption, layout). The **first figure** in a piece is promoted to the farza-style hero banner on the reading page (`lib/post/heroFigure.js` + `renderHeroFigure` in `markup.js`); if there is no figure, `og` is used. `layout` (`column` / `wide`) remains in the editor; on the published page all figures share the 600px art column. Upload keeps three WebP widths — 800, 1600, 2400. Static HTML is composed in `server/page.js` with the same unified nav as the SPA (`server/navHtml.js`).
 
 Writings lists (home preview, archive, drafts) show a second line only when `subtitle` is set — body text is never substituted.
 
@@ -46,7 +46,7 @@ Writings lists (home preview, archive, drafts) show a second line only when `sub
 
 Plain CSS, split by responsibility, imported in order from `styles/index.css`:
 `fonts` (faces + metric fallbacks) → `tokens` (colour, space, motion) → `type-tokens` (every typographic value) → `base` → `type` (typographic roles) → `layout` → `chrome` (header/footer) → `hero` → `writings` → `readings` (collection, slots, archive) → `focus` → `motion` → `pin`.
-Fonts are self-hosted. `@fontsource-variable/fraunces` (display serif) and `@fontsource-variable/hanken-grotesk` (text sans) are the site, and they letter the generated book covers. An article adds `@fontsource/sorts-mill-goudy` (regular and italic) for its text and its date; that face is not used anywhere else. See [design-system.md](design-system.md#typography).
+Fonts are self-hosted. `@fontsource-variable/fraunces` (display serif) and `@fontsource-variable/hanken-grotesk` (text sans) are the site; `@fontsource-variable/inter` covers articles and unified archive chrome. See [design-system.md](design-system.md#typography).
 
 ## Build
 

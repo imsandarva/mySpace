@@ -5,11 +5,11 @@ import { safeHref } from './schema.js'
 
 const IMAGE = /^images\/(?:[a-f0-9]{16}-(?:800|1600|2400)|preview)\.webp$/
 
-/* Match article.css. Column is the essay measure. At the reading room (viewport ≥ 69rem) a wide
-   figure is the 52rem canvas minus 2rem a side (48rem), not the viewport. Below that it is the page minus --fig-inset. */
+/* Match article.css — farza-style 600px column (560px inside padding). */
 export const FIGURE_SIZES = {
-  column: '(min-width: 48rem) 40rem, calc(100vw - 2.5rem)',
-  wide: '(min-width: 69rem) 48rem, (min-width: 64rem) calc(100vw - 3.5rem), calc(100vw - 2.25rem)',
+  column: '(max-width: 809px) 100vw, 560px',
+  wide: '(max-width: 809px) 100vw, 560px',
+  hero: '(max-width: 809px) 100vw, 560px',
 }
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -31,8 +31,7 @@ const text = (node) => {
   return html
 }
 
-const figure = (node, resolve, eager) => {
-  const a = node.attrs || {}
+const imageTag = (a, resolve, { sizes, loading }) => {
   if (!IMAGE.test(a.src || '')) return ''
   const src = resolve(a.src)
   if (!src) return ''
@@ -43,10 +42,29 @@ const figure = (node, resolve, eager) => {
     return safe ? `${safe}${/^(\d+)w$/.test(desc || '') ? ` ${desc}` : ''}` : ''
   }).filter(Boolean).join(', ')
   const size = `${num(a.width) ? ` width="${num(a.width)}"` : ''}${num(a.height) ? ` height="${num(a.height)}"` : ''}`
+  return `<img src="${esc(src)}"${srcset ? ` srcset="${esc(srcset)}" sizes="${sizes}"` : ''} alt="${esc(a.alt || '')}"${size} loading="${loading}" decoding="async">`
+}
+
+const figure = (node, resolve, eager) => {
+  const a = node.attrs || {}
+  const img = imageTag(a, resolve, { sizes: FIGURE_SIZES[a.layout === 'wide' ? 'wide' : 'column'], loading: eager.used ? 'lazy' : 'eager' })
+  if (!img) return ''
   const cap = (a.caption || '').trim()
   const wide = a.layout === 'wide'
-  const sizes = FIGURE_SIZES[wide ? 'wide' : 'column']
-  return `<figure class="${wide ? 'fig is-wide' : 'fig'}"><img src="${esc(src)}"${srcset ? ` srcset="${esc(srcset)}" sizes="${sizes}"` : ''} alt="${esc(a.alt || '')}"${size} loading="${eager.used ? 'lazy' : 'eager'}" decoding="async">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`
+  return `<figure class="${wide ? 'fig is-wide' : 'fig'}">${img}${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`
+}
+
+/* Hero banner between the date and the prose — same image ladder, eager load. */
+export const renderHeroFigure = (attrs, resolve) => {
+  if (!attrs?.src) return ''
+  const img = imageTag(attrs, resolve, { sizes: FIGURE_SIZES.hero, loading: 'eager' })
+  return img ? `<div class="piece-hero">${img}</div>` : ''
+}
+
+export const renderOgHero = (ogPath, resolve) => {
+  if (!ogPath) return ''
+  const src = resolve(ogPath)
+  return src ? `<div class="piece-hero"><img src="${esc(src)}" alt="" loading="eager" decoding="async"></div>` : ''
 }
 
 /* The editor keeps one empty line after a trailing figure so you can keep writing; a reader should not get it as blank space. */

@@ -1,12 +1,12 @@
 import { featurePhotoSitePath } from '../src/data/featurePhoto.js'
-import { contact } from '../src/data/identity.js'
 import { site } from '../src/data/site.js'
 import { formatDate } from '../src/lib/post/dates.js'
 import { excerpt } from '../src/lib/post/excerpt.js'
-import { esc, renderDoc } from '../src/lib/post/markup.js'
+import { splitHeroFigure } from '../src/lib/post/heroFigure.js'
+import { esc, renderDoc, renderHeroFigure, renderOgHero } from '../src/lib/post/markup.js'
+import { renderSiteRail } from './navHtml.js'
 
-/* A finished reading page: the same type and chrome as the site, with the essay already in the HTML
-   so a link shared to WhatsApp or X has a title, a description, and an image before any JavaScript runs. */
+/* A finished reading page: farza-style article HTML with unified chrome, for share previews and no-JS reading. */
 
 const abs = (p) => new URL(String(p).replace(/^\//, ''), `${site.url}/`).href
 
@@ -24,45 +24,30 @@ const blurb = (post) => {
 }
 
 const shell = ({ title, description, cssHref, canonical, image, extra = '', body }) => `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-unified">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <meta name="author" content="${esc(site.author)}" />
-  <meta name="theme-color" content="#f8f5ef" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="${esc(canonical)}" />
   ${extra}
   <link rel="stylesheet" href="${esc(cssHref)}" />
 </head>
 <body class="essay">
   <a class="skip" href="#article">Skip to content</a>
-  <header class="site-header is-static">
-    <div class="wrap site-header-row">
-      <a class="wordmark" href="../../">${esc(site.name)}</a>
-      <nav class="site-nav" aria-label="Sections">
-        <a href="../../#/writings" aria-current="page">Writings</a>
-        <a href="../../#/readings">Readings</a>
-      </nav>
-    </div>
+  <header class="site-header">
+    <div class="wrap site-header-row">${renderSiteRail({ prefix: '../../', currentSection: 'writings' })}</div>
   </header>
   <main id="article" tabindex="-1">${body}</main>
-  <footer class="colophon">
-    <div class="wrap colophon-row">
-      <a class="wordmark" href="../../">${esc(site.name)}</a>
-      <a class="colophon-mail" href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>
-    </div>
-  </footer>
   <script>${SHARE_JS}</script>
 </body>
 </html>`
 
-/* Progressive enhancement: the button is hidden in the HTML and only appears if this runs. A phone gets its own share sheet;
-   everything else copies the address. Feedback is a short phrase, announced, then gone. */
 const SHARE_JS = `(()=>{const b=document.querySelector('[data-share]'),s=document.querySelector('[data-share-note]');if(!b)return;const n=navigator,say=m=>{s.textContent=m;setTimeout(()=>{s.textContent=''},2200)};if(n.share)b.textContent='Share';b.hidden=false;b.onclick=async()=>{try{if(n.share)await n.share({title:document.title,url:location.href});else{await n.clipboard.writeText(location.href);say('Link copied')}}catch(e){if(e.name!=='AbortError')say('Couldn\\u2019t copy the link')}}})()`
 
-/* The ending: a hairline, a few next pieces as plain typography, the way back, and a quiet way to pass the link on. */
 const more = (items) => items.length ? `<h2 class="end-label">More writing</h2>
       <ul class="more-list">${items.map((w) => `<li><a href="${esc(w.href)}"${w.external ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="more-title">${esc(w.title)}${w.external ? arrow('out') : ''}</span>${w.blurb ? `<span class="more-blurb">${esc(w.blurb)}</span>` : ''}</a></li>`).join('')}</ul>` : ''
 
@@ -98,19 +83,28 @@ const tags = (post, description, canonical, image, ogSize) => {
   <script type="application/ld+json">${json}</script>`
 }
 
+const articleHero = (post) => {
+  const resolve = (src) => `./${src}`
+  const { hero, doc } = splitHeroFigure(post.doc)
+  const banner = hero ? renderHeroFigure(hero, resolve) : (post.og ? renderOgHero(post.og, resolve) : '')
+  return { banner, doc }
+}
+
 export const renderArticle = ({ post, cssHref, edit = false, more: next = [] }) => {
   const description = blurb(post)
   const canonical = abs(`writing/${post.slug}/`)
   const image = post.og ? abs(`writing/${post.slug}/${post.og}`) : abs(featurePhotoSitePath)
   const ogSize = post.og ? { width: 1200, height: 630 } : null
+  const { banner, doc } = articleHero(post)
   const body = `<article class="piece">
-    <div class="piece-wrap">
+    <div class="piece-stack">
       <header class="piece-head">
-        <p class="piece-meta"><time datetime="${esc(post.published)}">${esc(formatDate(post.published))}</time>${edit ? `<a class="piece-edit" href="../../#/write/${esc(post.id)}">Edit</a>` : ''}</p>
         <h1 class="piece-title">${esc(post.title)}</h1>
+        <p class="piece-meta piece-date"><time datetime="${esc(post.published)}">${esc(formatDate(post.published))}</time>${edit ? `<a class="piece-edit" href="../../#/write/${esc(post.id)}">Edit</a>` : ''}</p>
         ${post.subtitle ? `<p class="piece-dek">${esc(post.subtitle)}</p>` : ''}
       </header>
-      <div class="prose">${renderDoc(post.doc, (src) => `./${src}`)}</div>
+      ${banner}
+      <div class="prose post-content">${renderDoc(doc, (src) => `./${src}`)}</div>
       ${ending(next)}
     </div>
   </article>`
@@ -123,5 +117,5 @@ export const renderMissing = (cssHref) => shell({
   cssHref,
   canonical: abs(''),
   image: abs(featurePhotoSitePath),
-  body: `<article class="piece"><div class="piece-wrap"><a class="back" href="../../">${arrow('left')}Home</a><h1 class="piece-title">This piece isn’t here.</h1><p class="piece-dek">It may have been unpublished, or the link is mistyped.</p></div></article>`,
+  body: `<article class="piece"><div class="piece-stack"><a class="back" href="../../#/">${arrow('left')}Home</a><h1 class="piece-title">This piece isn’t here.</h1><p class="piece-dek">It may have been unpublished, or the link is mistyped.</p></div></article>`,
 })

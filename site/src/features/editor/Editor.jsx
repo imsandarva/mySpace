@@ -32,7 +32,7 @@ export default function Editor({ id, doc, onChange, onError, onBusy, insertRef, 
     content: initial.current,
     immediatelyRender: true,
     editorProps: {
-      attributes: { class: 'prose', 'aria-label': 'Writing', spellcheck: 'true' },
+      attributes: { class: 'prose post-content', 'aria-label': 'Writing', spellcheck: 'true' },
       transformPastedHTML: pastedHtml,
       clipboardTextParser: plainSlice,
       /* Keep the caret clear of the sticky header and of a phone's keyboard as the page grows. */

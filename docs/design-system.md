@@ -16,19 +16,19 @@ Book-cloth tones (`[data-tone='…']`: ink, slate, moss, sage, sand, ochre, terr
 The 3D layer reads them from there (`three/tones.js`), as does the flat fallback cover, so one edit recolours both.
 `data/books.js` picks a tone per book via `accent`.
 
-## Reading environment
+## Article pages (`body.essay`)
 
-Article pages only (`body.essay`), and only from 69rem wide. Below that — including every phone — the page is the ordinary paper layout. The masthead is unchanged and stays on `--paper`; the room begins under it.
+Static reading pages share the **unified chrome** (`html.is-unified`): lowercase site rail, white field, no footer colophon. Layout matches [farza.com](https://farza.com) posts — centered **600px** stack (`--art-measure` in `article.css`), title then date, hero banner, Inter body.
 
-| Token | Value | Role |
-| --- | --- | --- |
-| `--read-surround` | `#a9ad98` | Muted olive field in the side margins. Solid. No grain. Dark enough to frame the page. |
-| `--read-surface` | `#fcfbf7` | Bright warm ivory canvas. Cleaner than the site paper. Not pure white, not parchment. |
-| `--read-canvas` | `52rem` | Canvas width (848px). It does not grow on a wider monitor; the olive does. |
+| Role | Spec |
+| --- | --- |
+| Title | Inter 700, up to 72px, −3.8px tracking, `#001122`, centered |
+| Date | Inter 700, 14px, `#999999`, centered under title |
+| Hero | First in-content figure (or `og` fallback), 10px radius, cover |
+| Body | Inter 400, 18px / 36px, `#333333`; links `#0099ff`, no underline |
+| Ending | More writings + way back; same Inter scale as the writings feed |
 
-The canvas runs from the masthead through the article ending (title, text, both image widths, more writing) and is at least as tall as the screen, so a short essay is a page rather than a card. No radius, shadow, or border. The colophon returns to `--paper`, the same surface as the masthead.
-
-The text column is `--measure-essay` (40rem, about 71 characters of Sorts Mill Goudy at 22px). The open 1.9 leading carries that length, and the column fills the canvas instead of sitting in a wide empty margin. A column image is that measure. A wide image is the canvas minus 2rem each side (48rem): wider than the text, still inside the olive, never the viewport edge. Under 69rem, wide images keep the previous page inset; under 48rem they stay column-width.
+The editor desk wears the same CSS (`article.css`); subtitle is editor-only (lists and meta still use it). Wide figures are visual-only — the column is always the art measure.
 
 ## Typography
 
@@ -41,20 +41,11 @@ Two site voices, both self-hosted variable fonts (`@fontsource-variable`, latin 
 
 Why this pair: Fraunces has real personality at large sizes (its optical-size axis draws a high-contrast, quietly literary cut) and stays sturdy at 20–30 px, so one family covers hero and titles. Hanken Grotesk is a warm, open grotesque with a generous x-height — comfortable at 13–16 px and neutral enough to let the serif lead.
 
-### Essay
+### Articles & archive Inter stack
 
-A third voice, and only on a piece you are reading (the writing desk shares it, so the page you write is the page you read). Nothing else on the site uses it.
+Writings feed, readings archive, book focus, and **article pages** share **Inter** (`--font-essay-ui` / `--essay-ui-*` in `site-chrome.css`). Article typography tokens live in `styles/article.css` (`--art-*`). Site marketing pages keep Fraunces + Hanken Grotesk.
 
-| Role | Family | Setting |
-| --- | --- | --- |
-| Article text | **Sorts Mill Goudy** regular, self-hosted, OFL | 22px, line-height 1.9 (41.8px), letter-spacing 0, `--ink-essay` `#3a3a3a`. Paragraphs and lists sit 1.5em apart. |
-| Title, subtitle, image caption | **Sorts Mill Goudy** regular | The essay scale for title and subtitle (letter-spacing 0). Caption stays 13px, centered, `--ink-3`. |
-| Date | **Sorts Mill Goudy** italic | 13px, the same 1.9 line (24.7px), letter-spacing 0, `--ink-essay`. |
-| Share, way back, editor chrome | **Inter** | Unchanged. |
-
-The family has one weight (400). Title, subtitle and headings use that real weight and the existing essay scale; size, not a synthesized bold, makes the hierarchy. `em` and quotes use the italic file at the body size. The face is declared for the latin subset and downloaded only when an article (or the desk) uses it.
-
-Everything is in `styles/type-tokens.css` (values) and `styles/type.css` (roles); components only choose a role.
+Everything else is in `styles/type-tokens.css` (values) and `styles/type.css` (roles); components only choose a role.
 
 - **Weights** — `--w-regular` 400 · `--w-medium` 500 · `--w-semibold` 600 (cover author only). Large display is 400 (`--w-display`); titles are 500 (`--w-title`). Weight never goes below 400.
 - **Scale** (fluid `clamp`, deliberately uneven, each role art-directed): `--fs-name` · `--fs-display` · `--fs-detail` · `--fs-section` · `--fs-feature` · `--fs-title` · `--fs-address` · `--fs-title-s` · `--fs-lede` · `--fs-body` 16 · `--fs-small` 15 · `--fs-meta` 13.
