@@ -22,6 +22,7 @@ export default function BookSlot({ as: Tag = 'li', book, rest = restOf(book), ti
   const [live, setLive] = useState(false)
   const open = focus.slug === book.slug
   const others = !!focus.slug && !open && !focus.closing
+  const returning = open && focus.closing
   /* Shelf copy hidden for the whole trip (including flight home); neighbours dissolve on canvas but stay built. */
   const away = open && focus.ready
   const fill = slotFill(book)
@@ -30,7 +31,7 @@ export default function BookSlot({ as: Tag = 'li', book, rest = restOf(book), ti
   const mouseOnly = (on) => (e) => e.pointerType === 'mouse' && setHover(on)
 
   return (
-    <Tag ref={slotRef} className={`slot ${className}${others ? ' is-others' : ''}${open ? ' is-open' : ''}${flat || live ? ' is-ready' : ''}`} style={style}>
+    <Tag ref={slotRef} className={`slot ${className}${others ? ' is-others' : ''}${open ? ' is-open' : ''}${returning ? ' is-returning' : ''}${flat || live ? ' is-ready' : ''}`} style={style}>
       <button
         ref={btnRef}
         type="button"

@@ -77,7 +77,12 @@
   .is-unified.is-route-readings .slot-btn:hover { transform: translateY(-4px); }
 }
 
-.is-unified.is-route-readings .archive.is-shelf-dimmed { opacity: 0.42; transition: opacity 380ms var(--ease); }
+/* Transition lives on .archive so undimming animates; 580ms matches the focus flight, so captions are full as the book lands. */
+.is-unified.is-route-readings .archive { transition: opacity 580ms cubic-bezier(0.22, 0.5, 0.2, 1); }
+.is-unified.is-route-readings .archive.is-shelf-dimmed { opacity: 0.42; }
+@media (prefers-reduced-motion: reduce) {
+  .is-unified.is-route-readings .archive { transition: none; }
+}
 
 /* Focus view — unchanged shelf flight; copy stays site sans until opened. */
 .is-unified .fl-scrim { background: var(--paper); }

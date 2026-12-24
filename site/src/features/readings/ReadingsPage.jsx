@@ -8,12 +8,15 @@ import WebglNudgeSheet from './webgl/WebglNudgeSheet'
 /* The complete shelf — same chrome as home, same 3D books and focus flight as before. */
 export default function ReadingsPage() {
   useReadingsScope()
-  const focused = !!useFocus().slug
+  const focus = useFocus()
+  const focused = !!focus.slug
+  /* Dim only while the book is held open. Close starts the restore so captions ride the flight home. */
+  const dimmed = focused && !focus.closing
 
   return (
     <div className="rd-page">
       <ReadingsPageHead />
-      <section className={`archive${focused ? ' is-shelf-dimmed' : ''}`} aria-label="All books" aria-hidden={focused || undefined}>
+      <section className={`archive${dimmed ? ' is-shelf-dimmed' : ''}`} aria-label="All books" aria-hidden={focused || undefined}>
         <ArchiveGrid inert={focused} />
       </section>
       <FocusLayer />
