@@ -6,7 +6,6 @@ import { focusStore, useFocus } from '../focus/focusStore'
 import { useBookEngine } from '../view/engineStore'
 import BookView from '../view/BookView'
 import ArchiveCurrentlyMark from './ArchiveCurrentlyMark'
-import { archiveHover, useArchiveHover } from './archiveHover'
 
 /* Resting pose when a layout doesn't prescribe one: the book's own turn, a slight look down at its top edge. */
 export const restOf = (book) => ({ yaw: (book.shape.ry * Math.PI) / 180, pitch: 0.17 })
@@ -18,9 +17,7 @@ export default function BookSlot({ as: Tag = 'li', book, rest = restOf(book), ti
   const boxRef = useRef(null)
   const btnRef = useRef(null)
   const focus = useFocus()
-  const archivePeer = useArchiveHover()
   const near = useShelfPresence(slotRef)
-  const isArchive = !!caption
   const [hover, setHover] = useState(false)
   const flat = useBookEngine().status === 'unsupported'
   const [live, setLive] = useState(false)
@@ -33,13 +30,6 @@ export default function BookSlot({ as: Tag = 'li', book, rest = restOf(book), ti
 
   const pick = () => focusStore.open(book.slug, btnRef.current, rest)
   const mouseOnly = (on) => (e) => e.pointerType === 'mouse' && setHover(on)
-  const softFocus = isArchive && archivePeer && archivePeer !== book.slug && !focus.slug
-  const markArchive = () => { if (isArchive && !focus.slug) archiveHover.set(book.slug) }
-  const releaseArchive = (e) => {
-    if (!isArchive || focus.slug) return
-    if (e.relatedTarget?.closest?.('.book-grid')) return
-    archiveHover.clear()
-  }
 
   return (
     <Tag ref={slotRef} className={`slot ${className}${others ? ' is-others' : ''}${open ? ' is-open' : ''}${returning ? ' is-returning' : ''}${flat || live ? ' is-ready' : ''}`} style={style}>
@@ -49,16 +39,16 @@ export default function BookSlot({ as: Tag = 'li', book, rest = restOf(book), ti
         className="slot-btn"
         aria-label={`${book.title}, ${book.author}${book.current ? '. Currently reading' : ''}. Open`}
         onClick={pick}
-        onPointerEnter={(e) => { mouseOnly(true)(e); if (e.pointerType === 'mouse') markArchive() }}
-        onPointerLeave={(e) => { mouseOnly(false)(e); releaseArchive(e) }}
-        onFocus={(e) => { if (e.target.matches(':focus-visible')) { setHover(true); markArchive() } }}
-        onBlur={(e) => { setHover(false); releaseArchive(e) }}
+        onPointerEnter={mouseOnly(true)}
+        onPointerLeave={mouseOnly(false)}
+        onFocus={(e) => { if (e.target.matches(':focus-visible')) setHover(true) }}
+        onBlur={() => setHover(false)}
       >
         <span ref={boxRef} className="slot-box">
           {flat && <BookFlat book={book} />}
           {book.current && caption ? <ArchiveCurrentlyMark /> : null}
         </span>
-        <BookView elRef={boxRef} book={book} tier={tier} rest={rest} fill={fill} hover={hover && !focus.slug} away={away} faded={others} softFocus={softFocus} reveal={reveal} active={persist || near} onReady={setLive} />
+        <BookView elRef={boxRef} book={book} tier={tier} rest={rest} fill={fill} hover={hover && !focus.slug} away={away} faded={others} reveal={reveal} active={persist || near} onReady={setLive} />
         {caption}
         {note}
       </button>

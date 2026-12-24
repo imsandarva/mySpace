@@ -18,8 +18,6 @@ export class BookRig {
   hover = false
   fadeTo = 1
   fade = 1
-  peerBlurTo = 0
-  peerBlur = 0
   hoverAmt = 0
   snap = false
 
@@ -47,13 +45,6 @@ export class BookRig {
     this.fadeTo = to
     if (instant) { this.fade = to; this.apply() }
     this.refresh()
-    this.wake()
-  }
-
-  /* Archive grid: lens defocus on non-hovered peers (engine paints via peerBlur.js). */
-  setPeerBlur(to, instant = false) {
-    this.peerBlurTo = to
-    if (instant) { this.peerBlur = to; this.apply() }
     this.wake()
   }
 
@@ -113,14 +104,11 @@ export class BookRig {
     this.pitch = damp(this.pitch, this.pitchTo, 16 * k, dt)
     this.hoverAmt = damp(this.hoverAmt, this.hover ? 1 : 0, 14 * k, dt)
     this.fade = damp(this.fade, this.fadeTo, 11 * k, dt)
-    this.peerBlur = damp(this.peerBlur, this.peerBlurTo, 11 * k, dt)
     if (this.fadeTo === 0 && this.fade < 0.02) this.fade = 0
     if (this.fadeTo === 1 && this.fade > 0.98) this.fade = 1
-    if (this.peerBlurTo === 0 && this.peerBlur < 0.02) this.peerBlur = 0
-    if (this.peerBlurTo > 0 && this.peerBlur > this.peerBlurTo - 0.02) this.peerBlur = this.peerBlurTo
     this.apply()
     this.refresh()
-    return scripting || !(settled(this.yaw, this.yawTo) && settled(this.pitch, this.pitchTo) && settled(this.hoverAmt, this.hover ? 1 : 0) && settled(this.fade, this.fadeTo) && settled(this.peerBlur, this.peerBlurTo))
+    return scripting || !(settled(this.yaw, this.yawTo) && settled(this.pitch, this.pitchTo) && settled(this.hoverAmt, this.hover ? 1 : 0) && settled(this.fade, this.fadeTo))
   }
 
   /* Hover lifts the book slightly, brings it forward and turns it a touch toward you; its shadow tightens. */

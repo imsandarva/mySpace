@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { claimRig, parkRig, restoreRig } from './rigHost'
-import { ARCHIVE_PEER_BLUR } from '../collection/archiveHover'
 import { useBookEngine } from './engineStore'
 
 /* First opaque background colour above the element — what the page actually looks like behind the book. */
@@ -18,13 +17,12 @@ function pageColor(el) {
    A new book rises out of the page colour (`reveal`), so it never pops in. `away` hides the book instantly (its focused twin has
    taken over); `faded` fades it out/in (other books while one is open). */
 const fadeOf = (faded) => (faded ? 0 : 1)
-const peerBlurOf = (softFocus) => (softFocus ? ARCHIVE_PEER_BLUR : 0)
 
-export default function BookView({ elRef, book, tier = 'md', mode = 'rest', rest, from, fill, hover = false, away = false, faded = false, softFocus = false, reveal = true, active = true, onRig, onReady }) {
+export default function BookView({ elRef, book, tier = 'md', mode = 'rest', rest, from, fill, hover = false, away = false, faded = false, reveal = true, active = true, onRig, onReady }) {
   const { api } = useBookEngine()
   const rigRef = useRef(null)
   const latest = useRef({})
-  latest.current = { rest, from, fill, hover, away, faded, softFocus, reveal, onRig, onReady }
+  latest.current = { rest, from, fill, hover, away, faded, reveal, onRig, onReady }
 
   useLayoutEffect(() => {
     if (!api || !active || !elRef.current) return undefined
@@ -41,7 +39,6 @@ export default function BookView({ elRef, book, tier = 'md', mode = 'rest', rest
       if (L.from) rig.setRest(L.rest)
       rig.setFade(0, true)
       rig.setFade(fadeOf(L.faded), !L.reveal)
-      rig.setPeerBlur(peerBlurOf(L.softFocus), !L.reveal)
       rigRef.current = rig
       remove = api.getEngine().add(rig)
       if (mode === 'rest') parkRig(book.slug, rig, elRef.current)
@@ -77,6 +74,5 @@ export default function BookView({ elRef, book, tier = 'md', mode = 'rest', rest
   useEffect(() => { const r = rigRef.current; if (r && r.el === elRef.current) r.setHover(hover) }, [hover])
   useEffect(() => { const r = rigRef.current; if (r && r.el === elRef.current) { r.hidden = away; r.refresh(); r.wake() } }, [away])
   useEffect(() => { const r = rigRef.current; if (r && r.el === elRef.current) r.setFade(fadeOf(faded)) }, [faded])
-  useEffect(() => { const r = rigRef.current; if (r && r.el === elRef.current) r.setPeerBlur(peerBlurOf(softFocus)) }, [softFocus])
   return null
 }

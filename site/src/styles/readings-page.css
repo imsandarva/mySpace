@@ -5,8 +5,6 @@
   --rd-font: var(--font-essay-ui);
   --rd-ink: #001122;
   --rd-meta: #666666;
-  --rd-peer-blur: 6px;
-  --rd-peer-dur: 480ms;
 }
 
 .is-unified .rd-page {
@@ -87,18 +85,9 @@
 
 .is-unified.is-route-readings .slot-btn { border-radius: 8px; }
 
-.is-unified.is-route-readings .book-grid .slot { transition: filter var(--rd-peer-dur) var(--ease); }
-
 @media (hover: hover) {
   .is-unified.is-route-readings .slot-btn { transition: transform 420ms var(--ease); }
   .is-unified.is-route-readings .slot-btn:hover { transform: translateY(-4px); }
-  .is-unified.is-route-readings .book-grid:has(.slot-btn:is(:hover, :focus-visible)) .slot:not(:has(.slot-btn:is(:hover, :focus-visible))) {
-    filter: blur(var(--rd-peer-blur));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .is-unified.is-route-readings .book-grid .slot { transition: none; }
 }
 
 /* Transition lives on .archive so undimming animates; 580ms matches the focus flight, so captions are full as the book lands. */
