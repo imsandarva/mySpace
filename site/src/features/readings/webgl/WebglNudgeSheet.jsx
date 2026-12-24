@@ -2,7 +2,7 @@ import WebglNudgeActions from './WebglNudgeActions'
 import { webglNudgeMessage } from './webglHelp'
 import { useWebglNudge } from './useWebglNudge'
 
-/* iOS-style bottom sheet when WebGL is off and a book is open on #/readings only. */
+/* iOS-style bottom sheet when WebGL is off on #/readings (page entry or while browsing). */
 export default function WebglNudgeSheet() {
   const { mounted, visible, dismiss, onTransitionEnd } = useWebglNudge()
   if (!mounted) return null

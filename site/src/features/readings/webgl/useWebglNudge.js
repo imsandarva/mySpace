@@ -1,20 +1,14 @@
 import { useEffect, useState } from 'react'
-import { useFocus } from '../focus/focusStore'
 import { useBookEngine } from '../view/engineStore'
 
-/* Readings archive only: show the nudge while a book is focused and 3D is unavailable. Resets each time the shelf closes. */
+/* #/readings only: nudge when 3D is unavailable — on page entry, not only when a book is focused. Resets on each visit. */
 export function useWebglNudge() {
-  const focus = useFocus()
   const { status } = useBookEngine()
   const [dismissed, setDismissed] = useState(false)
   const [visible, setVisible] = useState(false)
   const [mounted, setMounted] = useState(false)
 
-  useEffect(() => {
-    if (!focus.slug) { setDismissed(false); setVisible(false); setMounted(false) }
-  }, [focus.slug])
-
-  const shouldOffer = status === 'unsupported' && !!focus.slug && !dismissed && !focus.closing
+  const shouldOffer = status === 'unsupported' && !dismissed
 
   useEffect(() => {
     if (!shouldOffer) return

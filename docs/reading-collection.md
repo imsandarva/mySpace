@@ -72,7 +72,7 @@ Fading a book raises a **veil in the page's own colour** instead of making mater
 ## Accessibility
 
 Each slot is a `<button>` named "Title, Author. Open"; the canvas is `aria-hidden`. The focused view is a labelled region; the title receives focus on landing.
-The book's box is a focusable group ("Drag, or use the arrow keys, to rotate"). Escape closes. Reduced motion removes flights and fades and makes poses snap. If 3D is unavailable the focused view shows the flat cover and all text. On **`#/readings` only**, opening a book also raises `WebglNudgeSheet` (`features/readings/webgl/`) — an iOS-style bottom sheet with **Okay** (dismiss) and **Enable it** (browser help for hardware acceleration via `webglHelp.js`).
+The book's box is a focusable group ("Drag, or use the arrow keys, to rotate"). Escape closes. Reduced motion removes flights and fades and makes poses snap. If 3D is unavailable the focused view shows the flat cover and all text. On **`#/readings` only**, when WebGL is unavailable, `WebglNudgeSheet` (`features/readings/webgl/`) rises as soon as you land on the archive (and stays available while you browse until dismissed) — an iOS-style bottom sheet with **Okay** and **Enable it** (browser help via `webglHelp.js`).
 
 ## Extending
 
