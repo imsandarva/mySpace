@@ -5,12 +5,24 @@
   "title": "Alignment will energize you",
   "subtitle": "",
   "published": "2026-11-27",
-  "updatedAt": "2026-11-28T03:55:54.616Z",
+  "updatedAt": "2026-12-24T06:00:21.624Z",
   "preview": null,
-  "og": null,
+  "og": "og-e510219b12.webp",
   "doc": {
     "type": "doc",
     "content": [
+      {
+        "type": "figure",
+        "attrs": {
+          "src": "images/45f91ceb65b95fd7-2400.webp",
+          "srcset": "images/45f91ceb65b95fd7-2400.webp 1275w",
+          "width": 1275,
+          "height": 987,
+          "alt": "",
+          "caption": "",
+          "layout": "column"
+        }
+      },
       {
         "type": "paragraph",
         "content": [

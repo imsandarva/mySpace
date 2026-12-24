@@ -57,7 +57,7 @@
 
 .wr-feed-thumb { width: 100%; border-radius: 14px; overflow: hidden; }
 .wr-feed-thumb.thumb { border-radius: 14px; }
-.wr-feed-thumb--empty { display: block; aspect-ratio: 1; border-radius: 14px; background: linear-gradient(145deg, var(--paper-deep), #ececf0); }
+.wr-feed-item:not(:has(.wr-feed-thumb)) { grid-template-columns: minmax(0, 1fr); }
 
 .wr-feed-copy { display: flex; flex-direction: column; justify-content: center; gap: 0; min-width: 0; }
 
