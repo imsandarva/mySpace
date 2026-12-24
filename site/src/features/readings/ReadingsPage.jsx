@@ -1,4 +1,3 @@
-import { books } from '../../lib/books'
 import ArchiveGrid from './collection/ArchiveGrid'
 import FocusLayer from './focus/FocusLayer'
 import { useFocus } from './focus/focusStore'
@@ -12,7 +11,7 @@ export default function ReadingsPage() {
 
   return (
     <div className="rd-page">
-      <ReadingsPageHead count={books.length} />
+      <ReadingsPageHead />
       <section className={`archive${focused ? ' is-shelf-dimmed' : ''}`} aria-label="All books" aria-hidden={focused || undefined}>
         <ArchiveGrid inert={focused} />
       </section>

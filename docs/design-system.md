@@ -74,6 +74,8 @@ To retune the site's voice, change tokens only: swap a family (`--font-display` 
 
 The **header rail stays left-aligned on every route** (`site-chrome.css`: `--pad` + `--chrome-nav-inset-start`; top air via `--chrome-nav-pad-top`, generous space under the links via `--chrome-nav-pad-bottom` without shifting the bar up; never centered). Nav links use `--chrome-nav-link` (#007AFF) at regular weight and a large fluid `--chrome-nav-size` (about 22–28px); no hairline under the header. The writings **feed** is a centered 40rem column (`writings-page.css`). On `#/writings` only, type switches to **Inter** with a fixed farza-matched spec: page title 72px / 700 / −3.8px tracking / `#001122`; row title 24px / 600 / −0.7px; date 16px / 500 / `#666666`. Feed rows center the title/date block vertically against each square thumb (~116–148px, 14px radius); list order unchanged. In dev, `WritingsPageToolbar` sits in the same full-width head row as `writings.`, with the title aligned to the feed column and Drafts / + Write flush to the right page edge (`var(--pad)`). In-content `home-link` rows keep site ultramarine (`--blue`).
 
+**Readings archive** (`#/readings`, `readings-page.css`): centered `--rd-measure` (~52rem), same Inter headline (`readings.` 72px / 700) and row type as writings — `bk-title` matches article title (24px / 600), author line matches date (16px / 500 / `#666666`). Archive grid is **three books per row** (two on very narrow phones); 3D focus behaviour unchanged.
+
 ## Motion language
 
 - One easing (`--ease`), three speeds: `--fast` (180 ms), `--slow` (520 ms), and the 580 ms focus flight. The flight itself uses a gentler curve (`cubic-bezier(0.22, 0.5, 0.2, 1)`) so a large scale reads as the same gesture as the move.

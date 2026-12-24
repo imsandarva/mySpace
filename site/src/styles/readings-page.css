@@ -1,53 +1,85 @@
-/* Readings route — layout and type on top of the 3D collection (models and motion unchanged). */
+/* Readings route — centered shelf, Inter archive type (writings-parity), three books per row. */
+
+:root.is-unified.is-route-readings {
+  --rd-measure: min(52rem, calc(100% - 2 * var(--pad)));
+  --rd-font: var(--font-essay-ui);
+  --rd-ink: #001122;
+  --rd-meta: #666666;
+}
 
 .is-unified .rd-page {
-  width: min(calc(100% - 2 * var(--pad)), min(76rem, 100% - 2 * var(--pad)));
-  margin-inline-start: var(--pad);
-  margin-inline-end: auto;
+  width: min(calc(100% - 2 * var(--pad)), var(--rd-measure));
+  margin-inline: auto;
   padding-block: clamp(0.35rem, 0.1rem + 0.8vw, 1rem) clamp(3.5rem, 2.5rem + 5vw, 7rem);
 }
 
-.rd-page-head {
-  max-width: 36rem;
-  margin-bottom: clamp(2rem, 1.25rem + 2.5vw, 3.5rem);
+.is-unified.is-route-readings .rd-page-head {
+  margin-bottom: clamp(2.35rem, 1.55rem + 2.75vw, 3.65rem);
+  text-align: left;
 }
 
-.rd-page-title {
-  font: var(--w-semibold) clamp(1.65rem, 1.25rem + 1.35vw, 2.125rem) / 1.15 var(--font-text);
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.rd-page-dek {
-  margin-top: 0.55rem;
-  max-width: 32rem;
-  font: var(--w-regular) clamp(0.98rem, 0.92rem + 0.25vw, 1.0625rem) / 1.55 var(--font-text);
-  color: var(--ink-2);
+.is-unified.is-route-readings .rd-page-title {
+  font-family: var(--rd-font);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 86.4px;
+  letter-spacing: -3.8px;
+  color: var(--rd-ink);
+  text-wrap: balance;
 }
 
 .is-unified .archive { padding-bottom: 0; }
 
-.is-unified .book-grid {
-  gap: clamp(1.35rem, 0.9rem + 1.6vw, 2.35rem) clamp(0.5rem, 0.25rem + 0.8vw, 1rem);
+.is-unified.is-route-readings .book-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.75rem, 1.15rem + 1.8vw, 2.65rem) clamp(0.85rem, 0.55rem + 1vw, 1.35rem);
 }
 
-.is-unified .bk-author {
-  margin: 0.45rem 0.35rem 0 10%;
-  font: var(--w-regular) 0.75rem / 1.4 var(--font-text);
-  letter-spacing: 0.01em;
-  color: var(--ink-3);
-  transition: color var(--fast);
+@media (max-width: 560px) {
+  .is-unified.is-route-readings .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.is-unified.is-route-readings .bk-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0.7rem 0 0;
+  padding-inline: 0.15rem;
+  text-align: left;
+}
+
+.is-unified.is-route-readings .bk-title {
+  font-family: var(--rd-font);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 36px;
+  letter-spacing: -0.7px;
+  color: var(--rd-ink);
+  text-wrap: pretty;
+}
+
+.is-unified.is-route-readings .bk-author {
+  margin: 0;
+  font-family: var(--rd-font);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 25.6px;
+  letter-spacing: 0;
+  color: var(--rd-meta);
+  -webkit-line-clamp: unset;
+  display: block;
+}
+
+.is-unified.is-route-readings .slot-btn { border-radius: 8px; }
 
 @media (hover: hover) {
-  .is-unified .slot-btn { transition: transform 420ms var(--ease); }
-  .is-unified .slot-btn:hover { transform: translateY(-4px); }
-  .is-unified .slot-btn:hover .bk-author { color: var(--ink-2); }
+  .is-unified.is-route-readings .slot-btn { transition: transform 420ms var(--ease); }
+  .is-unified.is-route-readings .slot-btn:hover { transform: translateY(-4px); }
 }
 
-.is-unified .archive.is-shelf-dimmed { opacity: 0.42; transition: opacity 380ms var(--ease); }
+.is-unified.is-route-readings .archive.is-shelf-dimmed { opacity: 0.42; transition: opacity 380ms var(--ease); }
 
-/* Focus view copy — sans hierarchy to match the rest of the site. */
+/* Focus view — unchanged shelf flight; copy stays site sans until opened. */
 .is-unified .fl-scrim { background: var(--paper); }
 
 .is-unified .fl-back {
@@ -84,6 +116,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .is-unified .rd-page-head { animation: rise 760ms var(--ease) both; }
-  .is-unified .rd-page .book-grid { animation: rise 860ms var(--ease) 80ms both; }
+  .is-unified.is-route-readings .rd-page-head { animation: rise 760ms var(--ease) both; }
+  .is-unified.is-route-readings .rd-page .book-grid { animation: rise 860ms var(--ease) 80ms both; }
 }
