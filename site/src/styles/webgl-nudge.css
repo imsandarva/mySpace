@@ -1,6 +1,6 @@
-/* WebGL-off nudge — bottom sheet, transform-only linear motion (#/readings). */
+/* WebGL-off nudge — centered card, rises from below the viewport (#/readings). */
 
-:root { --wgl-dur: 265ms; }
+:root { --wgl-dur: 420ms; }
 
 html.wgl-sheet-open { overflow: hidden; }
 
@@ -9,9 +9,9 @@ html.wgl-sheet-open { overflow: hidden; }
   inset: 0;
   z-index: 48;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 0 var(--pad) max(0.65rem, env(safe-area-inset-bottom));
+  padding: max(1rem, env(safe-area-inset-top)) var(--pad) max(1rem, env(safe-area-inset-bottom));
   pointer-events: none;
 }
 
@@ -20,9 +20,9 @@ html.wgl-sheet-open { overflow: hidden; }
 .wgl-sheet-backdrop {
   position: absolute;
   inset: 0;
-  background: rgb(18 22 43 / 0.22);
+  background: rgb(18 22 43 / 0.26);
   opacity: 0;
-  transition: opacity var(--wgl-dur) linear;
+  transition: opacity var(--wgl-dur) var(--ease);
   pointer-events: none;
 }
 
@@ -34,24 +34,24 @@ html.wgl-sheet-open { overflow: hidden; }
   width: min(100%, 38rem);
   overflow: hidden;
   scrollbar-width: none;
-  border-radius: 18px;
+  border-radius: 20px;
   background: #ffffff;
-  box-shadow: 0 16px 48px -20px rgb(18 22 43 / 0.35);
-  transform: translate3d(0, 100%, 0);
-  transition: transform var(--wgl-dur) linear;
+  box-shadow: 0 24px 64px -28px rgb(18 22 43 / 0.38), 0 8px 24px -12px rgb(18 22 43 / 0.12);
+  transform: translate3d(0, 100vh, 0);
+  transition: transform var(--wgl-dur) var(--ease);
 }
 
 .wgl-sheet.is-visible .wgl-sheet-card { transform: translate3d(0, 0, 0); }
 
-.wgl-sheet-copy { padding: 1.5rem 1.35rem 1.25rem; text-align: left; }
+.wgl-sheet-copy { padding: 1.75rem 1.5rem 1.35rem; text-align: left; }
 
 .wgl-sheet-lead {
-  margin: 0 0 1rem;
+  margin: 0 0 1.1rem;
   font-family: var(--font-essay-ui);
   font-weight: 600;
-  font-size: 1.0625rem;
-  line-height: 1.42;
-  letter-spacing: -0.016em;
+  font-size: 1.3125rem;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
   color: #001122;
   text-wrap: pretty;
 }
@@ -60,31 +60,31 @@ html.wgl-sheet-open { overflow: hidden; }
   margin: 0;
   font-family: var(--font-essay-ui);
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.45;
   color: #001122;
 }
 
 .wgl-sheet-enable-k {
-  margin: 0.85rem 0 0;
+  margin: 0.95rem 0 0;
   font-family: var(--font-essay-ui);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 1.125rem;
   line-height: 1.4;
   color: #001122;
 }
 
 .wgl-sheet-step-k { font-weight: 600; }
-.wgl-sheet-step-after { margin-top: 0.35rem; color: rgb(0 17 34 / 0.82); }
+.wgl-sheet-step-after { margin-top: 0.4rem; color: rgb(0 17 34 / 0.82); }
 
 .wgl-sheet-codebox {
   display: flex;
   align-items: stretch;
   gap: 0;
-  margin: 0.45rem 0 0;
+  margin: 0.55rem 0 0;
   max-width: 100%;
   border: 1px solid rgb(0 0 0 / 0.12);
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   background: #f4f6fa;
 }
@@ -92,9 +92,9 @@ html.wgl-sheet-open { overflow: hidden; }
 .wgl-sheet-code {
   flex: 1 1 auto;
   min-width: 0;
-  padding: 0.65rem 0.75rem;
+  padding: 0.75rem 0.85rem;
   font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   line-height: 1.35;
   color: #001122;
   overflow: hidden;
@@ -104,11 +104,11 @@ html.wgl-sheet-open { overflow: hidden; }
 
 .wgl-sheet-copy-btn {
   flex: none;
-  padding: 0 0.9rem;
+  padding: 0 1rem;
   border-left: 1px solid rgb(0 0 0 / 0.1);
   font-family: var(--font-essay-ui);
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 1rem;
   color: var(--chrome-nav-link, #007aff);
   background: rgb(255 255 255 / 0.65);
   transition: background var(--fast);
@@ -117,13 +117,14 @@ html.wgl-sheet-open { overflow: hidden; }
 .wgl-sheet-copy-btn:active { background: rgb(0 122 255 / 0.12); }
 
 .wgl-sheet-hint {
-  margin: 1rem 0 0;
+  margin: 1.1rem 0 0;
   font-family: var(--font-essay-ui);
   font-weight: 500;
-  font-size: 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.48;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.014em;
   color: rgb(0 17 34 / 0.72);
+  text-wrap: pretty;
 }
 
 .wgl-sheet-card ::-webkit-scrollbar { display: none; }
@@ -134,24 +135,20 @@ html.wgl-sheet-open { overflow: hidden; }
 
 .wgl-sheet-btn {
   width: 100%;
-  padding: 1rem 0.85rem;
+  padding: 1.05rem 0.85rem;
   font-family: var(--font-essay-ui);
   font-weight: 600;
-  font-size: 1.0625rem;
+  font-size: 1.1875rem;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.012em;
   color: var(--chrome-nav-link, #007aff);
   transition: background var(--fast);
 }
 
 .wgl-sheet-btn:active { background: rgb(0 122 255 / 0.1); }
 
-@media (min-width: 400px) {
-  .wgl-sheet-hint { white-space: nowrap; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   :root { --wgl-dur: 0ms; }
   .wgl-sheet-card { transform: none; }
-  .wgl-sheet:not(.is-visible) .wgl-sheet-card { transform: translate3d(0, 100%, 0); }
+  .wgl-sheet:not(.is-visible) .wgl-sheet-card { transform: translate3d(0, 100vh, 0); }
 }

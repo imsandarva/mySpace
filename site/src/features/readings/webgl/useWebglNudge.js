@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useBookEngine } from '../view/engineStore'
-
-const EXIT_MS = 265
+import { WGL_SHEET_MS } from './webglNudgeMotion'
 
 /* #/readings: show when 3D is unavailable; hide only after Okay and the exit animation finishes. */
 export function useWebglNudge() {
@@ -37,7 +36,7 @@ export function useWebglNudge() {
   const dismiss = () => {
     isClosing.current = true
     setVisible(false)
-    closeTimer.current = window.setTimeout(settleClose, EXIT_MS + 50)
+    closeTimer.current = window.setTimeout(settleClose, WGL_SHEET_MS + 50)
   }
 
   const onTransitionEnd = (e) => {
