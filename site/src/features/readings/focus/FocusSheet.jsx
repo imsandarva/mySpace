@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import Arrow from '../../../ui/Arrow'
 import { slotFill } from '../book/fit'
+import FocusBack from './FocusBack'
 import BookFlat from '../book/BookFlat'
 import BookView from '../view/BookView'
 import { useBookEngine } from '../view/engineStore'
@@ -94,14 +94,16 @@ export default function FocusSheet({ book, focus, inline }) {
     <FocusScrim inline={inline} closing={focus.closing} />
     <section ref={sheet} className={cls} aria-labelledby="fl-title">
       <div className="fl-inner">
-        <button type="button" className="fl-back" onClick={focusStore.close}><Arrow kind="left" />Back to collection</button>
         <div className="fl-grid">
           <div className="fl-book">
-            {/* The stage is the previous sibling of the 3D view, not its parent. A child's layout effect runs
-                before React assigns the parent's ref, so reading that ref there misses once — dev Strict Mode
-                runs the effect again and hides it; production keeps an empty stage. The shelf already uses this order. */}
-            <div ref={box} className="fl-stage" role="group" tabIndex={0} aria-label={`3D view of ${book.title}. Drag, or use the arrow keys, to rotate.`} data-dragging={rotate.dragging} {...rotate.handlers}>
-              {(flat || (gaveUp && !rigReady)) && <BookFlat book={book} />}
+            <div className="fl-book-frame">
+              <FocusBack />
+              {/* The stage is the previous sibling of the 3D view, not its parent. A child's layout effect runs
+                  before React assigns the parent's ref, so reading that ref there misses once — dev Strict Mode
+                  runs the effect again and hides it; production keeps an empty stage. The shelf already uses this order. */}
+              <div ref={box} className="fl-stage" role="group" tabIndex={0} aria-label={`3D view of ${book.title}. Drag, or use the arrow keys, to rotate.`} data-dragging={rotate.dragging} {...rotate.handlers}>
+                {(flat || (gaveUp && !rigReady)) && <BookFlat book={book} />}
+              </div>
             </div>
             <FocusView book={book} box={box} rig={rig} onReady={setRigReady} from={focus.rest} />
           </div>

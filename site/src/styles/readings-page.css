@@ -83,10 +83,18 @@
 .is-unified .fl-scrim { background: var(--paper); }
 
 .is-unified .fl-back {
-  font: var(--w-regular) var(--fs-small) / 1 var(--font-text);
+  font-family: var(--essay-ui-font);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1;
+  letter-spacing: -0.02em;
   text-decoration: underline;
-  text-underline-offset: 0.14em;
-  color: var(--blue);
+  text-underline-offset: 0.16em;
+  color: var(--chrome-nav-link, #007aff);
+  background: rgb(255 255 255 / 0.9);
+}
+@media (hover: hover) {
+  .is-unified .fl-back:hover { color: var(--chrome-nav-link-hover, #005ecb); background: rgb(255 255 255 / 0.98); }
 }
 
 /* Focus copy — same roles as writings page title, feed title, and feed date. */
@@ -121,7 +129,9 @@
   text-transform: none;
 }
 
-.is-unified .book-currently-text { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: lowercase; }
+.is-unified .book-currently { transform: rotate(-1.35deg) scale(1.22); transform-origin: left center; }
+.is-unified .book-currently-text { font-size: 1.0625rem; font-weight: 600; letter-spacing: 0.035em; text-transform: lowercase; }
+.is-unified .fl-copy .book-currently { margin-bottom: 0.4rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .is-unified.is-route-readings .rd-page-head { animation: rise 760ms var(--ease) both; }

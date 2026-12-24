@@ -13,7 +13,7 @@ features/readings/
   AllTile.jsx           last rail stop — link to the archive
   ReadingsPage.jsx      archive page: ArchiveGrid + fixed FocusLayer
   collection/           BookSlot (one 3D book), ArchiveGrid; compositions.js / Collection.jsx are unused by the homepage
-  focus/                focusStore, FocusLayer, FocusSheet, FocusScrim, FocusDetails, FocusTools, useRotate, useRotateHint, rotateHint, flip
+  focus/                focusStore, FocusLayer, FocusSheet, FocusBack, FocusScrim, FocusDetails, FocusTools, useRotate, useRotateHint, rotateHint, flip
   view/                 engineStore (lazy load), BookView (puts a book into a DOM box), rigHost (one rig, aimed at the shelf or the open stage)
   three/                the 3D layer: engine, clip, residency, rig, poseScript, model, studio, covers, materials, tones, capability, index
   book/                 BookFlat — the flat cover shown only on devices without WebGL
@@ -72,7 +72,7 @@ Fading a book raises a **veil in the page's own colour** instead of making mater
 ## Accessibility
 
 Each slot is a `<button>` named "Title, Author. Open"; the canvas is `aria-hidden`. The focused view is a labelled region; the title receives focus on landing.
-The book's box is a focusable group ("Drag, or use the arrow keys, to rotate"). Escape closes. Reduced motion removes flights and fades and makes poses snap. If 3D is unavailable the focused view shows the flat cover and all text. On **#/readings** only, when WebGL is unavailable, `WebglNudgeSheet` shows centered copy (`To enable it:` → open URL with **Copy** → enable graphics acceleration). The card sits in the viewport center and moves with transform-only `translateY(100vh → 0)` on `--ease` (`webgl-nudge.css`, `webglNudgeMotion.js`); dismiss **only** via **Okay**.
+The book's box is a focusable group ("Drag, or use the arrow keys, to rotate"). **Back** (`FocusBack`, top-left of the stage) and Escape close the view. Reduced motion removes flights and fades and makes poses snap. If 3D is unavailable the focused view shows the flat cover and all text. On **#/readings** only, when WebGL is unavailable, `WebglNudgeSheet` shows centered copy (`To enable it:` → open URL with **Copy** → enable graphics acceleration). The card sits in the viewport center and moves with transform-only `translateY(100vh → 0)` on `--ease` (`webgl-nudge.css`, `webglNudgeMotion.js`); dismiss **only** via **Okay**.
 
 ## Extending
 
