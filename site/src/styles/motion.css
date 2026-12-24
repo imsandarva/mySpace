@@ -6,10 +6,16 @@
   @keyframes unveil { from { clip-path: inset(0 0 100% 0); transform: scale(1.05); } to { clip-path: inset(0); transform: none; } }
   @keyframes currently-draw { to { stroke-dashoffset: 0; } }
 
-  /* The hero arrives once per visit — name, voice, then the plate unveiled top to bottom. */
-  .is-intro .hero-name { animation: rise 900ms var(--ease) both; }
-  .is-intro .hero-copy { animation: rise 900ms var(--ease) 140ms both; }
-  .is-intro .plate img { animation: unveil 1200ms var(--ease) 80ms both; }
+  /* The home masthead arrives once per visit — greeting, voice, then the portrait. */
+  .is-intro .home-greeting { animation: rise 820ms var(--ease) both; }
+  .is-intro .home-voice { animation: rise 820ms var(--ease) 100ms both; }
+  .is-intro .home-portrait img { animation: unveil 1080ms var(--ease) 70ms both; }
+  .is-intro .home-story p { animation: rise 760ms var(--ease) both; }
+  .is-intro .home-story p:nth-child(1) { animation-delay: 160ms; }
+  .is-intro .home-story p:nth-child(2) { animation-delay: 220ms; }
+  .is-intro .home-story p:nth-child(3) { animation-delay: 280ms; }
+  .is-intro .home-story p:nth-child(4) { animation-delay: 340ms; }
+  .is-intro .home-story p:nth-child(5) { animation-delay: 400ms; }
 
   .book-currently-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; animation: currently-draw 1.05s var(--ease) both; }
   .book-currently-stroke.is-0 { animation-delay: calc(var(--settle) + 0.12s); }

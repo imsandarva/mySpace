@@ -1,3 +1,4 @@
+import HomeNav from '../features/home/HomeNav'
 import { books } from '../lib/books'
 import { writings } from '../lib/writings'
 
@@ -8,9 +9,20 @@ const NAV = [
   { name: 'readings', href: '#/readings', label: 'Readings', count: books.length },
 ]
 
-/* Wordmark home, two sections. Static on the front page; pinned inside the archives, where the pages are long. */
+/* Home: a single lowercase rail. Archives: wordmark and pinned section nav. */
 export default function SiteHeader({ route }) {
-  const pinned = route.name !== 'home'
+  const onHome = route.name === 'home'
+  const pinned = !onHome
+
+  if (onHome) {
+    return (
+      <header className="site-header is-home-chrome">
+        <div className="wrap site-header-row">
+          <HomeNav route={route} />
+        </div>
+      </header>
+    )
+  }
 
   return (
     <header className={`site-header${pinned ? ' is-pinned' : ''}`}>

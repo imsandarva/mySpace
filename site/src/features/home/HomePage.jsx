@@ -1,14 +1,6 @@
-import ReadingsPreview from '../readings/ReadingsPreview'
-import WritingsPreview from '../writings/WritingsPreview'
 import Hero from './Hero'
 
-/* The front page, in reading order: who, what I think, what I read. */
+/* The front page — name, voice, portrait. Previews live on their own routes for now. */
 export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <WritingsPreview />
-      <ReadingsPreview />
-    </>
-  )
+  return <Hero />
 }

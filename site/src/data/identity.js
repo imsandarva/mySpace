@@ -1,11 +1,8 @@
 /* Living copy — the whole site reads from here. */
 
 export const identity = {
-  line: ["Hello,"],
+  line: ['Sandarva'],
 }
-
-export const about =
-  "This is where I put what I've made, what I've read, and occasionally what I'm thinking about."
 
 export const contact = {
   email: 'imsandarva@gmail.com',

@@ -28,7 +28,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 
 | Folder | Responsibility |
 | --- | --- |
-| `features/home` | `HomePage` (hero → writings → readings), `Hero`, one-time intro flag |
+| `features/home` | `HomePage`, `Hero` (lead → portrait → story), `HomeLead`, `HomePortrait`, `HomeStory`, `HomeNav`, `HomeLink`; copy in `data/home.js`, paragraphs in `data/homeStory.js` |
 | `features/writings` | Preview (lead + rows), archive grouped by year, shared `WritingItem` |
 | `features/readings` | The 3D collection — see [reading-collection.md](reading-collection.md) |
 | `features/pin` | Hidden Pinterest widget comparison (`#/pin`), outside the shell |

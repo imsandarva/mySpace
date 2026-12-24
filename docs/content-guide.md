@@ -21,13 +21,19 @@ Array order does not matter. `lib/post/order.js` sorts every list by `published`
 Optional `thumb` is usually the Substack cover URL from the post’s `og:image`, using the same `substackcdn.com/image/fetch/…,f_auto,q_auto:good,fl_progressive:steep/…` pattern as existing entries.
 Subtitles are tidied for display (sentence case, curly apostrophes, no trailing full stop) in `lib/writings.js`; the data stays as typed.
 
-**Homepage (automatic).** The newest piece is the large lead on the left. The next three, still newest first, are the rows on the right (`HOME_ROWS` in `lib/writings.js`). Adding an entry with a later `published` date moves it into that layout on its own; nothing in `data/home.js` names a writing. The archive still lists every piece.
+**Homepage.** The front page is greeting, voice, portrait, then the story stack (`data/homeStory.js`). Writings and readings archives are unchanged; list ordering rules above still apply on `#/writings`.
 
 Pieces written in the editor are stored in `content/writing/<slug>/post.json`. The `published` field there is the date visitors see. Localhost shows it immediately. The live site shows it after Netlify’s build copies it into `site/dist`.
 
 ## Homepage curation — `data/home.js`
 
-- `shelf` — how many books appear beside the current one (the composition uses up to six on desktop, four on phones).
+- `greeting`, `voice`, `role` — the headline block on `#/`.
+- `nav` — lowercase links on the home chrome (`home`, `writings`, `readings`, `content i like`).
+
+## Home story — `data/homeStory.js`
+
+Array of paragraphs; each paragraph is an array of plain strings and `{ link, href, external? }` segments. Edit copy here without touching components.
+- `shelf` — how many books appear beside the current one when the readings preview returns (uses up to six on desktop, four on phones).
 - The archives always list everything.
 
 ## Identity — `data/identity.js`
