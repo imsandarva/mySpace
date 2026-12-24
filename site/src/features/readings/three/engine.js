@@ -1,5 +1,6 @@
 import { NoToneMapping, SRGBColorSpace, Vector2, WebGLRenderer } from 'three'
 import { bumpClipCache, paintBox } from './clip'
+import { disposePeerBlur, paintPeerBlur } from './peerBlur'
 
 /* One WebGL canvas for the whole site, drawn into many DOM-tracked rectangles ("views").
    Each view is an element on the page plus a scene; the engine renders a view only while its element is on screen,
@@ -69,9 +70,11 @@ class Engine {
       const paint = paintBox(view.el, renderer.domElement)
       if (!paint) continue
       const { box } = paint
-      view.frame(box.width / box.height)
-      renderer.setViewport(box.left, canvasH - box.bottom, box.width, box.height)
+      const aspect = box.width / box.height
       renderer.setScissor(paint.left, canvasH - paint.bottom, paint.width, paint.height)
+      if (paintPeerBlur(renderer, view, paint, canvasH, view.peerBlur ?? 0)) continue
+      view.frame(aspect)
+      renderer.setViewport(box.left, canvasH - box.bottom, box.width, box.height)
       for (const scene of view.scenes) { renderer.clearDepth(); renderer.render(scene, view.camera) }
     }
   }
@@ -96,6 +99,7 @@ class Engine {
     renderer.setScissorTest(false)
     renderer.clear(true, true, true)
     renderer.setScissorTest(true)
+    disposePeerBlur()
   }
 
   frame = (now) => {

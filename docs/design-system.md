@@ -88,4 +88,6 @@ The **header rail stays left-aligned on every route** and **scrolls with the pag
 
 ## Interaction states
 
+**Hover tick** — moving between writings feed rows (`.wr-feed-item`) or readings archive books (`.book-grid > .slot`) plays a short dop tick (`lib/shelfTone.js`, `useHoverEntryTone`); skipped under `prefers-reduced-motion`; audio unlocks on first gesture.
+
 Hover, focus and press are different per element and always precise: text links draw an ultramarine underline; writing rows tint their title; books lift and turn toward you. Focus is one language everywhere — a 2 px ultramarine ring.

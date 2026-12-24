@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useHoverEntryTone } from '../hooks/useHoverEntryTone'
 import { hasUnifiedChrome } from './chrome'
 import { routeTitle } from './routes'
 import SiteHeader from './SiteHeader'
@@ -9,6 +10,7 @@ export default function Shell({ route, children }) {
   const onReadings = route.name === 'readings'
   const onWritings = route.name === 'writings'
   const unified = hasUnifiedChrome(route)
+  useHoverEntryTone(onReadings || onWritings)
 
   useEffect(() => { document.title = routeTitle(route) }, [route.key])
   useEffect(() => {
