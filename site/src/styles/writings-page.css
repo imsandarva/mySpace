@@ -1,13 +1,12 @@
-/* Writings route — farza-style feed on unified chrome. */
+/* Writings route — centered column, square thumbs, title + long date (farza.com/blog). */
 
 .is-unified .wr-page {
-  width: min(calc(100% - 2 * var(--pad)), min(40rem, 100% - 2 * var(--pad)));
-  margin-inline-start: var(--pad);
-  margin-inline-end: auto;
+  width: min(calc(100% - 2 * var(--pad)), var(--chrome-measure));
+  margin-inline: auto;
   padding-block: clamp(0.35rem, 0.1rem + 0.8vw, 1rem) clamp(3.5rem, 2.5rem + 5vw, 7rem);
 }
 
-.wr-page-head { margin-bottom: clamp(1.75rem, 1.1rem + 2vw, 2.75rem); }
+.wr-page-head { margin-bottom: clamp(2.25rem, 1.5rem + 2.5vw, 3.35rem); }
 
 .wr-page-head-row {
   display: flex;
@@ -18,48 +17,48 @@
 }
 
 .wr-page-title {
-  font: var(--w-semibold) clamp(1.65rem, 1.25rem + 1.35vw, 2.125rem) / 1.15 var(--font-text);
-  letter-spacing: -0.02em;
+  font: var(--w-semibold) clamp(2rem, 1.45rem + 1.75vw, 2.75rem) / 1.12 var(--font-text);
+  letter-spacing: -0.024em;
   color: var(--ink);
 }
 
 .wr-page-head .author-bar { margin-left: auto; }
 
-.wr-feed { display: flex; flex-direction: column; gap: clamp(1.35rem, 0.85rem + 1.2vw, 1.85rem); }
+.wr-feed { display: flex; flex-direction: column; gap: clamp(1.75rem, 1.15rem + 1.6vw, 2.35rem); }
 
 .wr-feed-item {
   display: grid;
-  grid-template-columns: clamp(4.25rem, 3.5rem + 3vw, 5.25rem) minmax(0, 1fr);
-  gap: clamp(0.85rem, 0.55rem + 1vw, 1.15rem);
+  grid-template-columns: clamp(5.25rem, 4.25rem + 3.5vw, 6.375rem) minmax(0, 1fr);
+  gap: clamp(1rem, 0.7rem + 1.1vw, 1.35rem);
   align-items: start;
-  padding: 0.15rem 0;
-  border-radius: 4px;
+  padding: 0.1rem 0;
   text-decoration: none;
   color: inherit;
   transition: opacity var(--fast);
 }
 
-.wr-feed-thumb { width: 100%; border-radius: 6px; overflow: hidden; box-shadow: 0 10px 28px -22px rgb(18 22 43 / 0.45); }
-.wr-feed-thumb--empty { display: block; aspect-ratio: 1; background: linear-gradient(145deg, var(--paper-deep), #ececf0); }
+.wr-feed-thumb { width: 100%; border-radius: 14px; overflow: hidden; }
+.wr-feed-thumb.thumb { border-radius: 14px; }
+.wr-feed-thumb--empty { display: block; aspect-ratio: 1; border-radius: 14px; background: linear-gradient(145deg, var(--paper-deep), #ececf0); }
 
-.wr-feed-copy { display: flex; flex-direction: column; gap: 0.35rem; padding-top: 0.12rem; min-width: 0; }
+.wr-feed-copy { display: flex; flex-direction: column; gap: 0.28rem; padding-top: 0.2rem; min-width: 0; }
 
 .wr-feed-title {
-  font: var(--w-semibold) clamp(1rem, 0.94rem + 0.28vw, 1.125rem) / 1.35 var(--font-text);
-  letter-spacing: -0.012em;
+  font: var(--w-semibold) clamp(1.0625rem, 1rem + 0.32vw, 1.1875rem) / 1.38 var(--font-text);
+  letter-spacing: -0.014em;
   color: var(--ink);
   text-wrap: pretty;
   transition: color var(--fast);
 }
 
 .wr-feed-date {
-  font: var(--w-regular) clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem) / 1.4 var(--font-text);
-  color: var(--ink-3);
+  font: var(--w-regular) clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem) / 1.45 var(--font-text);
+  color: rgb(18 22 43 / 0.48);
 }
 
 @media (hover: hover) {
   .wr-feed-item:hover .wr-feed-title { color: var(--blue); }
-  .wr-feed-item:hover .wr-feed-thumb img { transform: scale(1.04); }
+  .wr-feed-item:hover .wr-feed-thumb img { transform: scale(1.03); }
 }
 
 .wr-feed-item:active { opacity: 0.72; }

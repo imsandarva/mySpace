@@ -70,6 +70,10 @@ Everything is in `styles/type-tokens.css` (values) and `styles/type.css` (roles)
 
 To retune the site's voice, change tokens only: swap a family (`--font-display` / `--font-text` + the import in `fonts.css`), or move a rung of the scale.
 
+## Writings archive (`#/writings`)
+
+On `is-route-writings`, the site header and feed share one **centered** column (`--chrome-measure`: 40rem max, side inset `--pad`) so the page matches a farza-style blog index: large lowercase `writings.` title, then newest-first rows with a square thumb (14px radius), semibold title, and long month date. Layout tokens live in `site-chrome.css` and `writings-page.css`; data and sort rules are unchanged.
+
 ## Motion language
 
 - One easing (`--ease`), three speeds: `--fast` (180 ms), `--slow` (520 ms), and the 580 ms focus flight. The flight itself uses a gentler curve (`cubic-bezier(0.22, 0.5, 0.2, 1)`) so a large scale reads as the same gesture as the move.

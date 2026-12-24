@@ -13,6 +13,10 @@
   margin-inline-end: auto;
 }
 
+/* Writings archive — one centered column for nav and feed (farza.com/blog rhythm). */
+.is-unified.is-route-writings { --chrome-measure: min(40rem, 100%); }
+.is-unified.is-route-writings .wrap { margin-inline: auto; }
+
 .is-unified .site-header {
   position: sticky;
   top: 0;
