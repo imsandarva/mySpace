@@ -1,0 +1,79 @@
+/* The Touch stipple occupies the open field to the right of the home masthead. */
+
+.home-stage { position: relative; }
+
+/* Desktop: lift the canvas out of the left column so it can fill the open right field. */
+@media (min-width: 981px) {
+  .home-hero .home-touch { position: fixed; }
+}
+
+.home-touch {
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: calc(var(--pad) + min(calc(100% - 2 * var(--pad)), var(--chrome-measure)) + 0.35rem);
+  pointer-events: none;
+}
+
+.home-touch-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.home-touch-ui {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(1.15rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  padding: 0 1rem;
+  font: 500 0.875rem/1.4 var(--font-essay-ui);
+  letter-spacing: -0.02em;
+  color: #888888;
+  opacity: 0;
+  transition: opacity 2s;
+  pointer-events: none;
+}
+
+.home-touch-ui.is-on { opacity: 0.7; }
+
+.home-touch-ui button {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.home-touch-ui button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* Inside the left wrap on a narrow screen, the hands sit between the portrait and the story. */
+.home-hero .home-touch { margin: 0; }
+
+@media (max-width: 980px) {
+  .home-touch {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    width: 100%;
+    margin: 0.15rem 0 0.35rem;
+    height: auto;
+    pointer-events: auto;
+  }
+  .home-touch-canvas { height: auto; aspect-ratio: 1692 / 620; }
+  .home-touch-ui { position: static; margin-top: 0.45rem; padding: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-touch-ui { transition: none; }
+}

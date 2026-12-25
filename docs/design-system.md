@@ -75,8 +75,8 @@ The **header rail stays left-aligned on every route** and **scrolls with the pag
 
 - One easing (`--ease`), three speeds: `--fast` (180 ms), `--slow` (520 ms), and the 580 ms focus flight. The flight itself uses a gentler curve (`cubic-bezier(0.22, 0.5, 0.2, 1)`) so a large scale reads as the same gesture as the move.
 - Things **arrive once** (hero intro), **settle gently** (hover lifts), and **move between pages as the same object** (View Transitions, the focus flight).
-- On the first homepage load, the greeting slot stays empty, then dark dots in the heading colour gather there and morph `Ayyy yoooo!` → `Welcome here` → the real `hi i'm sandarva.` heading. Skipped under reduced motion, and it does not replay when you return home.
-- No idle animation anywhere. Under `prefers-reduced-motion` all motion is removed; the site is simply still.
+- On the homepage, dark stipple dots gather in the open right field and form the two reaching hands. Move through them to scatter the dots; press and hold to let the fingertips touch. Under reduced motion the hands appear already formed. The canvas pauses while the tab is hidden.
+- Elsewhere, no idle animation. Under `prefers-reduced-motion` remaining motion is removed; those pages are simply still.
 
 ## Shared UI (`src/ui/`)
 
