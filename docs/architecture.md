@@ -29,7 +29,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 
 | Folder | Responsibility |
 | --- | --- |
-| `features/home` | `HomePage`, `Hero` (lead → portrait → stipple hands → story), `HomeLead`, `HomePortrait`, `HomeStory`, `HomeLink`, `touch/` (WebGL stipple of the two reaching hands, filling the open right field); copy in `data/home.js`, paragraphs in `data/homeStory.js` |
+| `features/home` | `HomePage`, `Hero` (lead → portrait → stipple hands → story), `HomeLead`, `HomePortrait`, `HomeStory`, `HomeLink`, `touch/` (full-page WebGL stipple that gathers into the two reaching hands in the open right field); copy in `data/home.js`, paragraphs in `data/homeStory.js` |
 | `features/writings` | Preview (lead + rows), archive feed (`WritingFeed`, `WritingFeedItem`), `WritingsPageToolbar` (dev), legacy `WritingItem` for home preview |
 | `features/readings` | The 3D collection — see [reading-collection.md](reading-collection.md); `webgl/` — flat-mode nudge sheet on the archive |
 | `features/pin` | Hidden Pinterest widget comparison (`#/pin`), outside the shell |

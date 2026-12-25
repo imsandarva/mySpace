@@ -5,12 +5,23 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const clamp01 = (t) => (t < 0 ? 0 : t > 1 ? 1 : t)
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
 
-/* Fit both hands fully in the canvas, as large as the panel allows, with room for scatter and the touch ripple. */
-function fitScale(hands, W, H) {
-  const padX = Math.max(10, W * 0.02), padY = Math.max(18, H * 0.04)
-  return Math.min((W - padX * 2) / hands.spanX, (H - padY * 2) / hands.spanY)
+/* Fit both hands fully in the destination field, with room for scatter and the touch ripple. */
+function fitScale(hands, w, h) {
+  const padX = Math.max(10, w * 0.02), padY = Math.max(18, h * 0.04)
+  return Math.min((w - padX * 2) / hands.spanX, (h - padY * 2) / hands.spanY)
 }
 
+function readStage(stage, canvas) {
+  const box = stage.getBoundingClientRect()
+  const origin = canvas.getBoundingClientRect()
+  return { x: box.left - origin.left, y: box.top - origin.top, w: box.width, h: box.height }
+}
+
+function inStage(stage, x, y) {
+  return x >= stage.x && y >= stage.y && x <= stage.x + stage.w && y <= stage.y + stage.h
+}
+
+/* Dots begin across the whole viewport, then travel into the right-hand field. */
 function seed(hands, W, H, still) {
   const { N, hx, hy } = hands
   const sx = new Float32Array(N), sy = new Float32Array(N), del = new Float32Array(N)
@@ -30,17 +41,18 @@ function seed(hands, W, H, still) {
   return { sx, sy, del, dur, bend, ph, ea, T: still ? 20 : 0, reach: 0, rv: 0, hit: -99, armed: true, auto: !still }
 }
 
-export async function createTouch(canvas, handsUrl, { onReady } = {}) {
+export async function createTouch(canvas, handsUrl, { stage, onReady } = {}) {
   const hands = decodeHands(await fetch(handsUrl).then((r) => r.arrayBuffer()))
   const gpu = createTouchGl(canvas, hands.N * 16)
-  if (!gpu) return null
+  if (!gpu || !stage) return null
 
   const { N, hx, hy, hr } = hands
   const ox = new Float32Array(N), oy = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N)
   const buf = new Float32Array(N * 4)
   const still = reduced()
   let { W, H } = fitCanvas(canvas, gpu)
-  let scale = fitScale(hands, W, H)
+  let dest = readStage(stage, canvas)
+  let scale = fitScale(hands, dest.w, dest.h)
   let state = seed(hands, W, H, still)
   let mx = -1e4, my = -1e4, px = -1e4, py = -1e4, hold = false
   let raf = 0, last = performance.now(), alive = true, hinted = false
@@ -53,33 +65,41 @@ export async function createTouch(canvas, handsUrl, { onReady } = {}) {
   }
   const gone = () => { hold = false; mx = my = px = py = -1e4 }
   const replay = () => {
+    dest = readStage(stage, canvas)
+    scale = fitScale(hands, dest.w, dest.h)
     state = seed(hands, W, H, still)
     ox.fill(0); oy.fill(0); vx.fill(0); vy.fill(0)
     hinted = false
     onReady?.(false)
   }
 
-  const onDown = (e) => { local(e); hold = true; state.auto = false }
+  const onMove = (e) => local(e)
+  const onDown = (e) => {
+    local(e)
+    if (!inStage(dest, mx, my)) return
+    hold = true
+    state.auto = false
+  }
   const onUp = (e) => { hold = false; if (e.pointerType === 'touch') gone() }
-  const onMenu = (e) => e.preventDefault()
-  canvas.addEventListener('pointerdown', onDown)
-  canvas.addEventListener('pointermove', local)
-  canvas.addEventListener('pointerup', onUp)
-  canvas.addEventListener('pointercancel', gone)
-  canvas.addEventListener('pointerleave', gone)
-  canvas.addEventListener('contextmenu', onMenu)
+  window.addEventListener('pointermove', onMove)
+  window.addEventListener('pointerdown', onDown)
+  window.addEventListener('pointerup', onUp)
+  window.addEventListener('pointercancel', gone)
 
   const resize = () => {
     ;({ W, H } = fitCanvas(canvas, gpu))
-    scale = fitScale(hands, W, H)
+    dest = readStage(stage, canvas)
+    scale = fitScale(hands, dest.w, dest.h)
   }
   const ro = new ResizeObserver(resize)
   ro.observe(canvas)
+  ro.observe(stage)
+  window.addEventListener('scroll', resize, { passive: true })
 
   const frame = (now) => {
     if (!alive) return
     raf = requestAnimationFrame(frame)
-    if (document.hidden || W < 2 || H < 2) { last = now; return }
+    if (document.hidden || W < 2 || H < 2 || dest.w < 2 || dest.h < 2) { last = now; return }
     const dt = Math.min(0.033, (now - last) / 1000)
     last = now
     state.T += dt
@@ -105,13 +125,13 @@ export async function createTouch(canvas, handsUrl, { onReady } = {}) {
     const rx = -18 * state.reach - br, ry = 16 * state.reach + br * 0.5
     const age = state.T - state.hit, wave = age < 3.2
     const wr = age * 620 * Math.max(scale, 0.45), amp = wave ? 13 * Math.exp(-age * 1.25) : 0
-    const cx = W / 2 + (HAND_SPLIT_X - hands.midX) * scale
-    const cy = H / 2 + (392 - hands.midY) * scale
+    const cx = dest.x + dest.w / 2 + (HAND_SPLIT_X - hands.midX) * scale
+    const cy = dest.y + dest.h / 2 + (392 - hands.midY) * scale
 
     for (let i = 0; i < N; i++) {
       const left = hx[i] < HAND_SPLIT_X
-      const tx = W / 2 + (hx[i] + (left ? lx : rx) - hands.midX) * scale
-      const ty = H / 2 + (hy[i] + (left ? ly : ry) - hands.midY) * scale
+      const tx = dest.x + dest.w / 2 + (hx[i] + (left ? lx : rx) - hands.midX) * scale
+      const ty = dest.y + dest.h / 2 + (hy[i] + (left ? ly : ry) - hands.midY) * scale
       const t = clamp01((state.T - state.del[i]) / state.dur[i])
       const k = ease(t)
       let x = tx, y = ty
@@ -165,12 +185,11 @@ export async function createTouch(canvas, handsUrl, { onReady } = {}) {
       alive = false
       cancelAnimationFrame(raf)
       ro.disconnect()
-      canvas.removeEventListener('pointerdown', onDown)
-      canvas.removeEventListener('pointermove', local)
-      canvas.removeEventListener('pointerup', onUp)
-      canvas.removeEventListener('pointercancel', gone)
-      canvas.removeEventListener('pointerleave', gone)
-      canvas.removeEventListener('contextmenu', onMenu)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', gone)
+      window.removeEventListener('scroll', resize)
     },
   }
 }
