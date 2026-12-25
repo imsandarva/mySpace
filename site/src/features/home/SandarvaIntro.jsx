@@ -136,7 +136,7 @@ function runIntro(overlay, canvas, titles, landOn, onDone) {
   let W, H, to, titleSet = [], ink = sprite(INK), heading, raf, last, destroyed = false;
   let move = { t: 1, dur: 1, spread: 0, kind: "none" };
   let radius = 2, fromRadius = 2, toRadius = 2;
-  let time = 0, spinX = 0, spinY = 0, tiltX = 0, tiltY = 0, current = 0;
+  let time = 0, current = 0;
   const overflow = document.body.style.overflow;
 
   function measure() {
@@ -192,16 +192,8 @@ function runIntro(overlay, canvas, titles, landOn, onDone) {
     radius = fromRadius + (toRadius - fromRadius) * whole;
     const flat = kind === "land" ? 1 - whole : 1;
 
-    if (!ptr.down) {
-      spinX *= Math.pow(0.1, dt);
-      spinY *= Math.pow(0.1, dt);
-    }
     const hover = ptr.x > -999 && !(ptr.down && ptr.moved) && kind !== "land";
-    tiltX += ((hover ? (ptr.x / W - 0.5) * 0.4 : 0) - tiltX) * Math.min(1, dt * 4);
-    tiltY += ((hover ? (ptr.y / H - 0.5) * 0.25 : 0) - tiltY) * Math.min(1, dt * 4);
-    const yaw = (spinX + tiltX + Math.sin(time * 0.6) * 0.07) * flat;
-    const pitch = (spinY + tiltY + Math.sin(time * 0.45) * 0.03) * flat;
-    const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const cy = 1, sy = 0, cp = 1, sp = 0; // no drag, hover, or idle 3D rotation
 
     ctx.clearRect(0, 0, W, H);
     for (let k = 0; k < N; k++) {
@@ -211,10 +203,6 @@ function runIntro(overlay, canvas, titles, landOn, onDone) {
         const e = kind === "intro" ? 1 - (1 - t) ** 3 : ease(t);
         let x = from[j] + (to[j] - from[j]) * e;
         let y = from[j + 1] + (to[j + 1] - from[j + 1]) * e;
-        if (kind === "intro") {
-          const a = (1 - t) ** 2 * 2.6;
-          [x, y] = [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
-        }
         cur[j] = x;
         cur[j + 1] = y;
         cur[j + 2] = from[j + 2] + (to[j + 2] - from[j + 2]) * e;
@@ -259,10 +247,6 @@ function runIntro(overlay, canvas, titles, landOn, onDone) {
   };
   canvas.onpointermove = (e) => {
     if (ptr.down && Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy) > 6) ptr.moved = true;
-    if (ptr.down && ptr.moved) {
-      spinX += (e.clientX - ptr.x) * 0.006;
-      spinY = clamp(spinY - (e.clientY - ptr.y) * 0.006, -1.2, 1.2);
-    }
     ptr.x = e.clientX;
     ptr.y = e.clientY;
   };
