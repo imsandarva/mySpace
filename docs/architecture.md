@@ -19,7 +19,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 ## Routing (`src/app/`)
 
 - `routes.js` — the route table (regex per route). Unknown paths fall back to home. Opening a book is **not** a route: it is a state of the page it was opened from.
-- `useRoute.js` — keeps route state in sync with `location.hash`. Every change runs inside a native **View Transition** (`lib/viewTransition.js`), skipped under reduced motion.
+- `useRoute.js` — keeps route state in sync with `location.hash`. Every change runs inside a native **View Transition** (`lib/viewTransition.js`), skipped under reduced motion. Clicking **home** only changes the hash; it does not reload the document.
 - `scroll.js` — scroll policy: home resumes where you left it; every other page starts at the top.
 - `views.js` — route name → page component. Adding a page = one row in `routes.js` + one line here.
 - `Shell.jsx` — skip link, `SiteHeader`, `<main>`; sets `document.title` and `is-unified` on `<html>` for home, readings, writings, and the write desk (`app/chrome.js`). On `#/write`, `body.essay` is set so the desk shares article spacing. (`SiteFooter.jsx` remains unused until contact is designed back in.)

@@ -41,7 +41,7 @@ function seed(hands, W, H, still) {
   return { sx, sy, del, dur, bend, ph, ea, T: still ? 20 : 0, reach: 0, rv: 0, hit: -99, armed: true, auto: !still }
 }
 
-export async function createTouch(canvas, handsUrl, { stage, onReady } = {}) {
+export async function createTouch(canvas, handsUrl, { stage, onReady, playIntro = true } = {}) {
   const hands = decodeHands(await fetch(handsUrl).then((r) => r.arrayBuffer()))
   const gpu = createTouchGl(canvas, hands.N * 16)
   if (!gpu || !stage) return null
@@ -49,7 +49,8 @@ export async function createTouch(canvas, handsUrl, { stage, onReady } = {}) {
   const { N, hx, hy, hr } = hands
   const ox = new Float32Array(N), oy = new Float32Array(N), vx = new Float32Array(N), vy = new Float32Array(N)
   const buf = new Float32Array(N * 4)
-  const still = reduced()
+  const quiet = reduced()
+  const still = quiet || !playIntro
   let { W, H } = fitCanvas(canvas, gpu)
   let dest = readStage(stage, canvas)
   let scale = fitScale(hands, dest.w, dest.h)
@@ -67,7 +68,7 @@ export async function createTouch(canvas, handsUrl, { stage, onReady } = {}) {
   const replay = () => {
     dest = readStage(stage, canvas)
     scale = fitScale(hands, dest.w, dest.h)
-    state = seed(hands, W, H, still)
+    state = seed(hands, W, H, quiet)
     ox.fill(0); oy.fill(0); vx.fill(0); vy.fill(0)
     hinted = false
     onReady?.(false)
