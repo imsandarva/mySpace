@@ -20,6 +20,8 @@
   --chrome-nav-inset-start: clamp(0.45rem, 0.2rem + 0.75vw, 1.05rem);
   --chrome-nav-pad-top: clamp(2.05rem, 1.45rem + 1.9vw, 3.2rem);
   --chrome-nav-pad-bottom: clamp(2.25rem, 1.35rem + 3.2vw, 4.25rem);
+  /* Vertical space the rail occupies — used when a full-bleed layer (e.g. book focus) must sit under the header without hiding controls. */
+  --chrome-nav-clear-h: calc(var(--chrome-nav-pad-top) + var(--chrome-nav-size) * 1.38);
 }
 
 .is-unified .wrap {

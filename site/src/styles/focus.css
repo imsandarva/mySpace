@@ -16,6 +16,8 @@
 
 .fl-inner { display: flex; flex-direction: column; gap: 0.5rem; min-height: 100%; padding-block: 0.25rem 1.5rem; }
 .is-fixed .fl-inner { width: min(100% - 2 * var(--pad), 76rem); margin-inline: auto; padding-block: 1.25rem 3rem; }
+/* Full-bleed sheet (inset: 0) keeps the scrim gapless; inset content below the unified rail so Back stays visible and tappable. */
+.is-unified .is-fixed .fl-inner { padding-top: calc(var(--chrome-nav-clear-h) + 0.35rem); }
 
 .fl-back {
   display: inline-flex; align-items: center; gap: 0.22rem; min-height: 2.75rem; margin: 0 0 1.05rem -0.95rem;
