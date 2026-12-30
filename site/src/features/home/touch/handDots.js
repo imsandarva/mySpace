@@ -62,7 +62,8 @@ export function updateHands(w, S, dt) {
       const dx = tx - ax, dy = ty - ay, c = Math.sin(Math.PI * k) * d.bend[i]
       x = ax + dx * k - dy * c; y = ay + dy * k + dx * c
     } else { x += Math.sin(T * 1.3 + d.ph[i]) * 0.35; y += Math.cos(T * 1.1 + d.ph[i] * 1.7) * 0.35 }
-    let rad = Math.max(0.5, d.hr[i] * hs), boost = 0
+    const rs = mix(w.dotScale, hs, k)   // scatter: original viewport stipple size; formed: fits the stage
+    let rad = Math.max(0.5, d.hr[i] * rs), boost = 0
     if (on) {
       const ex = x + d.ox[i] - hand.x, ey = y + d.oy[i] - hand.y, d2 = ex * ex + ey * ey
       if (d2 < R2) {

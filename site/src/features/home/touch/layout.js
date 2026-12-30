@@ -1,4 +1,4 @@
-import { CURSOR_SIZE, NARROW } from './settings'
+import { CURSOR_SIZE, NARROW, viewportDotScale } from './settings'
 import { PORTRAIT } from './portraitData'
 
 /* Stage box in canvas coordinates (the canvas is a fixed full-viewport overlay). */
@@ -25,6 +25,7 @@ export function layout(w) {
   w.coarse = window.matchMedia('(pointer: coarse)').matches
   const d = w.dest = readStage(w.stage, w.canvas)
   w.hs = fitHands(hands, d.w, d.h)
+  w.dotScale = viewportDotScale(w.vw, w.vh)
   w.hx0 = d.x + d.w / 2 - hands.midX * w.hs     // screen x of artwork x = 0
   w.hy0 = d.y + d.h / 2 - hands.midY * w.hs
   const f = portraitField(w), { W, H } = PORTRAIT

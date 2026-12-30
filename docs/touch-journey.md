@@ -18,11 +18,13 @@ A ported copy of the standalone `the-touch-journey.html` piece (without post-por
 | `handDots.js` | Hand dots: gather, cursor push, ripple, fly-through |
 | `simulate.js` | Portrait cursor physics (analytic damped springs) |
 | `input.js` | Window-level pointer for scatter and press-and-hold on the hands |
-| `layout.js` | Stage → hands scale, portrait field, cursor radius |
+| `layout.js` | Stage → hands scale, viewport dot scale (`viewportDotScale` in `settings.js`), portrait field, cursor radius |
 | `portraitData.js`, `decodeHands.js` | Unpack `portrait.bin` / `hands.bin` |
 | `portraitGl.js`, `handsGl.js`, `glKit.js`, `shaders.js` | WebGL2 instanced rendering (shaders unchanged from the original; `uZoom`/`uPan` fixed at identity) |
 
 Data: `hands.bin` loads first; `portrait.bin` (750 KB, 73,686 dots) is fetched on idle while the hands arrive. The journey cannot start until it is ready.
+
+Hand dot **radius** uses the original viewport stipple size while dots are scattered (`dotScale`), then eases to the stage fit scale (`hs`) as each dot settles into the artwork so the formed hands keep correct proportions in the right field.
 
 ## Behaviour notes
 - Interactions: move through dots to scatter; press and hold on the hands to touch (an auto-touch plays on first load); move through the portrait dots after it opens. No keyboard/trackpad/pinch zoom.
