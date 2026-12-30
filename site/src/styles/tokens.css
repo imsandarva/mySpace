@@ -17,9 +17,9 @@
   /* Article text only. The reading specimen's ink; about 10.5:1 on --paper. */
   --ink-essay: #3a3a3a;
 
-  /* Accents — ultramarine marks what you can act on; marigold marks what is alive (never used for text) */
-  --blue: #2a3db3;
-  --blue-deep: #1d2b85;
+  /* Accents — iOS system blue (action sheets / alert actions); marigold marks what is alive (never used for text) */
+  --blue: #007aff;
+  --blue-deep: #0062cc;
   --marigold: #e9892a;
   --accent-rose: #e5397a;
 

@@ -7,4 +7,4 @@ export const pieceLink = (writing) => (writing.local ? { href: writing.url } : {
 export const mailto = `mailto:${contact.email}`
 
 /* Everywhere else I live online, in display order. */
-export const elsewhere = [contact.primary, contact.pinterest, ...contact.secondary]
+export const elsewhere = [contact.pinterest, ...contact.secondary]

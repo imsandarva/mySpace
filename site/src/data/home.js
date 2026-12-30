@@ -1,15 +1,14 @@
 /* Homepage copy and navigation — the front door reads from here. */
 
-import { contact } from './identity'
-
 export const home = {
-  greeting: "hi i'm sandarva.",
-  voice: "i'm just someone who loves making things for others.",
-  role: {
-    lead: 'im currently ',
-    link: { label: 'writing here', href: contact.primary.href },
-    tail: '.',
-  },
+  greeting: "hey, i'm sandarva.",
+  voiceAbove: [
+    "and this is where i put what i've made, what i've read, and occasionally what i'm thinking about.",
+  ],
+  voiceBelow: [
+    'i love making things for people. things that are really useful to people, in a way that gives them insanely wonderful experience.',
+    "i'm mostly a product guy.",
+  ],
   /* Readings shelf: how many books sit beside the current one (archive/home previews). */
   shelf: 10,
   touchHints: {

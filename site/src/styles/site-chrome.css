@@ -11,9 +11,9 @@
   --essay-ui-meta: #666666;
   --fl-back: rgb(0 17 34 / 0.72);
   --fl-back-hover: var(--essay-ui-ink);
-  /* iOS action-sheet link blue — site rail only (in-content links stay --blue). */
-  --chrome-nav-link: #007aff;
-  --chrome-nav-link-hover: #0062cc;
+  /* Nav rail uses the same iOS action blue as in-content links. */
+  --chrome-nav-link: var(--blue);
+  --chrome-nav-link-hover: var(--blue-deep);
   --chrome-nav-size: clamp(1.375rem, 1.15rem + 1.1vw, 1.75rem);
   --chrome-nav-hover-scale: 1.058;
   --chrome-nav-hover-dur: 420ms;
@@ -54,6 +54,9 @@
   display: inline-block;
   color: var(--chrome-nav-link);
   font-weight: var(--w-regular);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
   text-decoration-color: color-mix(in srgb, var(--chrome-nav-link) 55%, transparent);
   transform: scale(1);
   transform-origin: left center;

@@ -1,5 +1,6 @@
 import HomeLead from './HomeLead'
 import HomePortrait from './HomePortrait'
+import HomeVoiceBelow from './HomeVoiceBelow'
 import HomeStory from './HomeStory'
 import TouchStage from './touch/TouchStage'
 import { useIntro } from './useIntro'
@@ -12,6 +13,7 @@ export default function Hero() {
       <section className={`home-hero wrap${intro ? ' is-intro' : ''}`} aria-labelledby="home-greeting">
         <HomeLead />
         <HomePortrait />
+        <HomeVoiceBelow />
         <TouchStage />
         <HomeStory />
       </section>

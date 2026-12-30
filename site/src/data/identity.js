@@ -6,12 +6,6 @@ export const identity = {
 
 export const contact = {
   email: 'imsandarva@gmail.com',
-  primary: {
-    id: 'substack',
-    label: 'Substack',
-    href: 'https://sandarva.substack.com',
-    external: true,
-  },
   pinterest: {
     id: 'pinterest',
     label: 'Pinterest',

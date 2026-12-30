@@ -8,14 +8,21 @@
 
   /* The home masthead arrives once per visit — greeting, voice, then the portrait. */
   .is-intro .home-greeting { animation: rise 820ms var(--ease) both; }
-  .is-intro .home-voice { animation: rise 820ms var(--ease) 100ms both; }
+  .is-intro .home-lead .home-voice { animation: rise 820ms var(--ease) 100ms both; }
   .is-intro .home-portrait img { animation: unveil 1080ms var(--ease) 70ms both; }
+  .is-intro .home-voice-below .home-voice { animation: rise 820ms var(--ease) both; }
+  .is-intro .home-voice-below .home-voice:nth-child(1) { animation-delay: 140ms; }
+  .is-intro .home-voice-below .home-voice:nth-child(2) { animation-delay: 200ms; }
   .is-intro .home-story p { animation: rise 760ms var(--ease) both; }
   .is-intro .home-story p:nth-child(1) { animation-delay: 160ms; }
   .is-intro .home-story p:nth-child(2) { animation-delay: 220ms; }
   .is-intro .home-story p:nth-child(3) { animation-delay: 280ms; }
   .is-intro .home-story p:nth-child(4) { animation-delay: 340ms; }
   .is-intro .home-story p:nth-child(5) { animation-delay: 400ms; }
+  .is-intro .home-story p:nth-child(6) { animation-delay: 460ms; }
+  .is-intro .home-story p:nth-child(7) { animation-delay: 520ms; }
+  .is-intro .home-story p:nth-child(8) { animation-delay: 580ms; }
+  .is-intro .home-story p:nth-child(9) { animation-delay: 640ms; }
 
   .book-currently-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; animation: currently-draw 1.05s var(--ease) both; }
   .book-currently-stroke.is-0 { animation-delay: calc(var(--settle) + 0.12s); }

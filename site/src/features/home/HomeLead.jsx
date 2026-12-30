@@ -1,20 +1,15 @@
 import { home } from '../../data/home'
-import HomeLink from './HomeLink'
 
-/* Greeting and one breath of voice — the line under the name, with an optional linked role. */
+/* Greeting and one intro line above the portrait. */
 export default function HomeLead() {
-  const { greeting, voice, role } = home
-  const link = role.link
+  const { greeting, voiceAbove } = home
 
   return (
     <header className="home-lead">
       <h1 id="home-greeting" className="home-greeting">{greeting}</h1>
-      <p className="home-voice">
-        {voice}{' '}
-        {role.lead}
-        <HomeLink href={link.href} external>{link.label}</HomeLink>
-        {role.tail}
-      </p>
+      {voiceAbove.map((line, i) => (
+        <p key={i} className="home-voice">{line}</p>
+      ))}
     </header>
   )
 }
