@@ -1,4 +1,4 @@
-/* Destination field for the formed hands. The canvas itself is a full-viewport overlay so dots can enter from the whole page. */
+/* Destination field for the formed hands and portrait. The canvas itself is a full-viewport overlay so dots can enter from the whole page. */
 
 .home-stage { position: relative; }
 
@@ -28,6 +28,15 @@
   -webkit-user-select: none;
 }
 
+/* Phones: once the fingertips touch, the portrait takes the whole screen — the canvas turns into a paper-backed,
+   touch-owning layer (pinch to zoom, drag to pan) and the hint line floats above it. "again" restores the page. */
+.home-touch-canvas.is-immersive {
+  pointer-events: auto;
+  touch-action: none;
+  background: var(--paper);
+  transition: background-color 1.6s ease 1.3s;
+}
+
 .home-touch-ui {
   position: absolute;
   left: 0;
@@ -47,6 +56,8 @@
 }
 
 .home-touch-ui.is-on { opacity: 0.7; }
+.home-touch.is-immersive { z-index: auto; }
+.home-touch-ui.is-immersive { position: fixed; z-index: 30; margin: 0; }
 
 .home-touch-ui button {
   text-decoration: underline;
