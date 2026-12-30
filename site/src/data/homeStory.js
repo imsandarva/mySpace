@@ -28,7 +28,9 @@ export const homeStory = [
     gap: 'line',
     segments: [
       'then regarding my "things" that i made for people to use. ',
-      'At first it was Roomapp, a website through which people can share data and files instantly on the same network, without needing any contact info like number or email. I only got 112 users for this, mostly from Nepal, few from India, and more few from USA. This was in 2024.',
+      'At first it was ',
+      { link: 'Roomapp', href: 'https://github.com/imsandarva/Roomapp', external: true },
+      ', a website through which people can share data and files instantly on the same network, without needing any contact info like number or email. I only got 112 users for this, mostly from Nepal, few from India, and more few from USA. This was in 2024.',
     ],
   },
   {
