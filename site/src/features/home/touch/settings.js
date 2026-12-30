@@ -2,10 +2,9 @@
 
 export const DIVE_SECONDS = 6.5          // the fall into the point of touch
 export const COLOR_SECONDS = 7.5         // colour rises through the portrait
-export const HAND_ZOOM = 90              // how far we travel into the fingertips
-export const CURSOR_SIZE = 0.11          // portrait cursor radius, as a share of the field's short side
+export const HAND_ZOOM = 90              // story dive: fly-through at the fingertips (not user zoom)
+export const CURSOR_SIZE = 0.11
 export const CURSOR_FORCE = 300
-export const MAX_ZOOM = 26, ZOOM_STEP = 1.8, ZOOM_HOLD = 3.6   // Z in, X out
 
 export const HAND_IW = 1692              // hands artwork width
 export const HAND_TX = 866, HAND_TY = 392 // the point of touch inside the hands artwork

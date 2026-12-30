@@ -1,6 +1,4 @@
-import { clamp } from './mathx'
 import { CURSOR_FORCE } from './settings'
-import { zoomNow } from './camera'
 
 /* Cursor physics for the portrait: dots near the pointer are shoved and swirled, then ring back
    on exact damped springs (16 stiffness classes, solved analytically so any frame rate is stable). */
@@ -8,14 +6,10 @@ export function createSimulation() {
   const M = Array.from({ length: 16 }, () => new Float64Array(4))
   let moving = false
 
-  /* Advances the offsets by dt; true when any dot moved this frame (so the GPU buffer must be re-sent). */
   return function simulate(w, dt) {
     if (w.still) return false
-    const { off, vel, hx, hy, klass, N } = w.portrait, { ptr, cam } = w
-    const Z = zoomNow(w), power = w.drag || w.pinch ? 0 : clamp(1 - cam.lz / Math.log(1.3), 0, 1)
-    const curX = (ptr.x - cam.x) / Z, curY = (ptr.y - cam.y) / Z
-    const prevX = (ptr.lx - cam.x) / Z, prevY = (ptr.ly - cam.y) / Z
-    const live = ptr.on && power > 0
+    const { off, vel, hx, hy, klass, N } = w.portrait, { ptr } = w
+    const curX = ptr.x, curY = ptr.y, prevX = ptr.lx, prevY = ptr.ly, live = ptr.on
     if (ptr.on) {
       let vx = (ptr.x - ptr.lx) / dt, vy = (ptr.y - ptr.ly) / dt
       const m = Math.hypot(vx, vy); if (m > 2200) { vx *= 2200 / m; vy *= 2200 / m }
@@ -45,9 +39,9 @@ export function createSimulation() {
           if (d2 < R2) {
             near = true
             const d = Math.sqrt(d2) + 1e-3, f = (1 - d / R) * (1 - d / R), nx = dx / d, ny = dy / d
-            const F = CURSOR_FORCE * R * f * h * power, g = 0.6 + 0.8 * ((i * 0.618034) % 1)
+            const F = CURSOR_FORCE * R * f * h, g = 0.6 + 0.8 * ((i * 0.618034) % 1)
             vx += (nx - ny * 0.7) * F * g; vy += (ny + nx * 0.7) * F * g
-            const pull = (1 - Math.exp(-7 * f * h)) * power
+            const pull = 1 - Math.exp(-7 * f * h)
             vx += (ptr.vx - vx) * pull; vy += (ptr.vy - vy) * pull
           }
         }

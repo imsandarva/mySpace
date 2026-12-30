@@ -36,7 +36,7 @@ export function resetOffsets(gl, p) {
 export const uploadOffsets = (gl, p) => { gl.bindBuffer(gl.ARRAY_BUFFER, p.offBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, p.off) }
 
 export function drawPortrait(gl, p, w, S) {
-  const U = p.prog.U, d = sm(Math.log(1.8), Math.log(9), w.cam.lz), still = w.still
+  const U = p.prog.U, still = w.still
   gl.useProgram(p.prog.p); gl.bindVertexArray(p.vao)
   gl.uniform2f(U.uView, w.vw, w.vh); gl.uniform2f(U.uOrigin, w.ox, w.oy)
   gl.uniform2f(U.uCentre, still ? S.ax : S.cx, still ? S.ay : S.cy); gl.uniform2f(U.uAnchor, S.ax, S.ay)
@@ -44,6 +44,6 @@ export function drawPortrait(gl, p, w, S) {
   gl.uniform1f(U.uT, S.tau - w.story.COLOR_AT); gl.uniform1f(U.uU, S.u)
   gl.uniform1f(U.uDisc, S.disc); gl.uniform1f(U.uGrain, S.grain); gl.uniform1f(U.uGrow, S.grow)
   gl.uniform1f(U.uFade, still ? sm(0.6, 1.8, S.tau) : 1)
-  gl.uniform1f(U.uZoom, Math.exp(w.cam.lz)); gl.uniform2f(U.uPan, w.cam.x, w.cam.y); gl.uniform1f(U.uDetail, d)
+  gl.uniform1f(U.uZoom, 1); gl.uniform2f(U.uPan, 0, 0); gl.uniform1f(U.uDetail, 0)
   gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, p.N)
 }

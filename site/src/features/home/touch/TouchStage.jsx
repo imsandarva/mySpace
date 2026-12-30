@@ -6,7 +6,7 @@ import handsUrl from './hands.bin?url'
 import portraitUrl from './portrait.bin?url'
 
 const LABEL = 'Two hands reaching toward each other, drawn in dots. When they touch, the point of contact opens into a portrait.'
-const IDLE = { on: false, mode: 'hands', immersive: false }
+const IDLE = { on: false, immersive: false }
 
 /* Homepage stipple — dots enter from the whole page, form the two hands in the open right field,
    and when the fingertips touch the point of contact opens into a portrait. */
@@ -40,7 +40,7 @@ export default function TouchStage() {
     <aside ref={stageRef} className={`home-touch${mode}`} aria-label={LABEL}>
       {createPortal(<canvas ref={canvasRef} className={`home-touch-canvas${mode}`} role="img" aria-label={LABEL} />, document.body)}
       <div className={`home-touch-ui${ui.on ? ' is-on' : ''}${mode}`}>
-        <span>{home.touchHints[ui.mode]}</span>
+        <span>{home.touchHints.hands}</span>
         <button type="button" onClick={() => { setUi(IDLE); engineRef.current?.replay() }}>{home.touchHints.again}</button>
       </div>
     </aside>

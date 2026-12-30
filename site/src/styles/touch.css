@@ -28,11 +28,8 @@
   -webkit-user-select: none;
 }
 
-/* Phones: once the fingertips touch, the portrait takes the whole screen — the canvas turns into a paper-backed,
-   touch-owning layer (pinch to zoom, drag to pan) and the hint line floats above it. "again" restores the page. */
+/* Phones: once the fingertips touch, the portrait fills the screen behind a paper-backed canvas. */
 .home-touch-canvas.is-immersive {
-  pointer-events: auto;
-  touch-action: none;
   background: var(--paper);
   transition: background-color 1.6s ease 1.3s;
 }
