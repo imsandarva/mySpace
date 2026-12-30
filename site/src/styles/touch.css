@@ -28,6 +28,8 @@
   -webkit-user-select: none;
 }
 
+.home-touch-canvas[hidden] { display: none; }
+
 /* Phones: once the fingertips touch, the portrait fills the screen behind a paper-backed canvas. */
 .home-touch-canvas.is-immersive {
   background: var(--paper);
@@ -62,6 +64,8 @@
   pointer-events: auto;
   cursor: pointer;
 }
+
+.home-touch-ui:not(.is-on) button { pointer-events: none; }
 
 .home-touch-ui button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 

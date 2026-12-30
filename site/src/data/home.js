@@ -11,6 +11,7 @@ export const home = {
   ],
   /* Readings shelf: how many books sit beside the current one (archive/home previews). */
   shelf: 10,
+  touchLabel: 'Two hands reaching toward each other, drawn in dots. When they touch, the point of contact opens into a portrait.',
   touchHints: {
     hands: 'move through them · press and hold to let them touch',
     again: 'again',

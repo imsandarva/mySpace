@@ -10,8 +10,9 @@ A ported copy of the standalone `the-touch-journey.html` piece (without post-por
 ## Modules (`features/home/touch/`)
 | File | Responsibility |
 | --- | --- |
-| `TouchStage.jsx` | React shell: portals the canvas, hint line (hands phase only), boots/restarts the engine |
-| `createTouch.js` | Composition: world state, frame loop, replay/destroy |
+| `TouchStage.jsx` | React shell: the stage field + hint line; attaches/detaches the session |
+| `session.js` | Page-load singleton: creates the canvas + engine, attach/detach/replay, rebuild on GL context loss |
+| `createTouch.js` | Composition: world state, frame loop, `attach`/`detach` (pause) /replay |
 | `settings.js` | Story tunables (`HAND_ZOOM` is the scripted dive through the fingertips, not user zoom) |
 | `story.js` | Story camera position over time, reach spring, journey trigger |
 | `handDots.js` | Hand dots: gather, cursor push, ripple, fly-through |
@@ -27,5 +28,5 @@ Data: `hands.bin` loads first; `portrait.bin` (750 KB, 73,686 dots) is fetched o
 - Interactions: move through dots to scatter; press and hold on the hands to touch (an auto-touch plays on first load); move through the portrait dots after it opens. No keyboard/trackpad/pinch zoom.
 - The canvas never steals page scroll; links and buttons are not intercepted.
 - Hint copy (hands phase only): `data/home.js` → `touchHints.hands`.
-- Plays once per full page load (`gatherOnce.js`); returning home via the nav shows the formed hands. Reduced motion skips the dive and cross-fades.
+- **One session per page load** (`session.js`, outside React). The canvas and engine are created on first visit and never rebuilt by navigation: leaving home *detaches* (no frames, no listeners, canvas hidden, state kept), returning *attaches* the new stage and resumes exactly where it stopped — mid-gather, mid-dive, or the finished portrait. A hidden tab pauses the story clock the same way. A full reload plays the journey from the start. Reduced motion skips the dive and cross-fades.
 - Needs WebGL2. A lost GL context rebuilds the engine in place.

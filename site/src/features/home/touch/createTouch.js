@@ -14,30 +14,35 @@ import { hintOn, stage } from './story'
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const idle = (fn) => ('requestIdleCallback' in window ? window.requestIdleCallback(fn, { timeout: 1500 }) : window.setTimeout(fn, 200))
 
-function startStory(w, skipIntro) {
-  const quick = w.still || skipIntro
+/* A fresh run of the story: dots scatter across the canvas, hands not yet reaching. */
+function startStory(w) {
+  const quick = w.still
   Object.assign(w, { T: quick ? 20 : 0, reach: 0, rv: 0, armed: true, auto: !quick, journey: null, ready: false, waves: [], hold: false })
   seedHandDots(w.hd, w.vw, w.vh)
   if (w.portrait) resetOffsets(w.gl, w.portrait)
   w.dirty = true
 }
 
-export async function createTouch(canvas, urls, { stage: stageEl, onUi, onRestore, playIntro = true } = {}) {
+/* The piece itself: one long-lived engine that owns the canvas and the story clock.
+   It is *attached* to the homepage stage while the page is on screen and *detached* (fully paused, state kept)
+   when the visitor leaves, so coming back resumes exactly where they left — or shows the finished portrait. */
+export async function createTouch(canvas, urls, { onRestore } = {}) {
   const hands = decodeHands(await fetch(urls.hands).then((r) => r.arrayBuffer()))
   const gl = createGl(canvas)
-  if (!gl || !stageEl) return null
+  if (!gl) return null
 
   const quad = makeQuad(gl), hd = createHandDots(hands), hg = createHandsGl(gl, quad, hd.buf)
   const still = reducedMotion()
   const w = {
-    canvas, stage: stageEl, gl, hands, hd, still, story: storyTimes(still), portrait: null, quad,
+    canvas, stage: null, gl, hands, hd, still, story: storyTimes(still), portrait: null, quad, started: false,
     vw: 1, vh: 1, dpr: 1, dest: null, narrow: false, immersive: false,
     ptr: { on: false, x: 0, y: 0, lx: 0, ly: 0, vx: 0, vy: 0 }, hand: { x: -1e4, y: -1e4, px: -1e4, py: -1e4 },
     dirty: true,
   }
   const sim = createSimulation()
-  let alive = true, raf = 0, last = performance.now(), ui = { on: false, immersive: false }
+  let alive = true, raf = 0, last = 0, ui = null, onUi = null, live = null   // `live` holds what exists only while attached
 
+  /* The portrait is the heavy half (750 KB, 73k dots) — fetched and built while the hands are still arriving. */
   idle(() => fetch(urls.portrait).then((r) => r.arrayBuffer()).then((b) => {
     if (!alive) return
     w.portrait = createPortraitGl(gl, quad, decodePortrait(b), still)
@@ -46,28 +51,23 @@ export async function createTouch(canvas, urls, { stage: stageEl, onUi, onRestor
 
   const resize = () => { Object.assign(w, fitCanvas(canvas, gl)); layout(w); if (w.portrait) resetOffsets(gl, w.portrait); w.dirty = true }
   const relayout = () => { layout(w); w.dirty = true }
-  resize(); startStory(w, !playIntro)
-
-  const ro = new ResizeObserver(resize); ro.observe(canvas)
-  const so = new ResizeObserver(relayout); so.observe(stageEl)
-  window.addEventListener('scroll', relayout, { passive: true })
-  const detach = attachInput(w)
   const lost = (e) => e.preventDefault()
   const restored = () => onRestore?.()
   canvas.addEventListener('webglcontextlost', lost)
   canvas.addEventListener('webglcontextrestored', restored)
 
+  /* Tell React only when the hint line or the full-screen mode actually changes. */
   const publish = () => {
     w.immersive = w.narrow && w.journey !== null
     const next = { on: hintOn(w), immersive: w.immersive }
-    if (next.on !== ui.on || next.immersive !== ui.immersive) { ui = next; onUi?.(next) }
+    canvas.classList.toggle('is-immersive', w.immersive)
+    if (!ui || next.on !== ui.on || next.immersive !== ui.immersive) { ui = next; onUi?.(next) }
   }
 
   const frame = (now) => {
-    if (!alive) return
     raf = requestAnimationFrame(frame)
     const d = w.dest
-    if (document.hidden || w.vw < 2 || w.vh < 2 || d.w < 2 || d.h < 2) { last = now; return }
+    if (document.hidden || w.vw < 2 || w.vh < 2 || d.w < 2 || d.h < 2) { last = now; return }   // hidden tab: the story clock stands still
     const dt = clamp((now - last) / 1000, 0, 0.033); last = now
     w.T += dt
     let S = stage(w)
@@ -78,22 +78,43 @@ export async function createTouch(canvas, urls, { stage: stageEl, onUi, onRestor
     if (pushed) uploadOffsets(gl, w.portrait)
     publish()
     const settled = w.journey !== null && S.tau > w.story.END_AT
-    if (!(w.dirty || pushed || !settled)) return
+    if (!(w.dirty || pushed || !settled)) return   // a finished portrait costs nothing until something moves
     w.dirty = false
     gl.clear(gl.COLOR_BUFFER_BIT)
     if (count) drawHands(gl, hg, w, count)
     if (w.journey !== null && w.portrait && (w.still || S.disc > 0.05)) drawPortrait(gl, w.portrait, w, S)
     gl.bindVertexArray(null)
   }
-  raf = requestAnimationFrame(frame)
+
+  /* Show the canvas over a (new) stage and run. The story starts on the very first attach only. */
+  function attach(stageEl, onUiCb) {
+    detach()
+    w.stage = stageEl; onUi = onUiCb; ui = null
+    canvas.hidden = false
+    resize()
+    if (!w.started) { w.started = true; startStory(w) }
+    const ro = new ResizeObserver(resize); ro.observe(canvas)
+    const so = new ResizeObserver(relayout); so.observe(stageEl)
+    window.addEventListener('scroll', relayout, { passive: true })
+    const off = attachInput(w)
+    live = () => { ro.disconnect(); so.disconnect(); off(); window.removeEventListener('scroll', relayout) }
+    last = performance.now(); w.dirty = true
+    raf = requestAnimationFrame(frame)
+  }
+
+  /* Pause completely: no frames, no listeners, canvas hidden — nothing is reset. */
+  function detach() {
+    if (!live) return
+    cancelAnimationFrame(raf); live(); live = null
+    w.hold = false; Object.assign(w.hand, { x: -1e4, y: -1e4, px: -1e4, py: -1e4 }); w.ptr.on = false
+    canvas.hidden = true; onUi = null
+  }
 
   return {
-    replay() { startStory(w, false); layout(w) },
+    attach, detach,
+    replay() { startStory(w); layout(w) },
     destroy() {
-      alive = false
-      cancelAnimationFrame(raf)
-      ro.disconnect(); so.disconnect(); detach()
-      window.removeEventListener('scroll', relayout)
+      alive = false; detach()
       canvas.removeEventListener('webglcontextlost', lost); canvas.removeEventListener('webglcontextrestored', restored)
     },
   }
