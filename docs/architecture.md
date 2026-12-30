@@ -18,11 +18,11 @@ features compose `ui/`, `hooks/` and `lib/`.
 
 ## Routing (`src/app/`)
 
-- `routes.js` — the route table (regex per route). Unknown paths fall back to home. Opening a book is **not** a route: it is a state of the page it was opened from.
-- `useRoute.js` — keeps route state in sync with `location.hash`. Every change runs inside a native **View Transition** (`lib/viewTransition.js`), skipped under reduced motion. Clicking **home** only changes the hash; it does not reload the document.
-- `scroll.js` — scroll policy: home resumes where you left it; every other page starts at the top.
+- `routes.js` — the route table (regex per route). Unknown paths fall back to home. Opening a book is **not** a route: it is a state of the page it was opened from. Opening a local piece **is** a route (`#/writing/<slug>`), so the visit stays in the same document.
+- `useRoute.js` — keeps route state in sync with `location.hash`. Every change runs inside a native **View Transition** (`lib/viewTransition.js`), skipped under reduced motion. Clicking **home**, **writings**, or a local article only changes the hash; it does not reload the document. An article body is fetched when that route opens (`lib/post/loadPiece.js`), not on the first homepage load.
+- `scroll.js` — scroll policy: home and the writings list resume where you left them; an article starts at the top.
 - `views.js` — route name → page component. Adding a page = one row in `routes.js` + one line here.
-- `Shell.jsx` — skip link, `SiteHeader`, `<main>`; sets `document.title` and `is-unified` on `<html>` for home, readings, writings, and the write desk (`app/chrome.js`). On `#/write`, `body.essay` is set so the desk shares article spacing. (`SiteFooter.jsx` remains unused until contact is designed back in.)
+- `Shell.jsx` — skip link, `SiteHeader`, `<main>`; sets `document.title` and `is-unified` on `<html>` for home, readings, writings, a piece, and the write desk (`app/chrome.js`). On `#/write` and `#/writing/<slug>`, `body.essay` is set so the desk and the reading page share article spacing. (`SiteFooter.jsx` remains unused until contact is designed back in.)
 - `siteNav.js` + `features/chrome/SiteNav.jsx` — one lowercase nav rail site-wide.
 
 ## Features
@@ -30,7 +30,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 | Folder | Responsibility |
 | --- | --- |
 | `features/home` | `HomePage`, `Hero` (lead → portrait → stipple hands → story), `HomeLead`, `HomePortrait`, `HomeStory`, `HomeLink`, `touch/` (full-page WebGL2 stipple: gathers into the two reaching hands in the open right field, and their touch opens into a portrait — see [touch-journey.md](touch-journey.md)); copy in `data/home.js`, paragraphs in `data/homeStory.js` |
-| `features/writings` | Preview (lead + rows), archive feed (`WritingFeed`, `WritingFeedItem`), `WritingsPageToolbar` (dev), legacy `WritingItem` for home preview |
+| `features/writings` | Preview (lead + rows), archive feed (`WritingFeed`, `WritingFeedItem`), in-visit reading page (`ArticlePage`), `WritingsPageToolbar` (dev), legacy `WritingItem` for home preview |
 | `features/readings` | The 3D collection — see [reading-collection.md](reading-collection.md); `webgl/` — flat-mode nudge sheet on the archive |
 | `features/pin` | Hidden Pinterest widget comparison (`#/pin`), outside the shell |
 
@@ -54,5 +54,5 @@ Fonts are self-hosted. `@fontsource-variable/fraunces` (display serif) and `@fon
 
 Vite builds into `site/dist` (`emptyOutDir: true`, `base: './'`). `netlify.toml` runs that build on every push and publishes `site/dist`.
 `scripts/sync-feature-photo.mjs` runs before dev and production builds: it copies `feature_photo.webp` from the repo root into `site/public/` so the homepage hero uses one file and one URL (`./feature_photo.webp`). `src/data/featurePhoto.js` is the only place that names that path in code. Article share cards use the piece thumbnail; they do not fall back to the portrait.
-The essays in `content/writing` are read while the build runs: the homepage list is baked into the script, and each essay page is written by `scripts/prerender-writings.mjs`. A date change in `post.json` reaches the live site only through that build. Localhost reads the same files directly, so it updates before Netlify does.
+The essays in `content/writing` are read while the build runs: the homepage list is baked into the script, and each essay page is written by `scripts/prerender-writings.mjs`. That prerender still publishes `/writing/<slug>/` as a full HTML page, with share tags, so a first visit or a shared link does not wait on JavaScript. The same build also copies `post.json` beside that page. After the visitor is already in the site, opening or closing a piece stays in the current document: the list keeps its real `/writing/<slug>/` href, a plain click is handled in-page, and only that piece’s JSON is requested. A manual refresh still loads the current files from the network. A date change in `post.json` reaches the live site only through that build. Localhost reads the same files directly, so it updates before Netlify does.
 `three` is split into its own `three-*.js` chunk and is only requested after the page is idle.

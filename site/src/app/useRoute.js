@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { readingsReady } from '../features/readings/view/engineStore'
+import { loadPiece } from '../lib/post/loadPiece'
 import { transition } from '../lib/viewTransition'
 import { matchRoute } from './routes'
 import { applyScroll, shouldSave } from './scroll'
@@ -17,11 +18,12 @@ export function useRoute() {
   useEffect(() => {
     const onChange = () => {
       const next = read()
-      if (shouldSave(latest.current)) saved.current.set(latest.current.key, window.scrollY)
+      if (shouldSave(latest.current)) saved.current.set(latest.current.name, window.scrollY)
       latest.current = next
       /* The archive waits until its covers are painted, so the new page arrives with its books — not an empty grid that then fills in. */
       transition(async () => {
         if (next.name === 'readings') await readingsReady()
+        if (next.name === 'writing') await loadPiece(next.params.slug)
         flushSync(() => setRoute(next))
       })
     }

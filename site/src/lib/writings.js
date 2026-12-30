@@ -16,3 +16,10 @@ export const supportWritings = writings.slice(1, 1 + HOME_ROWS)
 export const writingsByYear = Object.entries(
   writings.reduce((acc, w) => ((acc[w.year] ||= []).push(w), acc), {})
 ).sort(([a], [b]) => b.localeCompare(a))
+
+/* Next pieces in collection order, wrapping round — same rule as the prerendered article footer. */
+export const moreWritings = (slug, count = 3) => {
+  const at = writings.findIndex((w) => w.local && w.slug === slug)
+  const next = at < 0 ? writings : [...writings.slice(at + 1), ...writings.slice(0, at)]
+  return next.filter((w) => w.slug !== slug).slice(0, count)
+}

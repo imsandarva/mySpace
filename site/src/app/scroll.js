@@ -1,5 +1,7 @@
-/* Scroll policy for a route change: the front page resumes where you left it; every other page starts at the top.
-   `saved` holds the front page's position, recorded on the way out. */
-export const applyScroll = (route, saved) => window.scrollTo(0, route.name === 'home' ? saved.get('home') ?? 0 : 0)
+/* Scroll policy: home and the writings list resume where you left them; an article starts at the top. */
+export const applyScroll = (route, saved) => {
+  if (route.name === 'home' || route.name === 'writings') return window.scrollTo(0, saved.get(route.name) ?? 0)
+  window.scrollTo(0, 0)
+}
 
-export const shouldSave = (from) => from.name === 'home'
+export const shouldSave = (from) => from.name === 'home' || from.name === 'writings'

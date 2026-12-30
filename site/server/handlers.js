@@ -56,6 +56,7 @@ export const handle = async (req, res, url) => {
   const post = await readPublishedSlug(p[1])
   if (p.length === 4 && p[2] === 'images' && IMAGE_RE.test(p[3]) && post) { await image(res, inside(piecePath(p[1]), 'images', p[3])); return true }
   if (p.length === 3 && OG_RE.test(p[2]) && post?.og === p[2]) { await image(res, inside(piecePath(p[1]), p[2])); return true }
+  if (p.length === 3 && p[2] === 'post.json') { send(res, post ? 200 : 404, post || { error: 'Not found.' }); return true }
   if (p.length === 2) { sendHtml(res, post ? 200 : 404, post ? renderArticle({ post, cssHref: '/src/styles/index.css', edit: true, more: moreWriting(post, await listPublished()) }) : renderMissing('/src/styles/index.css')); return true }
   send(res, 404, { error: 'Not found.' })
   return true

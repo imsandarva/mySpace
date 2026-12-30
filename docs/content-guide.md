@@ -21,7 +21,7 @@ Array order does not matter. `lib/post/order.js` sorts every list by `published`
 Optional `thumb` is usually the Substack cover URL from the post’s `og:image`, using the same `substackcdn.com/image/fetch/…,f_auto,q_auto:good,fl_progressive:steep/…` pattern as existing entries.
 Subtitles are tidied for display (sentence case, curly apostrophes, no trailing full stop) in `lib/writings.js`; the data stays as typed.
 
-**Homepage.** The front page is greeting, voice, portrait, then the story stack (`data/homeStory.js`). `#/writings` is a single newest-first feed (square thumb, title, long month date); ordering rules above still apply.
+**Homepage.** The front page is greeting, voice, portrait, then the story stack (`data/homeStory.js`). `#/writings` is a single newest-first feed (square thumb, title, long month date); ordering rules above still apply. From that list, a local piece opens in the same visit (`#/writing/<slug>`). The public address of the piece remains `/writing/<slug>/`.
 
 Pieces written in the editor are stored in `content/writing/<slug>/post.json`. The `published` field there is the date visitors see; optional `subtitle` appears under the title on the article page and on writings lists. Localhost shows it immediately. The live site shows it after Netlify’s build copies it into `site/dist`.
 

@@ -19,7 +19,7 @@ export default function App() {
   const View = pageFor(route)
   if (!View) return null
   /* A new id is a new piece. Remounting is what makes `+ Write` and each draft open cleanly. */
-  const page = <View key={route.name === 'write' ? route.params.id || 'new' : undefined} route={route} />
+  const page = <View key={route.name === 'write' ? route.params.id || 'new' : route.name === 'writing' ? route.params.slug : undefined} route={route} />
   const frame = bare.has(route.name) ? page : <Shell route={route}>{page}</Shell>
   return <Suspense fallback={null}>{frame}</Suspense>
 }

@@ -27,6 +27,7 @@ for (const post of posts) {
   await mkdir(dir, { recursive: true })
   if (await exists(path.join(from, 'images'))) await cp(path.join(from, 'images'), path.join(dir, 'images'), { recursive: true })
   if (post.og && await exists(path.join(from, post.og))) await cp(path.join(from, post.og), path.join(dir, post.og))
+  await cp(path.join(from, 'post.json'), path.join(dir, 'post.json'))
   await writeFile(path.join(dir, 'index.html'), renderArticle({ post, cssHref, edit: false, more: moreWriting(post, posts) }))
 }
 console.log(`Prerendered ${posts.length} ${posts.length === 1 ? 'piece' : 'pieces'}.`)

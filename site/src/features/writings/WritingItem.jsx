@@ -1,7 +1,7 @@
 import Arrow from '../../ui/Arrow'
 import Thumb from '../../ui/Thumb'
-import { pieceLink } from '../../lib/links'
 import { splitLast } from '../../lib/text'
+import PieceLink from './PieceLink'
 import WritingMeta from './WritingMeta'
 
 /* One writing as a typographic row. The title leads; the image, when there is one, is a small companion on the right.
@@ -10,13 +10,13 @@ export default function WritingItem({ writing, large = false }) {
   const [head, tail] = splitLast(writing.title)
 
   return (
-    <a className={`wr-item${large ? ' is-large' : ''}`} {...pieceLink(writing)} aria-label={`${writing.title}, ${writing.date}`}>
+    <PieceLink className={`wr-item${large ? ' is-large' : ''}`} writing={writing} aria-label={`${writing.title}, ${writing.date}`}>
       <span className="wr-item-copy">
         <WritingMeta writing={writing} short={large} />
         <span className={`wr-title ${large ? 't-title' : 't-title-s'}`}>{head}<span className="nw">{tail}<Arrow kind={writing.local ? 'right' : 'out'} /></span></span>
         {writing.blurb && <span className="t-small wr-blurb">{writing.blurb}</span>}
       </span>
       {writing.thumb && <Thumb src={writing.thumb} ratio="4 / 5" className="wr-item-img" />}
-    </a>
+    </PieceLink>
   )
 }

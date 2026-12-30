@@ -1,8 +1,15 @@
 import { useEffect } from 'react'
 import { useHoverEntryTone } from '../hooks/useHoverEntryTone'
+import { writings } from '../lib/writings'
 import { hasUnifiedChrome } from './chrome'
-import { routeTitle } from './routes'
+import { routeTitle, SITE } from './routes'
 import SiteHeader from './SiteHeader'
+
+const titleFor = (route) => {
+  if (route.name !== 'writing') return routeTitle(route)
+  const piece = writings.find((w) => w.local && w.slug === route.params.slug)
+  return piece ? `${piece.title} — ${SITE}` : `Writing — ${SITE}`
+}
 
 /* The frame every page lives in: skip link, header, content. */
 export default function Shell({ route, children }) {
@@ -10,10 +17,11 @@ export default function Shell({ route, children }) {
   const onReadings = route.name === 'readings'
   const onWritings = route.name === 'writings'
   const onWrite = route.name === 'write'
+  const onPiece = route.name === 'writing'
   const unified = hasUnifiedChrome(route)
   useHoverEntryTone(onReadings || onWritings)
 
-  useEffect(() => { document.title = routeTitle(route) }, [route.key])
+  useEffect(() => { document.title = titleFor(route) }, [route.key])
   useEffect(() => {
     const root = document.documentElement
     root.classList.toggle('is-unified', unified)
@@ -21,12 +29,12 @@ export default function Shell({ route, children }) {
     root.classList.toggle('is-route-readings', onReadings)
     root.classList.toggle('is-route-writings', onWritings)
     root.classList.toggle('is-route-write', onWrite)
-    document.body.classList.toggle('essay', onWrite)
+    document.body.classList.toggle('essay', onWrite || onPiece)
     return () => {
       root.classList.remove('is-unified', 'is-route-home', 'is-route-readings', 'is-route-writings', 'is-route-write')
       document.body.classList.remove('essay')
     }
-  }, [unified, onHome, onReadings, onWritings, onWrite])
+  }, [unified, onHome, onReadings, onWritings, onWrite, onPiece])
 
   return (
     <>
