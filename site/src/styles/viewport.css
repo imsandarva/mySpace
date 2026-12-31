@@ -1,0 +1,3 @@
+/* Floor matches LAYOUT_VIEWPORT_WIDTH in data/viewport.js — layout never compacts below desktop. */
+:root { --layout-viewport-width: 1280px; }
+html { min-width: var(--layout-viewport-width); }

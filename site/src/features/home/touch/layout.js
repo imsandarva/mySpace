@@ -1,4 +1,4 @@
-import { CURSOR_SIZE, NARROW, viewportDotScale } from './settings'
+import { CURSOR_SIZE, viewportDotScale } from './settings'
 import { PORTRAIT } from './portraitData'
 
 /* Stage box in canvas coordinates (the canvas is a fixed full-viewport overlay). */
@@ -14,15 +14,13 @@ function fitHands(hands, w, h) {
 }
 
 /* Where the portrait lives: the open right field on desktop; the whole screen on phones, where the stage is only a strip. */
-export const portraitField = (w) => (w.narrow ? { x: 0, y: 0, w: w.vw, h: w.vh } : w.dest)
+export const portraitField = (w) => w.dest
 
 export const inRect = (r, x, y) => x >= r.x && y >= r.y && x <= r.x + r.w && y <= r.y + r.h
 
 /* Recompute everything that depends on where the stage is — cheap enough to run on scroll. */
 export function layout(w) {
   const { hands } = w
-  w.narrow = window.matchMedia(NARROW).matches
-  w.coarse = window.matchMedia('(pointer: coarse)').matches
   const d = w.dest = readStage(w.stage, w.canvas)
   w.hs = fitHands(hands, d.w, d.h)
   w.dotScale = viewportDotScale(w.vw, w.vh)

@@ -5,8 +5,6 @@ A ported copy of the standalone `the-touch-journey.html` piece (without post-por
 ## Layout contract
 - One **full-viewport canvas** (`.home-touch-canvas`, fixed, click-through) — all dots travel across the whole page.
 - The **stage** (`aside.home-touch`, the open right field) is only the *destination*: hands and portrait are fitted into its rect (`layout.js`). It is re-measured on resize, stage resize and scroll.
-- **Phones (≤ 980px):** the stage is a short strip, so the portrait uses the whole screen instead. Once the fingertips touch, the canvas gets `.is-immersive` (paper backdrop). "again" replays the story.
-
 ## Modules (`features/home/touch/`)
 | File | Responsibility |
 | --- | --- |

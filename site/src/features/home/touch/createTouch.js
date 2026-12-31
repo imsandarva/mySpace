@@ -35,7 +35,7 @@ export async function createTouch(canvas, urls, { onRestore } = {}) {
   const still = reducedMotion()
   const w = {
     canvas, stage: null, gl, hands, hd, still, story: storyTimes(still), portrait: null, quad, started: false,
-    vw: 1, vh: 1, dpr: 1, dest: null, narrow: false, immersive: false,
+    vw: 1, vh: 1, dpr: 1, dest: null, immersive: false,
     ptr: { on: false, x: 0, y: 0, lx: 0, ly: 0, vx: 0, vy: 0 }, hand: { x: -1e4, y: -1e4, px: -1e4, py: -1e4 },
     dirty: true,
   }
@@ -58,7 +58,7 @@ export async function createTouch(canvas, urls, { onRestore } = {}) {
 
   /* Tell React only when the hint line or the full-screen mode actually changes. */
   const publish = () => {
-    w.immersive = w.narrow && w.journey !== null
+    w.immersive = false
     const next = { on: hintOn(w), immersive: w.immersive }
     canvas.classList.toggle('is-immersive', w.immersive)
     if (!ui || next.on !== ui.on || next.immersive !== ui.immersive) { ui = next; onUi?.(next) }

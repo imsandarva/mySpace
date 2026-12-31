@@ -1,4 +1,3 @@
-import { useMedia } from '../../../hooks/useMedia'
 import { currentBook, railBooks } from '../../../lib/books'
 import BookSlot from './BookSlot'
 import { compositions } from './compositions'
@@ -6,8 +5,7 @@ import { compositions } from './compositions'
 /* The homepage composition: a handful of real 3D books arranged by the plan for this width — not a row, not a grid.
    The current book is the focal point; it is marked by position and scale, with one quiet line, not a badge. */
 export default function Collection({ inert }) {
-  const narrow = useMedia('(max-width: 719px)')
-  const plan = narrow ? compositions.narrow : compositions.wide
+  const plan = compositions.wide
 
   return (
     <ul className="collection" style={{ '--stage-h': plan.stageH }} role="list" inert={inert ? '' : undefined} aria-label="Selected books">

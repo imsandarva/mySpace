@@ -1,4 +1,5 @@
 import { featurePhotoSitePath } from '../src/data/featurePhoto.js'
+import { VIEWPORT_META } from '../src/data/viewport.js'
 import { site } from '../src/data/site.js'
 import { formatDate } from '../src/lib/post/dates.js'
 import { excerpt } from '../src/lib/post/excerpt.js'
@@ -29,7 +30,7 @@ const shell = ({ title, description, cssHref, canonical, image, extra = '', body
 <html lang="en" class="is-unified">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="${VIEWPORT_META}" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <meta name="author" content="${esc(site.author)}" />

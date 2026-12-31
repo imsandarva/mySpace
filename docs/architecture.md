@@ -9,7 +9,7 @@ main.jsx ─ App.jsx                      composition only
   ui/         small shared components (Arrow, SectionHead, PageHead, Thumb)
   hooks/      generic hooks (useMedia, useNearViewport)
   lib/        pure helpers and derived data (books, writings, text, links, viewTransition)
-  data/       the content itself (books, writings, identity, home curation)
+  data/       the content itself (books, writings, identity, home curation, viewport)
   styles/     tokens → base → type → layout → chrome → feature stylesheets
 ```
 
