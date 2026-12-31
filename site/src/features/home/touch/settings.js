@@ -6,6 +6,10 @@ export const HAND_ZOOM = 90              // story dive: fly-through at the finge
 export const CURSOR_SIZE = 0.11
 export const CURSOR_FORCE = 300
 
+/* Extra artwork units kept clear around the portrait's own 1024×1536 frame — the dust of the shoulders and jacket — as [sideways, vertical].
+   The poster trims the sides a little: the shoulders may leave the screen edges, the face stays whole. */
+export const PORTRAIT_ROOM = { field: [330, 190], poster: [230, 190] }
+
 export const HAND_IW = 1692              // hands artwork width
 export const HAND_IH_FIT = 560           // original full-viewport vertical fit constant
 export const HAND_NARROW_VW = 1150       // portrait-layout: hs = vw / this

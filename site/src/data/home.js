@@ -14,6 +14,7 @@ export const home = {
   touchLabel: 'Two hands reaching toward each other, drawn in dots. When they touch, the point of contact opens into a portrait.',
   touchHints: {
     hands: 'move through them · press and hold to let them touch',
+    handsTouch: 'press and hold to let them touch',   // finger, not cursor: nothing to "move through"
     again: 'again',
   },
 }

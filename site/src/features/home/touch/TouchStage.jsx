@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { home } from '../../../data/home'
+import { useMedia } from '../../../hooks/useMedia'
 import { attachTouch, replayTouch } from './session'
 
 const IDLE = { on: false, immersive: false }
@@ -9,6 +10,7 @@ const IDLE = { on: false, immersive: false }
 export default function TouchStage() {
   const stageRef = useRef(null)
   const [ui, setUi] = useState(IDLE)
+  const finger = useMedia('(pointer: coarse)')
 
   useEffect(() => attachTouch(stageRef.current, setUi), [])
 
@@ -16,7 +18,7 @@ export default function TouchStage() {
   return (
     <aside ref={stageRef} className={`home-touch${mode}`} aria-label={home.touchLabel}>
       <div className={`home-touch-ui${ui.on ? ' is-on' : ''}${mode}`}>
-        <span>{home.touchHints.hands}</span>
+        <span>{finger ? home.touchHints.handsTouch : home.touchHints.hands}</span>
         <button type="button" onClick={() => { setUi(IDLE); replayTouch() }}>{home.touchHints.again}</button>
       </div>
     </aside>

@@ -81,6 +81,7 @@ export async function createTouch(canvas, urls, { onRestore } = {}) {
     if (!(w.dirty || pushed || !settled)) return   // a finished portrait costs nothing until something moves
     w.dirty = false
     gl.clear(gl.COLOR_BUFFER_BIT)
+    if (settled && (d.y + d.h < 0 || d.y > w.vh)) return   // the finished poster has scrolled out of sight: nothing to paint
     if (count) drawHands(gl, hg, w, count)
     if (w.journey !== null && w.portrait && (w.still || S.disc > 0.05)) drawPortrait(gl, w.portrait, w, S)
     gl.bindVertexArray(null)

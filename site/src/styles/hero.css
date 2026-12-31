@@ -5,6 +5,14 @@
   --home-line: 30px;
   --home-gap-1: var(--home-line);
   --home-gap-3: calc(var(--home-line) * 3);
+  /* Masthead type — tokens so a phone can re-set the scale without re-describing the roles (home-mobile.css). */
+  --home-h1-size: 50px;
+  --home-h1-lh: 60px;
+  --home-h1-ls: -2.1px;
+  --home-text-size: 20px;
+  --home-text-lh: 30px;
+  --home-text-ls: -0.7px;
+  --home-text-ink: #888888;
 }
 
 .is-unified.is-route-home .site-header { position: relative; background: var(--paper); backdrop-filter: none; -webkit-backdrop-filter: none; }
@@ -33,9 +41,9 @@
 .home-greeting {
   font-family: var(--font-essay-ui);
   font-weight: 700;
-  font-size: 50px;
-  line-height: 60px;
-  letter-spacing: -2.1px;
+  font-size: var(--home-h1-size);
+  line-height: var(--home-h1-lh);
+  letter-spacing: var(--home-h1-ls);
   color: #111111;
 }
 
@@ -44,10 +52,10 @@
   max-width: 32rem;
   font-family: var(--font-essay-ui);
   font-weight: 500;
-  font-size: 20px;
-  line-height: 30px;
-  letter-spacing: -0.7px;
-  color: #888888;
+  font-size: var(--home-text-size);
+  line-height: var(--home-text-lh);
+  letter-spacing: var(--home-text-ls);
+  color: var(--home-text-ink);
 }
 
 .home-voice-below { display: grid; gap: 0; margin-top: var(--home-gap-1); }
@@ -55,6 +63,9 @@
 .home-story { margin-top: var(--home-gap-1); }
 
 .home-story p { margin: 0; }
+
+/* A beat is one line of the story; on desktop it is exactly a line break, on phones it gets air (home-mobile.css). */
+.story-beat { display: block; }
 
 .home-story p.is-gap-line { margin-top: var(--home-gap-1); }
 
