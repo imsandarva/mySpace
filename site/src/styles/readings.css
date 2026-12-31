@@ -3,10 +3,9 @@
 
 .section-readings { background: var(--paper-deep); }
 
-/* Shared WebGL canvas: paints into slot boxes. Keep one stable z-index — iOS often ignores later z-index
-   changes on a composited WebGL canvas, which left the open book behind the paper scrim. Shelf hit targets
-   sit above the canvas; opening a book drops the archive under it so the 3D cover stays visible. */
-.gl-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 18; transform: translateZ(0); }
+/* Shared WebGL canvas: paints into slot boxes. On shelf it sits *under* `.slot` hit targets (z-index) so iOS taps reach the buttons; see `html.is-book-focus` while a book is open. */
+.gl-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+html.is-book-focus .gl-canvas { z-index: 18; }
 html:not(.is-route-readings) .gl-canvas { visibility: hidden; }
 .is-locked { overflow: hidden; }
 
@@ -98,10 +97,7 @@ html:not(.is-route-readings) .gl-canvas { visibility: hidden; }
 
 /* ---------- Slot: one book ---------- */
 
-.slot { position: relative; z-index: 19; list-style: none; }
-/* Archive stacking context so iOS taps hit the slots above the canvas; drop under the canvas while a book is open. */
-.rd-page .archive { position: relative; z-index: 19; }
-html.is-book-focus .rd-page .archive, html.is-book-focus .rd-page .slot { z-index: 12; }
+.slot { position: relative; z-index: 16; list-style: none; }
 .slot-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .slot-btn:focus-visible { outline-offset: 0; }
 

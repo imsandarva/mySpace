@@ -41,9 +41,7 @@ export default function BookSlot({ as: Tag = 'li', book, rest = restOf(book), ti
         className="slot-btn"
         aria-label={`${book.title}, ${book.author}${book.current ? '. Currently reading' : ''}. Open`}
         onClick={tap.onClick}
-        onPointerDown={tap.onPointerDown}
         onPointerUp={tap.onPointerUp}
-        onPointerCancel={tap.onPointerCancel}
         onPointerEnter={mouseOnly(true)}
         onPointerLeave={mouseOnly(false)}
         onFocus={(e) => { if (e.target.matches(':focus-visible')) setHover(true) }}
