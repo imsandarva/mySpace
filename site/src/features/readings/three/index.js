@@ -3,6 +3,7 @@ import { getEngine } from './engine'
 import { cloneBook, cloneBookNow, loadModel } from './model'
 import { peekSurfaces, surfacesFor, warmSurfaces } from './residency'
 import { BookRig, REST } from './rig'
+import { studioEnvironment } from './studio'
 
 /* Public face of the 3D layer — the only module the rest of the app imports (lazily, so the page never waits for three.js).
    `createBookRig` builds one posed book: model clone + painted surfaces + studio, ready to register with the engine.
@@ -36,7 +37,7 @@ export async function createBookRig({ book, tier = 'md', mode = 'rest', rest = R
   return finishRig(engine, { holder, parts }, surfaces, { book, mode, rest, fill })
 }
 
-/* Paint every archive cover ahead of the visit, two at a time. */
-export const warmCollection = (books) => loadModel().then(() => warmSurfaces(books, 'sm'))
+/* Paint every archive cover ahead of the visit, two at a time, and build the shared studio so the first readings frame does not wait on WebGL setup. */
+export const warmCollection = (books) => loadModel().then(() => { studioEnvironment(getEngine().renderer); return warmSurfaces(books, 'sm') })
 
 export { getEngine, REST }

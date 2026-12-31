@@ -12,10 +12,8 @@ let warm = Promise.resolve()
 const listeners = new Set()
 const set = (next) => { state = next; listeners.forEach((l) => l()) }
 
-/* Resolves once every archive cover is painted, so opening "All books" can show them in the first frame. */
-export const readingsReady = () => warm
-
-function start() {
+/* Starts the 3D layer if it is not already on its way. Safe to call from idle prefetch or a readings visit. */
+export function startBookEngine() {
   if (started || state.status !== 'loading') return
   started = true
   warm = import('../three')
@@ -23,7 +21,10 @@ function start() {
     .catch((err) => { if (!state.api) set({ status: 'unsupported', api: null }); else console.error(err) })
 }
 
-const subscribe = (cb) => { listeners.add(cb); start(); return () => listeners.delete(cb) }
+/* Starts the load if needed, then resolves once every archive cover is painted — so the first readings frame already has its books. */
+export const readingsReady = () => { startBookEngine(); return warm }
+
+const subscribe = (cb) => { listeners.add(cb); startBookEngine(); return () => listeners.delete(cb) }
 
 export const useBookEngine = () => useSyncExternalStore(subscribe, () => state)
 

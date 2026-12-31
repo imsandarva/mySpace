@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { bare, views } from './app/views'
 import Shell from './app/Shell'
+import { useReadingsPrefetch } from './app/useReadingsPrefetch'
 import { useRoute } from './app/useRoute'
 import { useViewport } from './app/useViewport'
 
@@ -18,6 +19,7 @@ const pageFor = (route) => {
 export default function App() {
   const route = useRoute()
   useViewport(route)
+  useReadingsPrefetch()
   const View = pageFor(route)
   if (!View) return null
   /* A new id is a new piece. Remounting is what makes `+ Write` and each draft open cleanly. */

@@ -20,7 +20,7 @@ export function useRoute() {
       const next = read()
       if (shouldSave(latest.current)) saved.current.set(latest.current.name, window.scrollY)
       latest.current = next
-      /* The archive waits until its covers are painted, so the new page arrives with its books — not an empty grid that then fills in. */
+      /* Start the archive warmup if idle prefetch has not, then wait so the new page arrives with its books. */
       transition(async () => {
         if (next.name === 'readings') await readingsReady()
         if (next.name === 'writing') await loadPiece(next.params.slug)

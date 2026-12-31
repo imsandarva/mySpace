@@ -14,7 +14,7 @@ features/readings/
   ReadingsPage.jsx      archive page: ArchiveGrid + fixed FocusLayer
   collection/           BookSlot (one 3D book), ArchiveGrid, ArchiveCurrentlyMark (grid-only currently badge); compositions.js / Collection.jsx are unused by the homepage
   focus/                focusStore, FocusLayer, FocusSheet, FocusBack, FocusScrim, FocusDetails, FocusTools, useRotate, useRotateHint, rotateHint, flip
-  view/                 engineStore (lazy load), BookView (puts a book into a DOM box), rigHost (one rig, aimed at the shelf or the open stage)
+  view/                 engineStore (lazy load), prefetchReadings (idle + intent warmup), BookView (puts a book into a DOM box), rigHost (one rig, aimed at the shelf or the open stage)
   three/                the 3D layer: engine, clip, residency, rig, poseScript, model, studio, covers, materials, tones, capability, index
   book/                 BookFlat — the flat cover shown only on devices without WebGL
 ```
@@ -26,7 +26,7 @@ features/readings/
    Views paint in mount order, then any view marked `front` (the open book) paints last. The first book on the shelf is mounted first, so without that the books after it drew over the part of it that overlapped the grid — its lower half — until they finished fading. Opening any later book mostly covered books that were already underneath it, which is why only the first one showed the hole.
 2. **Render on demand.** The engine draws only while something is moving (a pose settling, a drag, a flight, a scroll) and only paints views that are actually visible. Poses still settle while off-screen, so a book is already opaque when it enters. Idle page = zero frames.
    The DOM node a book is drawn into must already be assigned before `BookView`'s layout effect reads it. React runs that effect before it assigns a **parent** ref, and only dev Strict Mode runs the effect a second time — so the open stage is the previous sibling of `BookView` (the same order as a shelf slot), never its parent. A production build otherwise opens onto an empty stage on every device.
-3. **Keep what you've built.** The homepage shelf (`persist`) creates its books as soon as the 3D layer is ready and does not tear them down when they leave the rail or the viewport. Archive books (`useShelfPresence`) latch the first time they come near and stay built for the rest of the page, so scrolling back does not reconstruct them. `view/engineStore.js` imports the 3D layer on first use, only if WebGL2 exists (and the visitor hasn't asked to save data). Each slot's box reserves space from the first paint. Only when WebGL is unavailable is a flat cover shown — instead of, never alongside, the 3D book.
+3. **Keep what you've built.** The homepage shelf (`persist`) creates its books as soon as the 3D layer is ready and does not tear them down when they leave the rail or the viewport. Archive books (`useShelfPresence`) latch the first time they come near and stay built for the rest of the page, so scrolling back does not reconstruct them. `view/engineStore.js` imports the 3D layer only if WebGL2 exists (and the visitor hasn't asked to save data). `view/prefetchReadings.js` starts that load after the first page is idle, and immediately if `#/readings` is already open or a readings link is hovered, focused, or pressed. Each slot's box reserves space from the first paint. Only when WebGL is unavailable is a flat cover shown — instead of, never alongside, the 3D book.
 4. **Slots are real buttons** (`collection/BookSlot.jsx`): keyboard focus, screen-reader names and the focus ring come from the DOM. Hover or keyboard focus lifts the 3D book; click opens it.
 5. **Leave the route, leave the canvas.** `useReadingsScope` (on `ReadingsPage` and any home preview) calls `engine.purge()` on unmount, clears `rigHost`, and releases focus — the canvas is hidden off `#/readings` so books cannot sit on other pages.
 
@@ -66,7 +66,7 @@ Fading a book raises a **veil in the page's own colour** instead of making mater
 
 - `three` is its own lazy chunk (~157 KB gzipped); the initial bundle is unaffected. The model is 11 KB.
 - One WebGL context, one canvas, DPR capped at 2, render-on-demand. Off-screen books are not painted; they are not destroyed.
-- Homepage shelf books stay mounted. The archive (`persist`) keeps every book mounted too. `three/residency.js` paints those covers ahead of time (`warmCollection`); opening **All books** waits for that cache, then draws the grid before the view-transition snapshot, so the collection does not pop in afterwards.
+- Homepage shelf books stay mounted. The archive (`persist`) keeps every book mounted too. `three/residency.js` paints those covers ahead of the visit (`warmCollection`), including the shared WebGL studio. Opening **readings** waits for that cache only when it is not already warm, then draws the grid before the view-transition snapshot, so the collection does not pop in afterwards.
 - Textures are tiered. A rig's GPU resources go away when its slot unmounts; the painted covers stay cached.
 
 ## Accessibility
