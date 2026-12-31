@@ -1,0 +1,117 @@
+/* Article reading on phones — fluid column, scaled headline, prose rhythm, touch-friendly end.
+   Layout overrides only at ≤899px; desktop spec stays in article.css. */
+
+@media (max-width: 899px) {
+  .is-unified.is-route-writing {
+    --pad: clamp(1.125rem, 4.2vw, 1.5rem);
+    --art-measure: 40rem;
+    --chrome-nav-size: clamp(0.9375rem, 4.4vw, 1.125rem);
+    --chrome-nav-inset-start: 0px;
+    --chrome-nav-pad-top: 1.25rem;
+    --chrome-nav-pad-bottom: clamp(1.35rem, 5.5vw, 2rem);
+  }
+
+  .is-route-writing .site-rail { column-gap: clamp(0.75rem, 3.6vw, 1.25rem); }
+  .is-route-writing .site-rail-link.home-link { padding-block: 0.65rem; margin-block: -0.65rem; }
+
+  html.is-unified:has(body.essay).is-route-writing .site-header {
+    padding-bottom: clamp(1.5rem, 5.5vw, 2.35rem);
+  }
+
+  html.is-route-writing body.essay .piece {
+    gap: clamp(2rem, 5.5vw, 2.85rem);
+    padding-block: clamp(2.85rem, 12vw, 4.5rem) calc(3rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  html.is-route-writing .piece-stack {
+    width: min(100% - 2 * var(--pad), var(--art-measure));
+    gap: clamp(1.35rem, 4.2vw, 1.85rem);
+    padding-inline: 0;
+  }
+
+  html.is-route-writing .piece-head {
+    gap: clamp(0.85rem, 2.8vw, 1.15rem);
+    padding-inline: 0.05rem;
+  }
+
+  html.is-route-writing .article-title,
+  html.is-route-writing .piece-title {
+    font-size: clamp(2.125rem, 9.5vw, 2.875rem);
+    line-height: 1.08;
+    letter-spacing: -0.036em;
+  }
+
+  html.is-route-writing .piece-head:has(.piece-dek) .piece-title {
+    margin-bottom: clamp(0.5rem, 1.8vw, 0.75rem);
+  }
+
+  html.is-route-writing .piece-head .piece-dek {
+    font-size: clamp(1.0625rem, 4.2vw, 1.1875rem);
+    line-height: 1.45;
+    margin-bottom: clamp(0.85rem, 2.5vw, 1.1rem);
+  }
+
+  html.is-route-writing .piece-hero img {
+    max-height: min(21.5rem, 56svh);
+    border-radius: clamp(8px, 2.4vw, 10px);
+  }
+
+  html.is-route-writing .article-body,
+  html.is-route-writing .prose.post-content {
+    font-size: clamp(1.0625rem, 4.1vw, 1.125rem);
+    line-height: 1.68;
+  }
+
+  html.is-route-writing .article-body em,
+  html.is-route-writing .article-body strong,
+  html.is-route-writing .prose.post-content em,
+  html.is-route-writing .prose.post-content strong {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  html.is-route-writing .prose h2,
+  html.is-route-writing .prose h3 {
+    font-size: clamp(1.125rem, 4.5vw, 1.25rem);
+    margin-top: 1.55em;
+  }
+
+  html.is-route-writing .prose blockquote {
+    margin-block: 1.35em;
+    padding-left: clamp(0.75rem, 3vw, 1rem);
+  }
+
+  html.is-route-writing .prose .fig,
+  html.is-route-writing .prose > p:has(> img:only-child) {
+    margin-top: 1.65rem;
+  }
+
+  html.is-route-writing .piece-end {
+    margin-top: clamp(1.15rem, 3.5vw, 1.65rem);
+    padding-top: 1.5rem;
+  }
+
+  html.is-route-writing .more-list a {
+    padding-block: 0.95rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.is-route-writing .end-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    margin-top: 1.15rem;
+  }
+
+  html.is-route-writing .end-all,
+  html.is-route-writing .end-share {
+    justify-content: flex-start;
+    min-height: 2.75rem;
+    padding-block: 0.7rem;
+  }
+
+  html.is-route-writing .end-share {
+    min-width: 0;
+    text-align: start;
+  }
+}

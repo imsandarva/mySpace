@@ -2,7 +2,7 @@
 
 Colour, space and motion live in `site/src/styles/tokens.css`; every typographic value lives in `type-tokens.css`. Light mode only.
 
-**Viewport:** home and the writings archive are fluid on phones; other routes use the 1280px canvas until they get mobile layouts — see [viewport.md](viewport.md).
+**Viewport:** home, the writings archive, and in-app article reading (`#/writing/…`) are fluid on phones; other routes use the 1280px canvas until they get mobile layouts — see [viewport.md](viewport.md).
 
 ## Colour
 
@@ -20,7 +20,7 @@ The 3D layer reads them from there (`three/tones.js`), as does the flat fallback
 
 ## Article pages (`body.essay`)
 
-Static reading pages share the **unified chrome** (`html.is-unified`): lowercase site rail, white field, no footer colophon. Layout matches [farza.com](https://farza.com) posts — centered **600px** stack (`--art-measure` in `article.css`), title, optional subtitle, date, hero banner, Inter body.
+Static reading pages share the **unified chrome** (`html.is-unified`): lowercase site rail, white field, no footer colophon. Layout matches [farza.com](https://farza.com) posts — centered **600px** stack (`--art-measure` in `article.css`), title, optional subtitle, date, hero banner, Inter body. On phones (`is-route-writing`, `article-mobile.css`), the route is fluid (`width=device-width`): headline and body scale to the viewport, hero height is capped for small screens, and the ending row stacks for comfortable taps — desktop pixels in `article.css` are unchanged.
 
 | Role | Spec |
 | --- | --- |

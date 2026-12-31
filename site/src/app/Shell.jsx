@@ -29,9 +29,10 @@ export default function Shell({ route, children }) {
     root.classList.toggle('is-route-readings', onReadings)
     root.classList.toggle('is-route-writings', onWritings)
     root.classList.toggle('is-route-write', onWrite)
+    root.classList.toggle('is-route-writing', onPiece)
     document.body.classList.toggle('essay', onWrite || onPiece)
     return () => {
-      root.classList.remove('is-unified', 'is-route-home', 'is-route-readings', 'is-route-writings', 'is-route-write')
+      root.classList.remove('is-unified', 'is-route-home', 'is-route-readings', 'is-route-writings', 'is-route-write', 'is-route-writing')
       document.body.classList.remove('essay')
     }
   }, [unified, onHome, onReadings, onWritings, onWrite, onPiece])
