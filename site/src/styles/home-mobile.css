@@ -5,26 +5,20 @@
 
 @media (max-width: 899px) {
   .is-unified.is-route-home {
-    /* Nav: one quiet line that always fits, aligned to the same left edge as the name. */
+    --pad: clamp(1.125rem, 4.2vw, 1.5rem);
     --chrome-nav-size: clamp(0.9375rem, 4.4vw, 1.125rem);
     --chrome-nav-inset-start: 0px;
     --chrome-nav-pad-top: 1.25rem;
     --chrome-nav-pad-bottom: 0.5rem;
-
-    /* Rhythm and type: larger, darker, looser than the desktop spec so it reads in daylight at arm's length. */
-    --home-line: 28px;
-    --home-gap-3: calc(var(--home-line) * 2.25);
     --home-portrait-w: 100%;
-    --home-h1-size: clamp(1.875rem, 10vw, 3rem);
-    --home-h1-lh: 1.08;
-    --home-h1-ls: -0.045em;
-    --home-text-size: 1.125rem;
-    --home-text-lh: 1.55;
-    --home-text-ls: -0.03em;
-    --home-text-ink: #626262;
-
-    /* The poster: whatever the screen leaves after the nav and ~a name + three lines of promise. */
     --poster-h: clamp(22rem, calc(100svh - 14.5rem), 42rem);
+  }
+
+  /* Unified chrome pins content to the left on desktop; phones center the column with equal side inset. */
+  .is-route-home .wrap,
+  .is-route-home .site-header .wrap {
+    margin-inline: auto;
+    width: min(100% - 2 * var(--pad), var(--chrome-measure));
   }
 
   .is-route-home .site-rail { column-gap: clamp(0.75rem, 3.6vw, 1.25rem); }
@@ -36,9 +30,9 @@
   .home-hero .home-touch {
     position: relative;
     inset: auto;
-    width: 100vw;
+    width: calc(100% + 2 * var(--pad));
     height: var(--poster-h);
-    margin: 0 0 0 calc(-1 * var(--pad));
+    margin-inline: calc(-1 * var(--pad));
   }
 
   .home-hero { padding-block: 0 calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
@@ -47,7 +41,7 @@
 
   /* The photograph is the second portrait: it arrives once you start reading, as a quiet 4:5 plate. */
   .home-portrait { margin-top: 2rem; }
-  .home-portrait img { aspect-ratio: 4 / 5; border-radius: 6px; }
+  .home-portrait img { aspect-ratio: 4 / 5; }
 
   /* Chapters of the story breathe apart; desktop keeps them as plain line breaks. */
   .story-beat + .story-beat { margin-top: 0.8em; }
