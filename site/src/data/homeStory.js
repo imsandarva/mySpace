@@ -6,7 +6,7 @@ const TURA = 'https://apps.apple.com/us/app/tura-travel-friends-nearby/id6757626
 const byId = (id) => contact.secondary.find((l) => l.id === id).href
 
 export const homeStory = [
-  { segments: ["i haven't acheived any some kind of big or notable achievements yet. "] },
+  { segments: ["i'm currently 22 y/o, and haven't acheived any kind of big or notable achievements yet. "] },
   { segments: ['but still, this is how my short story goes: '] },
   {
     gap: 'line',
@@ -20,7 +20,7 @@ export const homeStory = [
       { br: true },
       'i used to have lot of ideas about apps,websites,softwares that i felt i can make a big business out of, but i didn\'t knew programming much. so, right after highschool, in early 2022, i started to seriously learn programming. ChatGPT wasn\'t released yet, so it was Pre-AI era, and it was hard. ',
       { br: true },
-      'at first i was making my own projects ofcourse, while seeking for paid-internship so that i could learn-and-earn at the same time, but ofcourse that didn\'t happened. ',
+      'at first i was making my own projects, while seeking for paid-internship so that i could learn-and-earn at the same time, but ofcourse that didn\'t happened. ',
       'So i got into freelancing. At first it was super hard, but thankfully after a while found some clients.',
     ],
   },
@@ -52,7 +52,7 @@ export const homeStory = [
       { link: contact.email, href: `mailto:${contact.email}` },
     ],
   },
-  { segments: ['here are few of mine social links:'] },
+  { segments: ['here are my social links:'] },
   {
     segments: [
       { link: 'instagram', href: byId('instagram'), external: true },
