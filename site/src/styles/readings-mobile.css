@@ -32,10 +32,7 @@
     gap: clamp(1.65rem, 5vw, 2.2rem) clamp(0.75rem, 3.2vw, 1rem);
   }
 
-  .is-unified.is-route-readings .slot-btn {
-    border-radius: clamp(7px, 2vw, 8px);
-    -webkit-tap-highlight-color: transparent;
-  }
+  .is-unified.is-route-readings .slot-btn { border-radius: clamp(7px, 2vw, 8px); }
 
   .is-unified.is-route-readings .slot-btn:active { opacity: 0.88; }
 

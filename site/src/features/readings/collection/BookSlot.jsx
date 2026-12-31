@@ -6,6 +6,7 @@ import { focusStore, useFocus } from '../focus/focusStore'
 import { useBookEngine } from '../view/engineStore'
 import BookView from '../view/BookView'
 import ArchiveCurrentlyMark from './ArchiveCurrentlyMark'
+import { useSlotTap } from './useSlotTap'
 
 /* Resting pose when a layout doesn't prescribe one: the book's own turn, a slight look down at its top edge. */
 export const restOf = (book) => ({ yaw: (book.shape.ry * Math.PI) / 180, pitch: 0.17 })
@@ -29,6 +30,7 @@ export default function BookSlot({ as: Tag = 'li', book, rest = restOf(book), ti
   const fill = slotFill(book)
 
   const pick = () => focusStore.open(book.slug, btnRef.current, rest)
+  const tap = useSlotTap(pick)
   const mouseOnly = (on) => (e) => e.pointerType === 'mouse' && setHover(on)
 
   return (
@@ -38,7 +40,8 @@ export default function BookSlot({ as: Tag = 'li', book, rest = restOf(book), ti
         type="button"
         className="slot-btn"
         aria-label={`${book.title}, ${book.author}${book.current ? '. Currently reading' : ''}. Open`}
-        onClick={pick}
+        onClick={tap.onClick}
+        onPointerUp={tap.onPointerUp}
         onPointerEnter={mouseOnly(true)}
         onPointerLeave={mouseOnly(false)}
         onFocus={(e) => { if (e.target.matches(':focus-visible')) setHover(true) }}

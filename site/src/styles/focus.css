@@ -1,7 +1,7 @@
 /* The focused book — a state of the page it was opened from. The book flies in (FLIP), the words arrive beside it, and the
    visitor can turn it freely. Homepage: inline inside the Readings section. Archive: fills the viewport under the header. */
 
-/* Scrim: paper field between shelf and focus UI (canvas books sit at z-index 15). */
+/* Scrim: paper field between shelf and focus UI (shelf canvas z-index 10; open view raises canvas to 18). */
 .fl-scrim { position: fixed; inset: var(--header-h) 0 0 0; z-index: 14; background: var(--paper); pointer-events: none; opacity: 0; animation: fl-scrim-in 420ms var(--ease) forwards; }
 /* Full-bleed under site chrome (header stays above at z-index 22); avoids a header-h gap where scrolled shelf type can show through. */
 .is-unified .fl-scrim, .is-unified .fl.is-fixed { inset: 0; }

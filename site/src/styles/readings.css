@@ -3,8 +3,9 @@
 
 .section-readings { background: var(--paper-deep); }
 
-/* The one shared WebGL canvas: above page content, below the header, never in the way of the pointer. */
-.gl-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+/* Shared WebGL canvas: paints into slot boxes. On shelf it sits *under* `.slot` hit targets (z-index) so iOS taps reach the buttons; see `html.is-book-focus` while a book is open. */
+.gl-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+html.is-book-focus .gl-canvas { z-index: 18; }
 html:not(.is-route-readings) .gl-canvas { visibility: hidden; }
 .is-locked { overflow: hidden; }
 
@@ -96,8 +97,8 @@ html:not(.is-route-readings) .gl-canvas { visibility: hidden; }
 
 /* ---------- Slot: one book ---------- */
 
-.slot { list-style: none; }
-.slot-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
+.slot { position: relative; z-index: 16; list-style: none; }
+.slot-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .slot-btn:focus-visible { outline-offset: 0; }
 
 /* The slot's box reserves the book's space from the first paint (so nothing shifts) and is the rectangle the 3D book is drawn into.

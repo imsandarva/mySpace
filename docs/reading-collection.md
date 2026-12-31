@@ -12,7 +12,7 @@ features/readings/
   CurrentBook.jsx       featured 3D book, Currently ring, title, author
   AllTile.jsx           last rail stop — link to the archive
   ReadingsPage.jsx      archive page: ArchiveGrid + fixed FocusLayer
-  collection/           BookSlot (one 3D book), ArchiveGrid, ArchiveCurrentlyMark (grid-only currently badge); compositions.js / Collection.jsx are unused by the homepage
+  collection/           BookSlot, useSlotTap, ArchiveGrid, ArchiveCurrentlyMark (grid-only currently badge); compositions.js / Collection.jsx are unused by the homepage
   focus/                focusStore, FocusLayer, FocusSheet, FocusBack, FocusScrim, FocusDetails, FocusTools, useRotate, useRotateHint, rotateHint, flip
   view/                 engineStore (lazy load), prefetchReadings (idle + intent warmup), BookView (puts a book into a DOM box), rigHost (one rig, aimed at the shelf or the open stage)
   three/                the 3D layer: engine, clip, residency, rig, poseScript, model, studio, covers, materials, tones, capability, index
@@ -21,13 +21,13 @@ features/readings/
 
 ## How it fits together
 
-1. **One shared canvas** (`three/engine.js`). A single fixed, pointer-transparent `<canvas class="gl-canvas">` sits above page content and below the header.
+1. **One shared canvas** (`three/engine.js`). A single fixed, pointer-transparent `<canvas class="gl-canvas">` paints into slot boxes. On the shelf the canvas sits **below** each `.slot` button in z-order (`z-index: 10` vs `16`) so real iOS taps reach the DOM — desktop emulation hid this — while `html.is-book-focus` raises the canvas (`z-index: 18`) so the open book still paints above the focus chrome.
    Each book is a *view*: a DOM element plus a scene. The canvas is not in document flow, so CSS `overflow` does not clip it — `three/clip.js` scissors each draw to the intersection of the slot, its overflow ancestors (the shelf rail), and the viewport. The viewport stays the full slot, so a book sliding out of the rail is cut, not squashed, and never paints over the featured title. Scroll is listened for in the capture phase, because a rail's scroll does not bubble to the window.
    Views paint in mount order, then any view marked `front` (the open book) paints last. The first book on the shelf is mounted first, so without that the books after it drew over the part of it that overlapped the grid — its lower half — until they finished fading. Opening any later book mostly covered books that were already underneath it, which is why only the first one showed the hole.
 2. **Render on demand.** The engine draws only while something is moving (a pose settling, a drag, a flight, a scroll) and only paints views that are actually visible. Poses still settle while off-screen, so a book is already opaque when it enters. Idle page = zero frames.
    The DOM node a book is drawn into must already be assigned before `BookView`'s layout effect reads it. React runs that effect before it assigns a **parent** ref, and only dev Strict Mode runs the effect a second time — so the open stage is the previous sibling of `BookView` (the same order as a shelf slot), never its parent. A production build otherwise opens onto an empty stage on every device.
 3. **Keep what you've built.** The homepage shelf (`persist`) creates its books as soon as the 3D layer is ready and does not tear them down when they leave the rail or the viewport. Archive books (`useShelfPresence`) latch the first time they come near and stay built for the rest of the page, so scrolling back does not reconstruct them. `view/engineStore.js` imports the 3D layer only if WebGL2 exists (and the visitor hasn't asked to save data). `view/prefetchReadings.js` starts that load after the first page is idle, and immediately if `#/readings` is already open or a readings link is hovered, focused, or pressed. Each slot's box reserves space from the first paint. Only when WebGL is unavailable is a flat cover shown — instead of, never alongside, the 3D book.
-4. **Slots are real buttons** (`collection/BookSlot.jsx`): keyboard focus, screen-reader names and the focus ring come from the DOM. Hover or keyboard focus lifts the 3D book; click opens it.
+4. **Slots are real buttons** (`collection/BookSlot.jsx` + `useSlotTap.js`): keyboard focus, screen-reader names and the focus ring come from the DOM. Hover or keyboard focus lifts the 3D book; mouse `click` and touch `pointerup` open it (iOS often never synthesizes `click` through the canvas overlay).
 5. **Leave the route, leave the canvas.** `useReadingsScope` (on `ReadingsPage` and any home preview) calls `engine.purge()` on unmount, clears `rigHost`, and releases focus — the canvas is hidden off `#/readings` so books cannot sit on other pages.
 
 ## The model contract (`hardcover.glb`)
