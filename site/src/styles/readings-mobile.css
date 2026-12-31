@@ -1,0 +1,101 @@
+/* Readings archive on phones — fluid shelf, scaled Inter headline, two-column grid, touch-friendly slots.
+   Layout overrides only at ≤899px; desktop spec stays in readings-page.css. */
+
+@media (max-width: 899px) {
+  .is-unified.is-route-readings {
+    --pad: clamp(1.125rem, 4.2vw, 1.5rem);
+    --rd-measure: 100%;
+    --chrome-nav-size: clamp(0.9375rem, 4.4vw, 1.125rem);
+    --chrome-nav-inset-start: 0px;
+    --chrome-nav-pad-top: 1.25rem;
+    --chrome-nav-pad-bottom: clamp(1rem, 4vw, 1.35rem);
+  }
+
+  .is-route-readings .site-rail { column-gap: clamp(0.75rem, 3.6vw, 1.25rem); }
+  .is-route-readings .site-rail-link.home-link { padding-block: 0.65rem; margin-block: -0.65rem; }
+
+  .is-unified.is-route-readings .rd-page {
+    width: min(100% - 2 * var(--pad), var(--rd-measure));
+    padding-block: clamp(1.15rem, 4.5vw, 1.75rem) calc(3.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .is-unified.is-route-readings .rd-page-head { margin-bottom: clamp(1.85rem, 5.5vw, 2.5rem); }
+
+  .is-unified.is-route-readings .rd-page-title {
+    font-size: clamp(2.375rem, 11.5vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.042em;
+  }
+
+  .is-unified.is-route-readings .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.65rem, 5vw, 2.2rem) clamp(0.75rem, 3.2vw, 1rem);
+  }
+
+  .is-unified.is-route-readings .slot-btn {
+    border-radius: clamp(7px, 2vw, 8px);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .is-unified.is-route-readings .slot-btn:active { opacity: 0.88; }
+
+  .is-unified.is-route-readings .bk-meta {
+    margin-top: 0.62rem;
+    padding-inline: 0.05rem;
+    gap: 0.12rem;
+  }
+
+  .is-unified.is-route-readings .bk-title {
+    font-size: clamp(1.0625rem, 4.5vw, 1.3125rem);
+    line-height: 1.34;
+    letter-spacing: -0.028em;
+  }
+
+  .is-unified.is-route-readings .bk-author {
+    font-size: clamp(0.9375rem, 3.8vw, 1rem);
+    line-height: 1.45;
+  }
+
+  .is-unified.is-route-readings .slot-box .bk-currently {
+    margin-top: -0.75rem;
+    transform: rotate(-1.35deg) scale(0.82);
+  }
+
+  /* Open book — stack copy under cover; scale essay-ui roles to the viewport. */
+  .is-unified.is-route-readings .is-fixed .fl-inner {
+    padding-top: calc(var(--chrome-nav-clear-h) + 0.2rem);
+    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .is-unified.is-route-readings .fl-grid { gap: clamp(1rem, 4vw, 1.35rem); }
+
+  .is-unified.is-route-readings .fl-stage { height: min(22rem, 46svh); }
+
+  .is-unified.is-route-readings .fl-copy {
+    gap: 0.65rem;
+    max-width: none;
+    width: 100%;
+  }
+
+  .is-unified.is-route-readings .fl-copy .t-detail {
+    font-size: clamp(2rem, 9.2vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.036em;
+  }
+
+  .is-unified.is-route-readings .detail-sub {
+    font-size: clamp(1.125rem, 4.8vw, 1.3125rem);
+    line-height: 1.34;
+    letter-spacing: -0.028em;
+  }
+
+  .is-unified.is-route-readings .detail-author {
+    font-size: clamp(0.9375rem, 3.8vw, 1rem);
+    line-height: 1.45;
+  }
+
+  .is-unified.is-route-readings .fl-back {
+    margin-left: -0.55rem;
+    margin-bottom: 0.85rem;
+  }
+}

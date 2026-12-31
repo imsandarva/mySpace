@@ -9,12 +9,13 @@ Most routes still use a **1280px desktop canvas** on every device (`LAYOUT_VIEWP
 | `home` | `html.is-route-home` | `styles/home-mobile.css` |
 | `writings` | `html.is-route-writings` | `styles/writings-mobile.css` |
 | `writing` | `html.is-route-writing` | `styles/article-mobile.css` |
+| `readings` | `html.is-route-readings` | `styles/readings-mobile.css` |
 
 `App.jsx` runs `useViewport(route)` so the `<meta name="viewport">` tag switches when you navigate. `html[data-viewport="canvas"]` keeps `min-width: 1280px` (`viewport.css`); fluid routes set `data-viewport="fluid"`.
 
 ## Canvas routes (desktop layout on phones)
 
-Readings, the write desk (`#/write/…`), and static `/writing/<slug>/` HTML still use the canvas. Visitors pinch-zoom to read them until those routes get fluid layouts.
+The write desk (`#/write/…`) and static `/writing/<slug>/` HTML still use the canvas. Visitors pinch-zoom to read them until those routes get fluid layouts.
 
 ## Adding a fluid page
 

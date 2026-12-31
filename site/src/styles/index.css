@@ -21,6 +21,7 @@
 @import './readings.css';
 @import './flat-cover.css';
 @import './readings-page.css';
+@import './readings-mobile.css';
 @import './webgl-nudge.css';
 @import './focus.css';
 @import './motion.css';
