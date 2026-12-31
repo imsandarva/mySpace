@@ -1,10 +1,10 @@
-/* Article reading on phones — fluid column, scaled headline, prose rhythm, touch-friendly end.
-   Layout overrides only at ≤899px; desktop spec stays in article.css. */
+/* Article reading on phones — fluid column width and touch targets only; body type matches article.css (18px / 36px lh).
+   Layout overrides only at ≤899px. */
 
 @media (max-width: 899px) {
   .is-unified.is-route-writing {
     --pad: clamp(1.125rem, 4.2vw, 1.5rem);
-    --art-measure: 40rem;
+    --art-measure: 37.5rem;
     --chrome-nav-size: clamp(0.9375rem, 4.4vw, 1.125rem);
     --chrome-nav-inset-start: 0px;
     --chrome-nav-pad-top: 1.25rem;
@@ -18,9 +18,11 @@
     padding-bottom: clamp(1.5rem, 5.5vw, 2.35rem);
   }
 
+  /* Same top rhythm as desktop essay — avoid extra 12vw padding that made the column feel cramped below the fold. */
   html.is-route-writing body.essay .piece {
-    gap: clamp(2rem, 5.5vw, 2.85rem);
-    padding-block: clamp(2.85rem, 12vw, 4.5rem) calc(3rem + env(safe-area-inset-bottom, 0px));
+    gap: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+    padding-top: clamp(0.55rem, 0.35rem + 0.55vw, 1rem);
+    padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
   }
 
   html.is-route-writing .piece-stack {
@@ -54,36 +56,6 @@
   html.is-route-writing .piece-hero img {
     max-height: min(21.5rem, 56svh);
     border-radius: clamp(8px, 2.4vw, 10px);
-  }
-
-  html.is-route-writing .article-body,
-  html.is-route-writing .prose.post-content {
-    font-size: clamp(1.0625rem, 4.1vw, 1.125rem);
-    line-height: 1.68;
-  }
-
-  html.is-route-writing .article-body em,
-  html.is-route-writing .article-body strong,
-  html.is-route-writing .prose.post-content em,
-  html.is-route-writing .prose.post-content strong {
-    font-size: inherit;
-    line-height: inherit;
-  }
-
-  html.is-route-writing .prose h2,
-  html.is-route-writing .prose h3 {
-    font-size: clamp(1.125rem, 4.5vw, 1.25rem);
-    margin-top: 1.55em;
-  }
-
-  html.is-route-writing .prose blockquote {
-    margin-block: 1.35em;
-    padding-left: clamp(0.75rem, 3vw, 1rem);
-  }
-
-  html.is-route-writing .prose .fig,
-  html.is-route-writing .prose > p:has(> img:only-child) {
-    margin-top: 1.65rem;
   }
 
   html.is-route-writing .piece-end {

@@ -20,7 +20,7 @@ The 3D layer reads them from there (`three/tones.js`), as does the flat fallback
 
 ## Article pages (`body.essay`)
 
-Static reading pages share the **unified chrome** (`html.is-unified`): lowercase site rail, white field, no footer colophon. Layout matches [farza.com](https://farza.com) posts — centered **600px** stack (`--art-measure` in `article.css`), title, optional subtitle, date, hero banner, Inter body. On phones (`is-route-writing`, `article-mobile.css`), the route is fluid (`width=device-width`): headline and body scale to the viewport, hero height is capped for small screens, and the ending row stacks for comfortable taps — desktop pixels in `article.css` are unchanged.
+Static reading pages share the **unified chrome** (`html.is-unified`): lowercase site rail, white field, no footer colophon. Layout matches [farza.com](https://farza.com) posts — centered **600px** stack (`--art-measure` in `article.css`), title, optional subtitle, date, hero banner, Inter body. On phones (`is-route-writing`, `article-mobile.css`), the route is fluid (`width=device-width`): the headline scales, but **body prose keeps the desktop Inter 18px / 36px lh spec** from `article.css`; only column width, hero cap, nav spacing, and touch targets change — desktop pixels for the reading column are unchanged.
 
 | Role | Spec |
 | --- | --- |
