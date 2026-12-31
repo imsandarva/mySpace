@@ -3,8 +3,9 @@
 A ported copy of the standalone `the-touch-journey.html` piece (without post-portrait zoom/pan). Dots drift in from the whole page, form the two reaching hands (Creation of Adam), and when the fingertips touch the view falls into the point of contact, where a single dot opens like a sunflower into a stippled portrait that then turns to colour.
 
 ## Layout contract
-- One **full-viewport canvas** (`.home-touch-canvas`, fixed, click-through) — all dots travel across the whole page.
-- The **stage** (`aside.home-touch`, the open right field) is only the *destination*: hands and portrait are fitted into its rect (`layout.js`). It is re-measured on resize, stage resize and scroll.
+- One **full-viewport canvas** (`.home-touch-canvas`, fixed, click-through) — all dots travel across the whole page, including behind the nav band. While that overlay is active, `html.is-touch-overlay` makes the site header transparent and raises the nav above the canvas so links stay tappable. The **stage** (`aside.home-touch`) is the *destination*: the open right field on desktop, the poster above the name on phones.
+- The stage is re-measured on resize, stage resize, and — while the canvas is still an overlay — every frame on phones, so the formed artwork stays in the poster as the page moves.
+- **Phones, after the journey settles:** the same canvas is parented into `.home-touch-art` inside the poster (`placeInStage` in `layout.js`). The compositor then scrolls it with the page, which a fixed overlay chasing DOM rects cannot do without a one-frame lag. Replay (`again`) puts the canvas back on `<body>` so the gather can fill the screen again.
 ## Modules (`features/home/touch/`)
 | File | Responsibility |
 | --- | --- |
@@ -16,7 +17,7 @@ A ported copy of the standalone `the-touch-journey.html` piece (without post-por
 | `handDots.js` | Hand dots: gather, cursor push, ripple, fly-through |
 | `simulate.js` | Portrait cursor physics (analytic damped springs) |
 | `input.js` | Window-level pointer for scatter and press-and-hold on the hands |
-| `layout.js` | Stage → hands scale, viewport dot scale (`viewportDotScale` in `settings.js`), portrait field, cursor radius |
+| `layout.js` | Stage → hands scale, viewport dot scale (`viewportDotScale` in `settings.js`), portrait field, cursor radius; overlay vs poster-contained canvas |
 | `portraitData.js`, `decodeHands.js` | Unpack `portrait.bin` / `hands.bin` |
 | `portraitGl.js`, `handsGl.js`, `glKit.js`, `shaders.js` | WebGL2 instanced rendering (shaders unchanged from the original; `uZoom`/`uPan` fixed at identity) |
 

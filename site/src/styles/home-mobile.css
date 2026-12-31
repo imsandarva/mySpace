@@ -26,13 +26,23 @@
   /* Thumb-sized targets without moving anything: the padding is cancelled by the margin. */
   .is-route-home .site-rail-link.home-link { padding-block: 0.65rem; margin-block: -0.65rem; }
 
-  /* The stage leaves the fixed right-hand field and becomes a full-bleed block above the name. */
+  /* The stage leaves the fixed right-hand field and becomes a full-bleed block above the name.
+     During the gather the canvas stays a full-page overlay; once the portrait settles it is parented into .home-touch-art. */
   .home-hero .home-touch {
     position: relative;
     inset: auto;
     width: calc(100% + 2 * var(--pad));
     height: var(--poster-h);
     margin-inline: calc(-1 * var(--pad));
+    overflow: hidden;
+  }
+
+  .home-touch-art {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
   }
 
   .home-hero { padding-block: 0 calc(4.5rem + env(safe-area-inset-bottom, 0px)); }

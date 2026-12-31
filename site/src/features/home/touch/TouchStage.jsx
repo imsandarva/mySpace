@@ -17,6 +17,7 @@ export default function TouchStage() {
   const mode = ui.immersive ? ' is-immersive' : ''
   return (
     <aside ref={stageRef} className={`home-touch${mode}`} aria-label={home.touchLabel}>
+      <div className="home-touch-art" aria-hidden="true" />
       <div className={`home-touch-ui${ui.on ? ' is-on' : ''}${mode}`}>
         <span>{finger ? home.touchHints.handsTouch : home.touchHints.hands}</span>
         <button type="button" onClick={() => { setUi(IDLE); replayTouch() }}>{home.touchHints.again}</button>

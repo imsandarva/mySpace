@@ -48,12 +48,14 @@ export function attr(gl, prog, name, buf, size, stride, offset, divisor) {
 /* Unit quad every dot is stamped from. */
 export const makeQuad = (gl) => buffer(gl, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
 
-/* Size the drawing buffer to the canvas' CSS box. */
+/* Size the drawing buffer to the canvas' CSS box. Skip the assignment when nothing changed:
+   writing canvas.width/height clears the WebGL buffer and reads as a blink, which mobile browsers
+   trigger constantly if a fixed overlay is resized while the URL bar shows or hides. */
 export function fitCanvas(canvas, gl) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2)
   const vw = canvas.clientWidth, vh = canvas.clientHeight
-  canvas.width = Math.max(1, Math.round(vw * dpr))
-  canvas.height = Math.max(1, Math.round(vh * dpr))
-  gl.viewport(0, 0, canvas.width, canvas.height)
-  return { vw, vh, dpr }
+  const bw = Math.max(1, Math.round(vw * dpr)), bh = Math.max(1, Math.round(vh * dpr))
+  const resized = canvas.width !== bw || canvas.height !== bh
+  if (resized) { canvas.width = bw; canvas.height = bh; gl.viewport(0, 0, bw, bh) }
+  return { vw, vh, dpr, resized }
 }
