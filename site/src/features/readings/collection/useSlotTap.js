@@ -1,14 +1,25 @@
 import { useRef } from 'react'
 
-/* Real iOS devices often never deliver `click` on shelf buttons under a fixed WebGL canvas; touch `pointerup` opens without double-firing mouse clicks. */
+const TAP_SLOP = 12 /* px — a lift after a scroll should not open the book */
+
+/* Touch opens on pointerup (iOS often skips click). Mouse and keyboard still use click, without double-opening. */
 export function useSlotTap(onTap) {
+  const touch = useRef(null)
   const fromTouch = useRef(false)
   return {
+    onPointerDown(e) {
+      if (e.pointerType !== 'touch') return
+      touch.current = { x: e.clientX, y: e.clientY, id: e.pointerId }
+    },
     onPointerUp(e) {
-      if (e.pointerType !== 'touch' || e.button !== 0) return
+      const start = touch.current
+      touch.current = null
+      if (e.pointerType !== 'touch' || !start || start.id !== e.pointerId) return
+      if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > TAP_SLOP) return
       fromTouch.current = true
       onTap()
     },
+    onPointerCancel() { touch.current = null },
     onClick() {
       if (fromTouch.current) { fromTouch.current = false; return }
       onTap()
