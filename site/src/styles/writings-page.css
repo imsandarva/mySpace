@@ -5,6 +5,17 @@
   --wr-font: var(--font-essay-ui);
   --wr-ink: #001122;
   --wr-date: #666666;
+  --wr-title-size: 72px;
+  --wr-title-lh: 86.4px;
+  --wr-title-ls: -3.8px;
+  --wr-item-title-size: 24px;
+  --wr-item-title-lh: 36px;
+  --wr-item-title-ls: -0.7px;
+  --wr-item-date-size: 16px;
+  --wr-item-date-lh: 25.6px;
+  --wr-feed-gap: clamp(1.75rem, 1.15rem + 1.6vw, 2.35rem);
+  --wr-feed-cols: clamp(7.25rem, 5.75rem + 4.8vw, 9.25rem) minmax(0, 1fr);
+  --wr-feed-align: center;
 }
 
 .is-unified.is-route-writings .wr-page-head {
@@ -28,9 +39,9 @@
   margin-inline-start: max(0px, calc((100% - var(--wr-measure)) / 2));
   font-family: var(--wr-font);
   font-weight: 700;
-  font-size: 72px;
-  line-height: 86.4px;
-  letter-spacing: -3.8px;
+  font-size: var(--wr-title-size);
+  line-height: var(--wr-title-lh);
+  letter-spacing: var(--wr-title-ls);
   color: var(--wr-ink);
   text-wrap: balance;
 }
@@ -43,13 +54,13 @@
   padding-block: 0 clamp(3.5rem, 2.5rem + 5vw, 7rem);
 }
 
-.wr-feed { display: flex; flex-direction: column; gap: clamp(1.75rem, 1.15rem + 1.6vw, 2.35rem); }
+.wr-feed { display: flex; flex-direction: column; gap: var(--wr-feed-gap); }
 
 .wr-feed-item {
   display: grid;
-  grid-template-columns: clamp(7.25rem, 5.75rem + 4.8vw, 9.25rem) minmax(0, 1fr);
+  grid-template-columns: var(--wr-feed-cols);
   gap: clamp(1.15rem, 0.85rem + 1.2vw, 1.5rem);
-  align-items: center;
+  align-items: var(--wr-feed-align);
   padding: 0.1rem 0;
   text-decoration: none;
   color: inherit;
@@ -64,9 +75,9 @@
 .wr-feed-title {
   font-family: var(--wr-font);
   font-weight: 600;
-  font-size: 24px;
-  line-height: 36px;
-  letter-spacing: -0.7px;
+  font-size: var(--wr-item-title-size);
+  line-height: var(--wr-item-title-lh);
+  letter-spacing: var(--wr-item-title-ls);
   color: var(--wr-ink);
   text-wrap: pretty;
   transition: color var(--fast);
@@ -75,8 +86,8 @@
 .wr-feed-date {
   font-family: var(--wr-font);
   font-weight: 500;
-  font-size: 16px;
-  line-height: 25.6px;
+  font-size: var(--wr-item-date-size);
+  line-height: var(--wr-item-date-lh);
   letter-spacing: 0;
   color: var(--wr-date);
 }

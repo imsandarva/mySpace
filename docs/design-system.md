@@ -2,7 +2,7 @@
 
 Colour, space and motion live in `site/src/styles/tokens.css`; every typographic value lives in `type-tokens.css`. Light mode only.
 
-**Viewport:** one desktop canvas on all devices — see [viewport.md](viewport.md). No responsive compact layouts; visitors on small screens pinch-zoom.
+**Viewport:** home and the writings archive are fluid on phones; other routes use the 1280px canvas until they get mobile layouts — see [viewport.md](viewport.md).
 
 ## Colour
 

@@ -1,17 +1,22 @@
-# Desktop layout on every device
+# Viewport policy
 
-There is no separate phone layout. The site always paints at **1280px** layout width (`site/src/data/viewport.js`).
+Most routes still use a **1280px desktop canvas** on every device (`LAYOUT_VIEWPORT_WIDTH` in `site/src/data/viewport.js`). Routes listed in `FLUID_ROUTES` use `width=device-width` and lay out at the real screen width.
 
-## How it is enforced
+## Fluid routes (mobile-first layout)
 
-| Layer | What |
-| --- | --- |
-| `<meta name="viewport" content="width=1280">` | `site/index.html`, root `index.html`, static writing shells, SSR via `server/page.js` |
-| `styles/viewport.css` | `html { min-width: 1280px }` so CSS cannot compact below desktop |
-| Features | No `useMedia` narrow branches for layout (e.g. readings shelf uses `compositions.wide` only; Touch journey always uses the right-hand stage field) |
+| Route | CSS hook | Mobile styles |
+| --- | --- | --- |
+| `home` | `html.is-route-home` | `styles/home-mobile.css` |
+| `writings` | `html.is-route-writings` | `styles/writings-mobile.css` |
 
-On a physical phone the page may appear smaller until the visitor pinches to zoom; that is intentional.
+`App.jsx` runs `useViewport(route)` so the `<meta name="viewport">` tag switches when you navigate. `html[data-viewport="canvas"]` keeps `min-width: 1280px` (`viewport.css`); fluid routes set `data-viewport="fluid"`.
 
-## Changing the width
+## Canvas routes (desktop layout on phones)
 
-Update `LAYOUT_VIEWPORT_WIDTH` / `VIEWPORT_META` in `data/viewport.js`, the meta tags that do not import it, and `--layout-viewport-width` in `viewport.css` together.
+Readings, in-visit articles (`#/writing/…`), and static `/writing/<slug>/` HTML still use the canvas. Visitors pinch-zoom to read them until those routes get fluid layouts.
+
+## Adding a fluid page
+
+1. Add the route name to `FLUID_ROUTES` in `data/viewport.js`.
+2. Add a `*-mobile.css` imported from `styles/index.css` (override tokens under `max-width: 899px`, scoped to `is-route-*`).
+3. Note the route in this file.

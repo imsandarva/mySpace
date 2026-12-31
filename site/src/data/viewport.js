@@ -6,6 +6,6 @@ export const VIEWPORT_META = `width=${LAYOUT_VIEWPORT_WIDTH}`          // the de
 export const FLUID_VIEWPORT_META = 'width=device-width, initial-scale=1'
 
 /* Route names that lay out at the device's own width. Every other route is a desktop canvas that pinch-zooms. */
-export const FLUID_ROUTES = new Set(['home'])
+export const FLUID_ROUTES = new Set(['home', 'writings'])
 
 export const isFluid = (route) => FLUID_ROUTES.has(route.name)
