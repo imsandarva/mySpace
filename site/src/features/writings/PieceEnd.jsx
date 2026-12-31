@@ -1,9 +1,8 @@
 import Arrow from '../../ui/Arrow'
 import { moreWritings } from '../../lib/writings'
 import PieceLink from './PieceLink'
-import PieceShare from './PieceShare'
 
-/* End of a piece: the next few writings, a way back to the list, and share. */
+/* End of a piece: the next few writings and a way back to the list. */
 export default function PieceEnd({ post }) {
   const more = moreWritings(post.slug)
   return (
@@ -25,7 +24,6 @@ export default function PieceEnd({ post }) {
       ) : null}
       <div className="end-row">
         <a className="end-all" href="#/writings"><Arrow kind="left" />All writings</a>
-        <PieceShare slug={post.slug} title={`${post.title} — Sandarva`} />
       </div>
     </footer>
   )

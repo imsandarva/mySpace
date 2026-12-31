@@ -7,7 +7,6 @@ import { splitHeroFigure } from '../src/lib/post/heroFigure.js'
 import { esc, renderDoc, renderHeroFigure } from '../src/lib/post/markup.js'
 import { resolveThumb } from '../src/lib/post/thumbnail.js'
 import { renderSiteRail } from './navHtml.js'
-import { shareScript } from './share.js'
 
 /* A finished reading page: farza-style article HTML with unified chrome, for share previews and no-JS reading. */
 
@@ -46,7 +45,6 @@ const shell = ({ title, description, cssHref, canonical, image, extra = '', body
     <div class="wrap site-header-row">${renderSiteRail({ prefix: '../../', currentSection: 'writings' })}</div>
   </header>
   <main id="article" tabindex="-1">${body}</main>
-  <script>${shareScript()}</script>
 </body>
 </html>`
 
@@ -57,7 +55,6 @@ const ending = (items) => `<footer class="piece-end">
       ${more(items)}
       <div class="end-row">
         <a class="end-all" href="../../#/writings">${arrow('left')}All writings</a>
-        <button type="button" class="end-share" data-share data-copy-label="Copy link" data-copied-label="Link copied" hidden aria-live="polite">Copy link</button>
       </div>
     </footer>`
 

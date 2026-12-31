@@ -96,22 +96,10 @@
     -webkit-tap-highlight-color: transparent;
   }
 
-  html.is-route-writing .end-row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.15rem;
-    margin-top: 1.15rem;
-  }
+  html.is-route-writing .end-row { margin-top: 1.15rem; }
 
-  html.is-route-writing .end-all,
-  html.is-route-writing .end-share {
-    justify-content: flex-start;
+  html.is-route-writing .end-all {
     min-height: 2.75rem;
     padding-block: 0.7rem;
-  }
-
-  html.is-route-writing .end-share {
-    min-width: 0;
-    text-align: start;
   }
 }
