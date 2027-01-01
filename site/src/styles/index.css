@@ -14,7 +14,6 @@
 @import './home-mobile.css';
 @import './writings.css';
 @import './writings-page.css';
-@import './archive-mobile.css';
 @import './writings-mobile.css';
 @import './feed-recess.css';
 @import './article.css';
@@ -22,6 +21,7 @@
 @import './readings.css';
 @import './flat-cover.css';
 @import './readings-page.css';
+@import './archive-mobile.css';
 @import './readings-mobile.css';
 @import './webgl-nudge.css';
 @import './focus.css';
