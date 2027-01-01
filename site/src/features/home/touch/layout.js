@@ -47,6 +47,7 @@ export function layout(w) {
   w.dotScale = viewportDotScale(w.vw, w.vh)
   w.hx0 = d.x + d.w / 2 - hands.midX * w.hs     // screen x of artwork x = 0
   w.hy0 = d.y + d.h / 2 - hands.midY * w.hs
+  w.instantScatter = isPoster(w.stage)
   const f = portraitField(w), { W, H } = PORTRAIT
   const room = f.h - 42                          // leave a line free for the caption
   const [padW, padH] = PORTRAIT_ROOM[isPoster(w.stage) ? 'poster' : 'field']

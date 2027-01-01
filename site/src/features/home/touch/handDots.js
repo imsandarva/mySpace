@@ -15,12 +15,13 @@ export function createHandDots(hands) {
   return d
 }
 
-/* Dots begin across the whole canvas, nearest-to-the-fingertips arriving first. */
-export function seedHandDots(d, vw, vh) {
+/* Dots begin across the whole canvas. Desktop staggers visibility + travel; phones show the full scatter immediately (travel still eases in). */
+export function seedHandDots(d, vw, vh, instantScatter = false) {
   for (let i = 0; i < d.N; i++) {
     d.sx[i] = (Math.random() * 1.2 - 0.1) * vw; d.sy[i] = (Math.random() * 1.2 - 0.1) * vh
     const near = 1 - Math.min(1, Math.hypot(d.hx[i] - HAND_TX, d.hy[i] - HAND_TY) / 850)
-    d.del[i] = 0.6 + near * 2.4 + Math.random() * 1.1; d.dur[i] = 2.8 + Math.random() * 1.4; d.bend[i] = 0.1 + Math.random() * 0.22
+    d.del[i] = instantScatter ? near * 0.55 + Math.random() * 0.25 : 0.6 + near * 2.4 + Math.random() * 1.1
+    d.dur[i] = 2.8 + Math.random() * 1.4; d.bend[i] = 0.1 + Math.random() * 0.22
   }
   d.ox.fill(0); d.oy.fill(0); d.vx.fill(0); d.vy.fill(0)
 }
@@ -82,7 +83,9 @@ export function updateHands(w, S, dt) {
     }
     x += d.ox[i]; y += d.oy[i]
     rad *= (0.8 + 0.2 * k) * (1 + boost)
-    let alpha = Math.min(1, T / 1.4) * (0.45 + 0.55 * k) * (1 - k + k * d.ea[i]), soft = 0
+    const instant = w.instantScatter && !w.still
+    const rise = instant ? 1 : Math.min(1, T / 1.4) * (0.45 + 0.55 * k)
+    let alpha = rise * (1 - k + k * d.ea[i]), soft = 0
     if (moved) {
       // fly through the hands: nearer layers rush past faster, and blur like a lens
       const Z = L > 0 ? Math.exp(L * (1 + (d.kz[i] - 1) * layers)) : 1

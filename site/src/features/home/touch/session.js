@@ -4,6 +4,7 @@ import portraitUrl from './portrait.bin?url'
 
 /* One touch-journey per page load, living outside React so route changes never rebuild it.
    The homepage attaches its stage when it mounts and detaches on unmount; the engine pauses and keeps its state. */
+const isPhone = () => window.matchMedia('(max-width: 899px)').matches
 let session = null, target = null   // target: { stage, onUi } of the homepage currently on screen
 
 function makeCanvas() {
@@ -16,11 +17,12 @@ function makeCanvas() {
   return canvas
 }
 
-/* Create canvas + engine (engine code is lazy-loaded). Anything that attached meanwhile is attached once it is ready. */
+/* Create canvas + engine (engine code is lazy-loaded). Phones prefetch hands in parallel so the scatter can paint on the first frame. */
 function boot() {
   const s = { canvas: makeCanvas(), engine: null, dead: false }
-  import('./createTouch')
-    .then(({ createTouch }) => createTouch(s.canvas, { hands: handsUrl, portrait: portraitUrl }, { onRestore: restart }))
+  const handsReady = fetch(handsUrl).then((r) => r.arrayBuffer())
+  Promise.all([import('./createTouch'), handsReady])
+    .then(([{ createTouch }, handsBuffer]) => createTouch(s.canvas, { hands: handsUrl, portrait: portraitUrl, handsBuffer }, { onRestore: restart }))
     .then((engine) => {
       if (s.dead || !engine) { engine?.destroy(); if (!engine) s.canvas.remove(); return }
       s.engine = engine
@@ -46,3 +48,5 @@ export function attachTouch(stage, onUi) {
 }
 
 export const replayTouch = () => session?.engine?.replay()
+
+if (typeof window !== 'undefined' && isPhone()) session = boot()

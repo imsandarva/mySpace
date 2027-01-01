@@ -30,7 +30,7 @@ function offstage(w, d) {
 function startStory(w) {
   const quick = w.still
   Object.assign(w, { T: quick ? 20 : 0, reach: 0, rv: 0, armed: true, auto: !quick, journey: null, ready: false, waves: [], hold: false })
-  seedHandDots(w.hd, w.vw, w.vh)
+  seedHandDots(w.hd, w.vw, w.vh, w.instantScatter)
   if (w.portrait) resetOffsets(w.gl, w.portrait)
   w.dirty = true
 }
@@ -39,7 +39,7 @@ function startStory(w) {
    It is *attached* to the homepage stage while the page is on screen and *detached* (fully paused, state kept)
    when the visitor leaves, so coming back resumes exactly where they left — or shows the finished portrait. */
 export async function createTouch(canvas, urls, { onRestore } = {}) {
-  const hands = decodeHands(await fetch(urls.hands).then((r) => r.arrayBuffer()))
+  const hands = decodeHands(urls.handsBuffer ?? await fetch(urls.hands).then((r) => r.arrayBuffer()))
   const gl = createGl(canvas)
   if (!gl) return null
 

@@ -25,6 +25,8 @@ Data: `hands.bin` loads first; `portrait.bin` (750 KB, 73,686 dots) is fetched o
 
 Hand dot **radius** uses the original viewport stipple size while dots are scattered (`dotScale`), then eases to the stage fit scale (`hs`) as each dot settles into the artwork so the formed hands keep correct proportions in the right field.
 
+On **phones** (poster stage, `layout.js` → `instantScatter`), the full scatter field is opaque on the first painted frame — no desktop-style fade-in or multi-second stagger before dots read across the screen. Travel into the hands still eases in with a short per-dot delay. Desktop keeps the original delayed gather.
+
 ## Behaviour notes
 - Interactions: move through dots to scatter; press and hold on the hands to touch (an auto-touch plays on first load); move through the portrait dots after it opens. No keyboard/trackpad/pinch zoom.
 - The canvas never steals page scroll; links and buttons are not intercepted.
