@@ -100,6 +100,6 @@
 .is-unified.is-route-writings .wr-feed-item:active { opacity: 0.72; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .is-unified.is-route-writings .wr-page-head { animation: rise 760ms var(--ease) both; }
-  .is-unified.is-route-writings .wr-feed { animation: rise 860ms var(--ease) 80ms both; }
+  .is-unified.is-route-writings .is-wr-intro .wr-page-head { animation: rise 760ms var(--ease) both; }
+  .is-unified.is-route-writings .is-wr-intro .wr-feed { animation: rise 860ms var(--ease) 80ms both; }
 }

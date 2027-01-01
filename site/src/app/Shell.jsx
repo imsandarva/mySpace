@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { useHoverEntryTone } from '../hooks/useHoverEntryTone'
 import { writings } from '../lib/writings'
 import { hasUnifiedChrome } from './chrome'
@@ -22,7 +22,8 @@ export default function Shell({ route, children }) {
   useHoverEntryTone(onReadings || onWritings)
 
   useEffect(() => { document.title = titleFor(route) }, [route.key])
-  useEffect(() => {
+  /* Route chrome must land before paint. A post-paint class swap restyles the writings list and reads as a refresh. */
+  useLayoutEffect(() => {
     const root = document.documentElement
     root.classList.toggle('is-unified', unified)
     root.classList.toggle('is-route-home', onHome)
@@ -31,11 +32,11 @@ export default function Shell({ route, children }) {
     root.classList.toggle('is-route-write', onWrite)
     root.classList.toggle('is-route-writing', onPiece)
     document.body.classList.toggle('essay', onWrite || onPiece)
-    return () => {
-      root.classList.remove('is-unified', 'is-route-home', 'is-route-readings', 'is-route-writings', 'is-route-write', 'is-route-writing')
-      document.body.classList.remove('essay')
-    }
   }, [unified, onHome, onReadings, onWritings, onWrite, onPiece])
+  useLayoutEffect(() => () => {
+    document.documentElement.classList.remove('is-unified', 'is-route-home', 'is-route-readings', 'is-route-writings', 'is-route-write', 'is-route-writing')
+    document.body.classList.remove('essay')
+  }, [])
 
   return (
     <>

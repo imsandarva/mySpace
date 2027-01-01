@@ -22,8 +22,8 @@ features compose `ui/`, `hooks/` and `lib/`.
 - `useRoute.js` — keeps route state in sync with `location.hash`. Every change runs inside a native **View Transition** (`lib/viewTransition.js`), skipped under reduced motion. Clicking **home**, **writings**, or a local article only changes the hash; it does not reload the document. An article body is fetched when that route opens (`lib/post/loadPiece.js`), not on the first homepage load. Opening **readings** waits only if the 3D covers are not already warm.
 - `useReadingsPrefetch.js` — after the first page is idle, and as soon as a readings link is hovered, focused, or pressed, warms the 3D collection so `#/readings` can open with its books already in place.
 - `scroll.js` — scroll policy: home and the writings list resume where you left them; an article starts at the top.
-- `views.js` — route name → page component. Adding a page = one row in `routes.js` + one line here.
-- `Shell.jsx` — skip link, `SiteHeader`, `<main>`; sets `document.title` and `is-unified` on `<html>` for home, readings, writings, a piece, and the write desk (`app/chrome.js`). On `#/write` and `#/writing/<slug>`, `body.essay` is set so the desk and the reading page share article spacing. (`SiteFooter.jsx` remains unused until contact is designed back in.)
+- `views.js` — route name → page component. Adding a page = one row in `routes.js` + one line here. `#/writings` and `#/writing/<slug>` share `WritingsStage`, so returning from a piece does not remount the list.
+- `Shell.jsx` — skip link, `SiteHeader`, `<main>`; sets `document.title` and, before paint, `is-unified` on `<html>` for home, readings, writings, a piece, and the write desk (`app/chrome.js`). On `#/write` and `#/writing/<slug>`, `body.essay` is set so the desk and the reading page share article spacing. (`SiteFooter.jsx` remains unused until contact is designed back in.)
 - `siteNav.js` + `features/chrome/SiteNav.jsx` — one lowercase nav rail site-wide.
 
 ## Features
@@ -31,7 +31,7 @@ features compose `ui/`, `hooks/` and `lib/`.
 | Folder | Responsibility |
 | --- | --- |
 | `features/home` | `HomePage`, `Hero` (lead → portrait → stipple hands → story), `HomeLead`, `HomePortrait`, `HomeStory`, `HomeLink`, `touch/` (full-page WebGL2 stipple: gathers into the two reaching hands, and their touch opens into a portrait. On phones the finished portrait is then pinned into the poster block so it can scroll with the page — see [touch-journey.md](touch-journey.md)); copy in `data/home.js`, paragraphs in `data/homeStory.js` |
-| `features/writings` | Preview (lead + rows), archive feed (`WritingFeed`, `WritingFeedItem`), in-visit reading page (`ArticlePage`), `WritingsPageToolbar` (dev), legacy `WritingItem` for home preview |
+| `features/writings` | Preview (lead + rows), archive feed (`WritingFeed`, `WritingFeedItem`), `WritingsStage` (keeps the list mounted while a piece is open), in-visit reading page (`ArticlePage`), `WritingsPageToolbar` (dev), legacy `WritingItem` for home preview |
 | `features/readings` | The 3D collection — see [reading-collection.md](reading-collection.md); `webgl/` — flat-mode nudge sheet on the archive |
 | `features/pin` | Hidden Pinterest widget comparison (`#/pin`), outside the shell |
 
