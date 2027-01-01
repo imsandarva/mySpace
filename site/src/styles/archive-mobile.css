@@ -1,0 +1,10 @@
+/* Archive route titles on phones — writings. and readings. share one scaled headline (desktop stays 72px). */
+
+@media (max-width: 899px) {
+  .is-unified.is-route-readings .rd-page-title,
+  .is-unified.is-route-writings .wr-page-title {
+    font-size: clamp(2.375rem, 11.5vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.042em;
+  }
+}

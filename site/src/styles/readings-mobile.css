@@ -21,12 +21,6 @@
 
   .is-unified.is-route-readings .rd-page-head { margin-bottom: clamp(1.85rem, 5.5vw, 2.5rem); }
 
-  .is-unified.is-route-readings .rd-page-title {
-    font-size: clamp(2.375rem, 11.5vw, 3.25rem);
-    line-height: 1.06;
-    letter-spacing: -0.042em;
-  }
-
   .is-unified.is-route-readings .book-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(1.65rem, 5vw, 2.2rem) clamp(0.75rem, 3.2vw, 1rem);

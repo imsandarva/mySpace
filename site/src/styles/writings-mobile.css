@@ -1,5 +1,5 @@
-/* Writings archive on phones — fluid column width, chrome, and touch targets only.
-   Row type and feed spec match writings-page.css (72px title, 24px / 16px rows, thumb + copy grid). */
+/* Writings archive on phones — fluid column, chrome, touch targets; headline scale in archive-mobile.css.
+   Feed rows keep writings-page.css (24px / 16px, thumb + copy grid). */
 
 @media (max-width: 899px) {
   .is-unified.is-route-writings {
@@ -18,9 +18,11 @@
 
   .is-unified.is-route-writings .wr-page-title { margin-inline-start: 0; max-width: none; }
 
+  .is-unified.is-route-writings .wr-page-head { margin-bottom: clamp(1.85rem, 5.5vw, 2.5rem); padding-block: 0; }
+
   .is-unified .wr-page {
     width: min(100% - 2 * var(--pad), 40rem);
-    padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+    padding-block: clamp(1.15rem, 4.5vw, 1.75rem) calc(4rem + env(safe-area-inset-bottom, 0px));
   }
 
   .wr-feed-item { -webkit-tap-highlight-color: transparent; }
