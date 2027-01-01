@@ -66,7 +66,7 @@
 
   .is-unified.is-route-readings .fl-grid { gap: clamp(1rem, 4vw, 1.35rem); }
 
-  .is-unified.is-route-readings .fl-stage { height: min(22rem, 46svh); }
+  .is-unified.is-route-readings .fl-book { --fl-stage-h: min(22rem, 46svh); }
 
   .is-unified.is-route-readings .fl-copy {
     gap: 0.65rem;

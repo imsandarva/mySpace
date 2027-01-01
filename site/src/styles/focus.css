@@ -36,17 +36,19 @@
 .fl-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-items: center; flex: 1; }
 @media (min-width: 860px) { .fl-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: calc(var(--gap) * 3); } }
 
-/* The book's box: big enough to turn comfortably, with room around it so no angle clips. A drag here rotates; elsewhere the page scrolls. */
-.fl-book { display: flex; flex-direction: column; align-items: center; width: 100%; }
-.fl-book-col { display: inline-flex; flex-direction: column; align-items: flex-start; max-width: 100%; }
-.fl-book-frame { display: inline-grid; place-items: center; max-width: 100%; }
+/* The book's box: big enough to turn comfortably, with room around it so no angle clips. A drag here rotates; elsewhere the page scrolls.
+   Width is definite (height / ratio, clamped to the column). A height + aspect-ratio box inside shrink-to-fit parents with max-width:100%
+   collapses to width 0 on WebKit, which hid the open book on iPhone and pulled Back into the centre. */
+.fl-book { --fl-stage-h: min(26rem, 52svh); --fl-stage-ratio: 1.04; display: flex; flex-direction: column; align-items: center; width: 100%; }
+.fl-book-col { display: flex; flex-direction: column; align-items: flex-start; width: min(100%, calc(var(--fl-stage-h) / var(--fl-stage-ratio))); }
+.fl-book-frame { display: grid; place-items: center; width: 100%; }
 .fl-book-frame > .fl-stage { grid-area: 1 / 1; }
 /* Invisible hit target for drag/keyboard — the book floats on the page; no frame or shadow chrome. */
-.fl-stage { position: relative; height: min(26rem, 52svh); aspect-ratio: 1 / 1.04; max-width: 100%; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; background: transparent; }
+.fl-stage { position: relative; width: 100%; height: var(--fl-stage-h); aspect-ratio: 1 / var(--fl-stage-ratio); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; background: transparent; }
 .fl-stage:focus { outline: none; }
 .fl-stage:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; border-radius: 2px; }
 .fl-stage[data-dragging='true'] { cursor: grabbing; }
-@media (min-width: 860px) { .fl-stage { height: min(36rem, 70svh); } }
+@media (min-width: 860px) { .fl-book { --fl-stage-h: min(36rem, 70svh); } }
 .fl-stage > .flat { inset: 8% 20%; }
 
 /* Copy beside the book — unified chrome uses essay-ui roles (see readings-page.css); legacy uses display/sans below. */
