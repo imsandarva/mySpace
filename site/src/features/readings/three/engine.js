@@ -14,6 +14,9 @@ class Engine {
   last = 0
   size = new Vector2()
 
+  scrollRaf = 0
+  scrollUntil = 0
+
   constructor() {
     const canvas = document.createElement('canvas')
     canvas.className = 'gl-canvas'
@@ -25,13 +28,29 @@ class Engine {
     this.renderer.setClearColor(0x000000, 0)
     this.renderer.autoClear = false /* we clear once per frame, so neighbouring views never erase each other */
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_DPR))
-    /* Capture: scroll does not bubble, so a rail (overflow scroller) would otherwise leave the canvas behind. */
-    document.addEventListener('scroll', this.invalidate, { capture: true, passive: true })
+    /* Capture: scroll does not bubble, so a rail (overflow scroller) would otherwise leave the canvas behind.
+       A fixed canvas tracks slot rects; paint every frame until scroll offset stops (otherwise covers lag the grid). */
+    document.addEventListener('scroll', this.onScroll, { capture: true, passive: true })
     window.addEventListener('resize', this.onResize, { passive: true })
     document.addEventListener('visibilitychange', this.invalidate)
     window.visualViewport?.addEventListener('resize', this.invalidate, { passive: true })
-    window.visualViewport?.addEventListener('scroll', this.invalidate, { passive: true })
+    window.visualViewport?.addEventListener('scroll', this.onScroll, { passive: true })
     if (import.meta.env.DEV) window.__books = this /* dev-only inspection handle */
+  }
+
+  onScroll = () => {
+    this.scrollUntil = performance.now() + 280
+    this.ensureScrollPaint()
+  }
+
+  ensureScrollPaint = () => {
+    if (this.scrollRaf) return
+    const step = (now) => {
+      this.frame(now)
+      if (performance.now() < this.scrollUntil) this.scrollRaf = requestAnimationFrame(step)
+      else this.scrollRaf = 0
+    }
+    this.scrollRaf = requestAnimationFrame(step)
   }
 
   soon = false
@@ -90,6 +109,8 @@ class Engine {
     for (const view of this.views) view.dispose?.()
     this.views.clear()
     if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0 }
+    if (this.scrollRaf) { cancelAnimationFrame(this.scrollRaf); this.scrollRaf = 0 }
+    this.scrollUntil = 0
     this.until = 0
     this.last = 0
     const { renderer } = this
