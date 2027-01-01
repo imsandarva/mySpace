@@ -10,7 +10,7 @@ import { createPortraitGl, drawPortrait, resetOffsets, uploadOffsets } from './p
 import { decodePortrait } from './portraitData'
 import { storyTimes } from './settings'
 import { createSimulation } from './simulate'
-import { hintOn, stage } from './story'
+import { stage } from './story'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const idle = (fn) => ('requestIdleCallback' in window ? window.requestIdleCallback(fn, { timeout: 1500 }) : window.setTimeout(fn, 200))
@@ -29,7 +29,7 @@ function offstage(w, d) {
 /* A fresh run of the story: dots scatter across the canvas, hands not yet reaching. */
 function startStory(w) {
   const quick = w.still
-  Object.assign(w, { T: quick ? 20 : 0, reach: 0, rv: 0, armed: true, auto: !quick, journey: null, ready: false, waves: [], hold: false })
+  Object.assign(w, { T: quick ? 20 : 0, reach: 0, rv: 0, armed: true, journey: null, ready: false, waves: [] })
   seedHandDots(w.hd, w.vw, w.vh, w.instantScatter)
   if (w.portrait) resetOffsets(w.gl, w.portrait)
   w.dirty = true
@@ -47,12 +47,12 @@ export async function createTouch(canvas, urls, { onRestore } = {}) {
   const still = reducedMotion()
   const w = {
     canvas, stage: null, gl, hands, hd, still, story: storyTimes(still), portrait: null, quad, started: false,
-    vw: 1, vh: 1, dpr: 1, dest: null, immersive: false,
+    vw: 1, vh: 1, dpr: 1, dest: null,
     ptr: { on: false, x: 0, y: 0, lx: 0, ly: 0, vx: 0, vy: 0 }, hand: { x: -1e4, y: -1e4, px: -1e4, py: -1e4 },
     dirty: true,
   }
   const sim = createSimulation()
-  let alive = true, raf = 0, last = 0, ui = null, onUi = null, live = null   // `live` holds what exists only while attached
+  let alive = true, raf = 0, last = 0, live = null   // `live` holds what exists only while attached
 
   /* The portrait is the heavy half (750 KB, 73k dots) — fetched and built while the hands are still arriving. */
   idle(() => fetch(urls.portrait).then((r) => r.arrayBuffer()).then((b) => {
@@ -90,14 +90,6 @@ export async function createTouch(canvas, urls, { onRestore } = {}) {
   canvas.addEventListener('webglcontextlost', lost)
   canvas.addEventListener('webglcontextrestored', restored)
 
-  /* Tell React only when the hint line or the full-screen mode actually changes. */
-  const publish = () => {
-    w.immersive = false
-    const next = { on: hintOn(w), immersive: w.immersive }
-    canvas.classList.toggle('is-immersive', w.immersive)
-    if (!ui || next.on !== ui.on || next.immersive !== ui.immersive) { ui = next; onUi?.(next) }
-  }
-
   const frame = (now) => {
     raf = requestAnimationFrame(frame)
     const d0 = w.dest
@@ -113,7 +105,6 @@ export async function createTouch(canvas, urls, { onRestore } = {}) {
     w.ready = w.journey !== null && S.tau > w.story.FORMED
     const pushed = w.ready && dt > 0 && sim(w, dt)
     if (pushed) uploadOffsets(gl, w.portrait)
-    publish()
     const settled = storySettled(w)
     if (!(w.dirty || pushed || !settled)) return   // a finished portrait costs nothing until something moves
     if (settled && offstage(w, d)) return   // keep the last frame; paint again as soon as it re-enters
@@ -125,9 +116,9 @@ export async function createTouch(canvas, urls, { onRestore } = {}) {
   }
 
   /* Show the canvas over a (new) stage and run. The story starts on the very first attach only. */
-  function attach(stageEl, onUiCb) {
+  function attach(stageEl) {
     detach()
-    w.stage = stageEl; onUi = onUiCb; ui = null
+    w.stage = stageEl
     placeOverlay(canvas)
     canvas.hidden = false
     resize()
@@ -149,13 +140,12 @@ export async function createTouch(canvas, urls, { onRestore } = {}) {
   function detach() {
     if (!live) return
     cancelAnimationFrame(raf); live(); live = null
-    w.hold = false; Object.assign(w.hand, { x: -1e4, y: -1e4, px: -1e4, py: -1e4 }); w.ptr.on = false
-    canvas.hidden = true; parkCanvas(canvas); setTouchOverlay(false); onUi = null
+    Object.assign(w.hand, { x: -1e4, y: -1e4, px: -1e4, py: -1e4 }); w.ptr.on = false
+    canvas.hidden = true; parkCanvas(canvas); setTouchOverlay(false)
   }
 
   return {
     attach, detach,
-    replay() { placeOverlay(canvas); resize(); startStory(w); layout(w); publishOverlay() },
     destroy() {
       alive = false; detach()
       canvas.removeEventListener('webglcontextlost', lost); canvas.removeEventListener('webglcontextrestored', restored)

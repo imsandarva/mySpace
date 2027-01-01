@@ -44,40 +44,4 @@
 
 .home-touch-canvas[hidden] { display: none; }
 
-.home-touch-ui {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(1.15rem + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  justify-content: center;
-  gap: 1.1rem;
-  flex-wrap: wrap;
-  padding: 0 1rem;
-  font: 500 0.875rem/1.4 var(--font-essay-ui);
-  letter-spacing: -0.02em;
-  color: #888888;
-  opacity: 0;
-  transition: opacity 2s;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.home-touch-ui.is-on { opacity: 0.7; }
-
-.home-touch-ui button {
-  text-decoration: underline;
-  text-underline-offset: 0.14em;
-  pointer-events: auto;
-  cursor: pointer;
-}
-
-.home-touch-ui:not(.is-on) button { pointer-events: none; }
-
-.home-touch-ui button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
-
 .home-hero .home-touch { margin: 0; }
-
-@media (prefers-reduced-motion: reduce) {
-  .home-touch-ui { transition: none; }
-}

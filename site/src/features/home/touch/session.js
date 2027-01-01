@@ -5,7 +5,7 @@ import portraitUrl from './portrait.bin?url'
 /* One touch-journey per page load, living outside React so route changes never rebuild it.
    The homepage attaches its stage when it mounts and detaches on unmount; the engine pauses and keeps its state. */
 const isPhone = () => window.matchMedia('(max-width: 899px)').matches
-let session = null, target = null   // target: { stage, onUi } of the homepage currently on screen
+let session = null, target = null   // target: homepage stage currently on screen
 
 function makeCanvas() {
   const canvas = document.createElement('canvas')
@@ -26,7 +26,7 @@ function boot() {
     .then((engine) => {
       if (s.dead || !engine) { engine?.destroy(); if (!engine) s.canvas.remove(); return }
       s.engine = engine
-      if (target) engine.attach(target.stage, target.onUi)
+      if (target) engine.attach(target)
     })
     .catch(() => s.canvas.remove())
   return s
@@ -40,13 +40,11 @@ function restart() {
 }
 
 /* Called by the homepage; returns the detach function for its cleanup. */
-export function attachTouch(stage, onUi) {
+export function attachTouch(stage) {
   session ??= boot()
-  const mine = target = { stage, onUi }
-  session.engine?.attach(stage, onUi)
+  const mine = target = stage
+  session.engine?.attach(stage)
   return () => { if (target === mine) { target = null; session?.engine?.detach() } }
 }
-
-export const replayTouch = () => session?.engine?.replay()
 
 if (typeof window !== 'undefined' && isPhone()) session = boot()

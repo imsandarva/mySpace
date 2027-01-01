@@ -17,18 +17,14 @@ export function stage(w) {
   return { tau, u, ax, ay, cx: mix(tx, ax, glide), cy: mix(ty, ay, glide), tx, ty, disc, grain: mix(0.95, 0.62, sm(0.55, 1, open)), grow: mix(0.55, 1, sm(0.44, 1, u)) }
 }
 
+/* Hands reach on their own once gathered; pointer hold never gates the journey. */
 export function advanceReach(w, dt) {
-  const want = w.journey !== null || (w.hold && w.T > 5) || (w.auto && w.T > 7.4 && w.T < 10.2) ? 1 : 0
+  const want = w.journey !== null || w.T > 7.4 ? 1 : 0
   w.rv += ((want - w.reach) * 13 - w.rv * 6.8) * dt
   w.reach += w.rv * dt
   if (w.armed && w.reach > 0.965 && w.journey === null && w.portrait) {
     const { BEAT1, BEAT2 } = w.story
-    w.armed = false; w.journey = w.T; w.auto = false; w.waves = [{ t: w.T, amp: 13 }]
+    w.armed = false; w.journey = w.T; w.waves = [{ t: w.T, amp: 13 }]
     if (!w.still) w.waves.push({ t: w.T + BEAT1, amp: 5 }, { t: w.T + BEAT2, amp: 7 })
   }
-}
-
-/* Hint line only while the hands are on screen — nothing after the touch journey starts. */
-export function hintOn(w) {
-  return w.journey === null && w.T > 8.4
 }
